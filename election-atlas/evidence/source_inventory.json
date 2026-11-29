@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-28",
+  "research_method": "Primary-source web search and page inspection. No broad scraping or full election traversal was performed.",
+  "status_vocabulary": {
+    "certified": "A primary state source explicitly identifies the relevant canvass or result as certified, official, or final.",
+    "reported": "The record reflects reported results, but the available primary source does not establish certification for that particular race.",
+    "unresolved": "The available primary source explicitly indicates that the statewide canvass or certification is still pending. Do not promote the result to certified."
+  },
+  "sources_by_id": {
+    "al-2026-certified-canvass": {
+      "title": "Alabama Secretary of State — certified 2026 statewide canvass (Governor page 1; U.S. Senate page 3)",
+      "url": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf",
+      "as_of": "2026-11-23",
+      "accessed": "2026-11-28",
+      "kind": "official certified election canvass",
+      "scope": "Alabama Governor and U.S. Senate statewide candidate totals; canvassing-board certification",
+      "status_observation": "Certified by the State Canvassing Board November 23, 2026.",
+      "observed_fact": "Governor totals: Tommy Tuberville 872,910; Doug Jones 806,668; write-ins 5,924. Senate totals: Barry Moore 918,207; Everett Wess 759,018; write-ins 2,042."
+    },
+    "ak-2026-certified-results": {
+      "title": "Alaska Division of Elections — official 2026 election results",
+      "url": "https://www.elections.alaska.gov/election-results/",
+      "as_of": "2026-11-23",
+      "accessed": "2026-11-28",
+      "kind": "official election results portal",
+      "scope": "Alaska statewide 2026 results, including U.S. Senate and Governor",
+      "status_observation": "The Division's homepage states that the 2026 General Election is certified; its results page distinguishes certified results from election-night reporting.",
+      "observed_fact": "Supports retaining the existing certified status for Alaska's 2026 Senate and Governor races."
+    },
+    "ar-2026-sos-results": {
+      "title": "Arkansas Secretary of State — election results portal",
+      "url": "https://sos.arkansas.gov/elections/research/election-results",
+      "as_of": "2026-11-28",
+      "accessed": "2026-11-28",
+      "kind": "official election results portal",
+      "scope": "Arkansas 2026 Governor results portal",
+      "status_observation": "The official portal lists the state's 2012–2026 election night reporting results. The page alone does not substantiate certification of the governor race.",
+      "observed_fact": "The official page lists the 2026 General Election but warns results are temporarily unavailable for download from its new reporting vendor. Retain the AP/NPR-certified status provenance, but do not claim the exact totals were independently matched to the SOS canvass."
+    },
+    "ca-2026-sos-results": {
+      "title": "California Secretary of State — November 3, 2026 General Election Results",
+      "url": "https://media.sos.ca.gov/",
+      "as_of": "2026-11-28",
+      "accessed": "2026-11-28",
+      "kind": "official election results portal",
+      "scope": "California 2026 Governor results",
+      "status_observation": "The official portal publishes general-election results files. The inspected landing page did not establish that the governor canvass is certified.",
+      "observed_fact": "Use as a primary result source only after validating the linked statewide gubernatorial file and current certification status."
+    },
+    "ct-2026-official-canvass": {
+      "title": "Connecticut Secretary of the State — official canvass completed November 25, 2026",
+      "url": "https://portal.ct.gov/sots/press-releases/2026-press-releases/connecticut-completes-official-canvass-of-2026-general-election-results",
+      "as_of": "2026-11-25",
+      "accessed": "2026-11-28",
+      "kind": "official canvass announcement",
+      "scope": "Connecticut statewide election status; Governor candidate totals",
+      "status_observation": "The Secretary announced the formal canvass and declaration of duly elected candidates. The statement says official vote totals will be posted in early 2027; it also describes canvass as covering congressional and legislative results.",
+      "observed_fact": "Do not treat this announcement alone as a primary source for the exact gubernatorial vote totals or as proof that the Governor totals in the atlas are certified."
+    },
+    "fl-2026-official-results": {
+      "title": "Florida Division of Elections — Florida Election Watch, official 2026 state-office results",
+      "url": "https://floridaelectionwatch.gov/StateOffices/",
+      "as_of": "2026-11-17",
+      "accessed": "2026-11-28",
+      "kind": "official election results portal",
+      "scope": "Florida Governor statewide results",
+      "status_observation": "The search-indexed official results page labels the November 3, 2026 General Election results official and gives statewide Governor totals. Direct fetch returned 403 during review.",
+      "observed_fact": "The official hearings page lists a certification meeting for November 17, but its notice does not prove the meeting occurred or provide minutes. Ballotpedia labels the existing figures certified; exact totals were not directly checked against a completed official certificate here."
+    },
+    "fl-2026-certification-meeting": {
+      "title": "Florida Division of Elections — 2026 Elections Canvassing Commission meeting notice",
+      "url": "https://dos.fl.gov/elections/hearings-public-meetings-and-workshops/",
+      "as_of": "2026-11-13",
+      "accessed": "2026-11-28",
+      "kind": "official certification meeting notice",
+      "scope": "Florida 2026 statewide general-election certification date",
+      "status_observation": "The Division's official hearings page listed the Commission meeting to certify 2026 General Election results for November 17, 2026.",
+      "observed_fact": "This is a scheduled meeting notice, not its minutes or a completed certification certificate."
+    },
+    "ga-2026-official-rla": {
+      "title": "Georgia Secretary of State — risk-limiting audits confirmed 2026 election outcomes",
+      "url": "https://sos.ga.gov/news/historic-number-risk-limiting-audits-confirm-election-outcomes",
+      "as_of": "2026-11-19",
+      "accessed": "2026-11-28",
+      "kind": "official audit outcome announcement",
+      "scope": "Georgia Governor and U.S. Senate contest outcomes",
+      "status_observation": "The Secretary says RLAs confirmed audited November 2026 statewide and federal contest outcomes, including Governor and U.S. Senate. The article does not provide the full race vote totals.",
+      "observed_fact": "Supports the reported winner/outcome but does not validate the exact candidate totals in this atlas. The available Georgia statewide portal snapshot is stale and unofficial."
+    },
+    "ga-2026-sos-unofficial-snapshot": {
+      "title": "Georgia Secretary of State — November 3, 2026 election results (stale unofficial snapshot)",
+      "url": "https://results.sos.ga.gov/results/public/Georgia/11032026GeneralAndSpecialElection",
+      "as_of": "2026-11-04",
+      "accessed": "2026-11-28",
+      "kind": "official election reporting portal",
+      "scope": "Georgia Governor and U.S. Senate; status diagnostic only",
+      "status_observation": "The indexed state portal snapshot is explicitly marked UNOFFICIAL RESULTS, last updated November 4, and reports only 141 of 159 localities. It is stale and must not be used to validate current totals or certification.",
+      "observed_fact": "Primary-source result is insufficient for current totals; leave records at reported unless a current certified state canvass is verified."
+    },
+    "ia-2026-sos-canvass": {
+      "title": "Iowa Secretary of State — State Board of Canvassers certification notice",
+      "url": "https://sos.iowa.gov/news-resources/iowa-state-board-canvassers-certifies-2026-midterm-election-results",
+      "as_of": "2026-11-24",
+      "accessed": "2026-11-28",
+      "kind": "official canvass announcement",
+      "scope": "Iowa U.S. Senate certified status; Governor certification status exception",
+      "status_observation": "The State Board certified the 2026 General Election on November 24. The notice expressly says the Governor and Lieutenant Governor race is the sole race left to be certified, by the legislature on January 12, 2027.",
+      "observed_fact": "Senate status may be certified; Iowa Governor status must remain unresolved/reported as of November 28. Do not apply the statewide certification announcement to the Governor race."
+    },
+    "ia-2026-official-results": {
+      "title": "Iowa Secretary of State — 2026 Official Canvass and results downloads",
+      "url": "https://sos.iowa.gov/iowans/election-results-statistics",
+      "as_of": "2026-11-24",
+      "accessed": "2026-11-28",
+      "kind": "official results portal",
+      "scope": "Iowa U.S. Senate official canvass; Governor remains pending separate legislative certification",
+      "status_observation": "The Secretary's 2026 results page lists the General Election Official Canvass and downloadable results.",
+      "observed_fact": "Candidate-level Iowa Senate figures were not re-extracted in this review; this source supports status investigation, not a numerical correction."
+    },
+    "id-2026-official-results": {
+      "title": "Idaho Secretary of State — VoteIdaho 2026 official election results",
+      "url": "https://voteidaho.gov/election-results/",
+      "as_of": "2026-11-28",
+      "accessed": "2026-11-28",
+      "kind": "official election results portal",
+      "scope": "Idaho Governor results and statewide certification status",
+      "status_observation": "The official site identifies 2026 official election results, including statewide offices. The exact statewide Governor tabulation was not extracted in this review.",
+      "observed_fact": "Primary source lead; do not revise candidate figures without checking the linked statewide canvass."
+    },
+    "me-2026-official-results": {
+      "title": "Maine Secretary of State — official November 2026 results and result files",
+      "url": "https://www3.maine.gov/sos/news/official-results-november-2026-general-election",
+      "as_of": "2026-11-23",
+      "accessed": "2026-11-28",
+      "kind": "official tabulation announcement and result index",
+      "scope": "Maine Governor and U.S. Senate official result files",
+      "status_observation": "The Secretary announced the official tabulation and linked complete election results. The statewide Senate and Governor spreadsheets were linked but could not be fetched in this review.",
+      "observed_fact": "Use the linked race-specific file to verify counts before changing figures or promoting status."
+    },
+    "ne-2026-certification-schedule": {
+      "title": "Nebraska Secretary of State — Board of State Canvassers certification schedule",
+      "url": "https://sos.nebraska.gov/sites/default/files/doc/news-releases/Board%20of%20State%20Canvassers%20to%20certify%20general%20election%20results.pdf",
+      "as_of": "2026-11-24",
+      "accessed": "2026-11-28",
+      "kind": "official certification schedule",
+      "scope": "Nebraska 2026 statewide canvass, including U.S. Senate",
+      "status_observation": "The Secretary announced on November 24 that the Board would canvass and certify the 2026 General Election on November 30. The notice describes current posted results as unofficial.",
+      "observed_fact": "As of this review date November 28, certification is still pending. Preserve Nebraska Senate status as reported/unresolved; do not infer certification from the winner call."
+    },
+    "or-2026-official-status": {
+      "title": "Oregon Secretary of State — 2026 current election and certification schedule",
+      "url": "https://sos.oregon.gov/elections/Pages/current-election.aspx",
+      "as_of": "2026-11-28",
+      "accessed": "2026-11-28",
+      "kind": "official election status page",
+      "scope": "Oregon Governor and U.S. Senate results status",
+      "status_observation": "The Secretary says 2026 results are unofficial until certified and gives December 10 as the certification date.",
+      "observed_fact": "Preserve Oregon Governor and Senate statuses as reported/unresolved as of November 28. The state results portal itself is also labeled Unofficial."
+    },
+    "or-2026-senate-unofficial-results": {
+      "title": "Oregon Secretary of State — U.S. Senate unofficial results reporting page",
+      "url": "https://results.oregonvotes.gov/resultsSW.aspx?map=CTY&type=FED",
+      "as_of": "2026-11-28",
+      "accessed": "2026-11-28",
+      "kind": "official unofficial-results reporting portal",
+      "scope": "Oregon U.S. Senate candidate vote totals and reporting status",
+      "status_observation": "The state page is explicitly labeled Unofficial and the Secretary's key-date page sets certification for December 10.",
+      "observed_fact": "Do not promote the U.S. Senate result to certified before the stated canvass date and certification."
+    }
+  }
+}

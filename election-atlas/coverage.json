@@ -1,0 +1,274 @@
+{
+  "as_of": "2026-11-28",
+  "layers": [
+    {
+      "id": "federal",
+      "title": "Congressional seats gained",
+      "as_of": "2026-11-24",
+      "note": "Selected changes based on media race calls. State certification follows its own schedule. AP had called at least 259 Democratic House wins and reported one uncalled contest and two runoffs.",
+      "sources": [
+        {
+          "label": "CBS 2026 House flip tracker",
+          "url": "https://www.cbsnews.com/news/house-districts-flipped-2026-midterm-elections/"
+        },
+        {
+          "label": "AP Nov. 24 House count",
+          "url": "https://apnews.com/article/07b3ccbe60db7c1d3d3f3087d8fca721"
+        },
+        {
+          "label": "AP North Carolina 5th District call",
+          "url": "https://apnews.com/article/23732afcd78a853e98acd9b72d0cbd14"
+        },
+        {
+          "label": "North Carolina election board abstract, November 24",
+          "url": "https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf"
+        },
+        {
+          "label": "AP Tennessee 4th District call",
+          "url": "https://apnews.com/article/a9b4d403763a82ab536ea133cee59eb4"
+        },
+        {
+          "label": "AP Senate results",
+          "url": "https://apnews.com/article/0658bbfc51d2bc23331714377cddb0d2"
+        }
+      ],
+      "states": {
+        "AK": "U.S. Senate seat flipped Republican to Democratic.",
+        "AZ": "U.S. House gains for Democrats in 1, 6.",
+        "CA": "U.S. House gains for Democrats in 1, 6, 22, 41, 48.",
+        "CO": "U.S. House gains for Democrats in 4, 5, 8.",
+        "IA": "U.S. House gains for Democrats in 1, 2, 3. U.S. Senate seat flipped Republican to Democratic.",
+        "IN": "U.S. House gains for Democrats in 5.",
+        "KS": "U.S. Senate seat flipped Republican to Democratic.",
+        "KY": "U.S. House gains for Democrats in 6.",
+        "LA": "AP reported two House races headed for December runoffs as of Nov. 24.",
+        "ME": "U.S. House gains for Republicans in 2. U.S. Senate seat flipped Republican to Democratic.",
+        "MI": "U.S. House gains for Democrats in 4, 7, 10.",
+        "MN": "AP still had MN-01 uncalled on Nov. 24, with a recount scheduled for Nov. 30.",
+        "MO": "U.S. House gains for Democrats in 2.",
+        "MS": "U.S. Senate seat flipped Republican to Democratic.",
+        "MT": "U.S. House gains for Democrats in 1.",
+        "NC": "U.S. House gains for Democrats in NC-03, NC-05, NC-06, NC-09, NC-11, NC-13 and NC-14. AP called NC-05 for Chuck Hubbard on Nov. 22 after a recount. U.S. Senate seat flipped Republican to Democratic.",
+        "NE": "U.S. House gains for Democrats in 2.",
+        "NJ": "U.S. House gains for Democrats in 2, 7.",
+        "NV": "U.S. House gains for Democrats in 2.",
+        "NY": "U.S. House gains for Democrats in 17.",
+        "OH": "U.S. House gains for Democrats in 7, 10, 15. U.S. Senate seat flipped Republican to Democratic.",
+        "PA": "U.S. House gains for Democrats in 1, 7, 8, 10.",
+        "SC": "U.S. House gains for Democrats in 1. U.S. Senate seat flipped Republican to Democratic.",
+        "TN": "U.S. House gain for Democrats in TN-04. AP called it for Victoria Broderick on Nov. 24. Republicans gained TN-09.",
+        "TX": "U.S. House gains for Democrats in 15, 23. U.S. House gains for Republicans in 32. U.S. Senate seat flipped Republican to Democratic.",
+        "UT": "U.S. House gains for Democrats in 1.",
+        "VA": "U.S. House gains for Democrats in 1, 2.",
+        "WI": "U.S. House gains for Democrats in 1, 3."
+      }
+    },
+    {
+      "id": "state",
+      "title": "State governing power",
+      "as_of": "2026-11-18",
+      "note": "Selected state changes from the November 18 research brief.",
+      "sources": [
+        {
+          "label": "NCSL state legislative elections",
+          "url": "https://www.ncsl.org/news/details/2026-state-legislative-elections-the-results-and-what-they-mean"
+        },
+        {
+          "label": "State attorney general elections",
+          "url": "https://www.skadden.com/insights/publications/2026/11/2026-state-ag-election-results"
+        },
+        {
+          "label": "Ballotpedia utility commission elections",
+          "url": "https://ballotpedia.org/Public_service_commission_elections,_2026"
+        },
+        {
+          "label": "Axios state trifecta overview",
+          "url": "https://www.axios.com/2026/11/05/2026-midterms-democrats-state-legislatures-trifectas"
+        }
+      ],
+      "states": {
+        "AK": "Governor flipped Republican to Democratic. Bipartisan legislative coalitions complicate party control.",
+        "AZ": "Both legislative chambers flipped to Democrats. New Democratic trifecta. Two utility seats flipped. Republicans retain a 3–2 majority.",
+        "CO": "Democrats gained veto-proof majorities by NCSL's threshold.",
+        "FL": "Republicans lost veto-proof status.",
+        "GA": "Governor flipped Republican to Democratic. State House flipped to Democrats. Attorney general flipped Republican to Democratic. Utility commission flipped to a 3–2 Democratic majority.",
+        "IA": "Governor flipped Republican to Democratic. Attorney general flipped Republican to Democratic.",
+        "KS": "Republicans lost veto-proof status. Attorney general flipped Republican to Democratic.",
+        "MI": "State House flipped to Democrats. New Democratic trifecta.",
+        "MN": "State House moved from a tie to a Democratic majority. New Democratic trifecta.",
+        "NC": "State House flipped to Democrats.",
+        "NH": "Both legislative chambers flipped to Democrats.",
+        "NV": "Governor flipped Republican to Democratic. New Democratic trifecta.",
+        "NY": "Democrats gained veto-proof majorities by NCSL's threshold.",
+        "OH": "Governor flipped Republican to Democratic. Republicans lost veto-proof status. Attorney general flipped Republican to Democratic.",
+        "PA": "State Senate flipped to Democrats. New Democratic trifecta.",
+        "SC": "Republicans lost veto-proof status.",
+        "TX": "Governor flipped Republican to Democratic. State House flipped to Democrats. Attorney general flipped Republican to Democratic.",
+        "UT": "Republicans lost veto-proof status.",
+        "VT": "Democrats and allies gained enough votes to override the governor if aligned.",
+        "WI": "Both legislative chambers flipped to Democrats. New Democratic trifecta."
+      }
+    },
+    {
+      "id": "local",
+      "title": "Startup policy exposure",
+      "as_of": "2026-11-25",
+      "note": "Ballotpedia tracked at least 65 local data-center measures. Outcomes favored limits in 58 of 59 decided as of November 25, including 46 of 47 on November 3. The tally includes advisory votes, binding rules and rejected approvals. Other policy entries follow the November 18 brief.",
+      "sources": [
+        {
+          "label": "Ballotpedia local data center measures",
+          "url": "https://ballotpedia.org/Data_center-related_ballot_measures,_2026"
+        },
+        {
+          "label": "Grove City Issue 28 and project thresholds",
+          "url": "https://www.grovecityohio.gov/750/Issue-28-Community-Consent-Amendment-Inf"
+        },
+        {
+          "label": "Colorado Attorney General AI rulemaking",
+          "url": "https://coag.gov/ai/"
+        },
+        {
+          "label": "Ballotpedia income and wealth tax ballots",
+          "url": "https://ballotpedia.org/Results_for_ballot_measures_related_to_income_and_wealth_taxes,_2026"
+        },
+        {
+          "label": "Washington Legislature high-income tax initiative",
+          "url": "https://leg.wa.gov/media/ucubvqsd/2026-summary-of-initiative-26-645.pdf"
+        },
+        {
+          "label": "CalMatters California permitting proposition",
+          "url": "https://calmatters.org/politics/2026/11/california-election-2026-prop-45/"
+        },
+        {
+          "label": "KQED Bay Area transit measures",
+          "url": "https://www.kqed.org/news/12107133/death-spiral-averted-bay-area-transit-taxes-rtm-and-prop-h-declare-victory"
+        },
+        {
+          "label": "Axios Raleigh, North Carolina utility policy",
+          "url": "https://www.axios.com/newsletters/axios-raleigh-2e8e57e0-7a68-4655-a6e3-b07a690a26d5"
+        },
+        {
+          "label": "Detroit Regional Chamber legislative outlook",
+          "url": "https://www.detroitchamber.com/what-to-expect-from-michigans-democratic-trifecta/"
+        },
+        {
+          "label": "Spotlight PA legislative priorities",
+          "url": "https://www.spotlightpa.org/news/2026/11/pennsylvania-democrats-trifecta-agenda-minimum-wage-capitol"
+        },
+        {
+          "label": "MPR Minnesota policy priorities",
+          "url": "https://www.mprnews.org/story/2026/11/16/amy-klobuchar-minnesota-governor-campaign-promises-priorities"
+        },
+        {
+          "label": "AP reproductive rights ballot measures",
+          "url": "https://www.ap.org/news-highlights/elections/2026/voters-back-abortion-rights-and-reject-trumps-redistricting-in-state-ballot-measures/"
+        }
+      ],
+      "states": {
+        "AK": "Governor-elect favors extending corporate income tax to all oil and gas producers. Passage depends on legislative coalitions.",
+        "AR": "Clarksville has two data-center bond authorization referendums scheduled for December 1.",
+        "AZ": "School-voucher oversight and water are the governor's priorities.",
+        "CA": "Nov. 3 data-center ballots: Alhambra. Voters approved a local ban. Monterey Park approved a ban June 2. Prop 40 wealth tax and Prop 45 permitting overhaul failed. Prop 42 passed. Five Bay Area counties approved transit funding.",
+        "CO": "Graduated income tax approved. Revised AI decision and chatbot laws take effect Jan. 1, 2027.",
+        "FL": "Nov. 3 data-center ballots: Edgewater. Outcomes favored limiting development.",
+        "GA": "A new utility commission majority can change the terms of future large-load rate cases.",
+        "IL": "Nov. 3 data-center ballots: Bloomington, Chouteau, Granite City, Joliet, Morgan, Nameoki, Venice. Advisory outcomes favored limits. Selected Chicago precincts opposed support for the South Works quantum project in an advisory vote.",
+        "KS": "Nov. 3 data-center ballots: Americus, El Dorado, Emporia, Ottawa. Voters approved partial bans. Americus and El Dorado also restricted specified battery storage.",
+        "MA": "Freetown approved a zoning overlay with a 2 MW limit on November 9. Sturbridge approved a temporary moratorium November 16. Moratorium votes are scheduled for Athol November 30 and Acton December 7.",
+        "ME": "Nov. 3 data-center ballots: Brownfield, Eliot, Freedom, North Berwick, Peru, Sabattus, Wells, Wiscasset. Seven communities approved temporary moratoria and North Berwick approved a partial ban. Bethel approved a moratorium October 15. Hollis has a moratorium vote scheduled December 8.",
+        "MI": "New majority is considering water, electricity and tax safeguards for data centers. Augusta Township voters rejected data-center rezoning on August 4.",
+        "MN": "Governor-elect wants to renew reinsurance past 2027, affecting the individual insurance market.",
+        "MO": "Voters rejected proposed restrictions on reproductive care.",
+        "NC": "Duke large-load pricing ordered. Voters lowered the income-tax ceiling.",
+        "ND": "Nov. 3 data-center ballots: Harwood. Voters rejected extra review. Mandan has a large-load restriction vote scheduled December 15.",
+        "NH": "Canterbury approved a local data-center ban March 10. Nottingham approved a temporary pause on permitting and approvals September 8.",
+        "NJ": "Nov. 3 data-center ballots: Belvidere, Downe. Advisory outcomes favored limits.",
+        "NV": "Nov. 3 data-center ballots: Boulder City. Outcomes favored limiting development. State constitutional reproductive protections approved. Governor-elect favors a pause on new data-center tax abatements.",
+        "OH": "Nov. 3 data-center ballots: Ashville, Conneaut, Defiance, Granville, Grove City, Hubbard, Monroe Township (Adams County), Monroeville, Oregon, Pataskala, Perry, Piqua, Sprigg Township, Sunbury, Trenton, Upper Sandusky, Urbana, Wilmington (four votes). Results ranged from binding bans and zoning to a nonbinding Monroeville vote. Grove City approved a voter-approval rule. Perry required financial guarantees for certain tax incentives.",
+        "PA": "Governor seeks a higher minimum wage and transit funding.",
+        "TX": "New attorney general can redirect consumer-protection and antitrust enforcement. The Republican Senate constrains legislation.",
+        "UT": "Salt Lake City council adopted a 180-day pause on new data centers.",
+        "VA": "State constitutional reproductive protections approved.",
+        "WA": "Repeal of the 2028 high-income tax failed.",
+        "WI": "Nov. 3 data-center ballots: Janesville. Janesville approved a voter-approval rule for the GM/JATCO site above $450 million. Wrightstown rejected an advisory measure in August. Port Washington approved an April vote requirement for certain tax-incremental districts. Incoming leaders support revisiting public-sector bargaining rules. Local labor costs and budgets would depend on the bill."
+      }
+    },
+    {
+      "id": "forward",
+      "title": "Decisions to watch through 2028",
+      "as_of": "2026-11-25",
+      "note": "Selected upcoming votes and policy exposure. Federal watch states are analytical selections, and election calendars may change.",
+      "sources": [
+        {
+          "label": "Ballotpedia local data center measures",
+          "url": "https://ballotpedia.org/Data_center-related_ballot_measures,_2026"
+        },
+        {
+          "label": "Ballotpedia 2027 governor races",
+          "url": "https://ballotpedia.org/Gubernatorial_elections,_2027"
+        },
+        {
+          "label": "Virginia state election calendar",
+          "url": "https://www.elections.virginia.gov/media/boardpapers/calendar/Five_year_election_day_calendar-2026_2030.pdf"
+        },
+        {
+          "label": "Chicago Board of Elections 2027 calendar",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        },
+        {
+          "label": "City of Houston 2027 election information",
+          "url": "https://www.houstontx.gov/election/2027/general-info.html"
+        },
+        {
+          "label": "U.S. Senate Class III schedule",
+          "url": "https://www.senate.gov/senators/Class_III.htm"
+        },
+        {
+          "label": "Ballotpedia 2028 U.S. Senate races",
+          "url": "https://ballotpedia.org/United_States_Senate_elections,_2028"
+        },
+        {
+          "label": "2028 gubernatorial calendar",
+          "url": "https://en.wikipedia.org/wiki/2028_United_States_gubernatorial_elections"
+        },
+        {
+          "label": "Axios North Carolina Supreme Court outlook",
+          "url": "https://www.axios.com/local/raleigh/2026/11/04/earls-stevens-nc-supreme-court-race"
+        },
+        {
+          "label": "Ballotpedia utility commission elections",
+          "url": "https://ballotpedia.org/Public_service_commission_elections,_2026"
+        }
+      ],
+      "states": {
+        "AR": "Clarksville bond referendums scheduled December 1, 2026.",
+        "AZ": "2028 competitive Senate watch. National funding and nominations at stake. Three utility commission seats due in 2028.",
+        "DE": "2028 governor election.",
+        "GA": "2028 competitive Senate watch. National funding and nominations at stake.",
+        "IL": "Major-city mayor and council contests in 2027. Procurement, housing and capital budgets at stake.",
+        "IN": "2028 governor election.",
+        "KY": "2027 governor election. Medicaid administration, purchasing and budgets at stake.",
+        "LA": "2027 governor election. Medicaid administration, purchasing and budgets at stake. Both legislative chambers up in 2027.",
+        "MA": "Local data-center moratorium votes scheduled in Athol November 30 and Acton December 7, 2026.",
+        "ME": "Hollis data-center moratorium vote scheduled December 8, 2026.",
+        "MO": "2028 governor election.",
+        "MS": "2027 governor election. Medicaid administration, purchasing and budgets at stake. Both legislative chambers up in 2027.",
+        "MT": "2028 governor election.",
+        "NC": "2028 governor election. 2028 competitive Senate watch. National funding and nominations at stake. State supreme court majority could change in 2028.",
+        "ND": "2028 governor election. Mandan data-center restriction vote scheduled December 15, 2026.",
+        "NH": "2028 governor election.",
+        "NJ": "Both legislative chambers up in 2027.",
+        "NV": "2028 competitive Senate watch. National funding and nominations at stake.",
+        "OH": "2028 competitive Senate watch. National funding and nominations at stake.",
+        "PA": "2028 competitive Senate watch. National funding and nominations at stake. Major-city mayor and council contests in 2027. Procurement, housing and capital budgets at stake.",
+        "TX": "Major-city mayor and council contests in 2027. Procurement, housing and capital budgets at stake.",
+        "UT": "2028 governor election.",
+        "VA": "Both legislative chambers up in 2027.",
+        "VT": "2028 governor election.",
+        "WA": "2028 governor election.",
+        "WI": "2028 competitive Senate watch. National funding and nominations at stake.",
+        "WV": "2028 governor election."
+      }
+    }
+  ]
+}

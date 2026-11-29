@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16382f">
+  <meta name="description" content="Explore U.S. election results, incoming state governments, startup policy, and 2028 scenarios.">
+  <title>U.S. Election Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="atlas-icon.svg">
+  <meta property="og:title" content="U.S. Election Atlas">
+  <meta property="og:description" content="Explore all 50 states, trace startup policy to its source, and compare three 2028 election scenarios.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./insights.js"></script>
+  <script defer src="./atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./" aria-label="U.S. Election Atlas home">
+        <svg aria-hidden="true" viewBox="0 0 28 28" fill="none"><rect x=".8" y=".8" width="26.4" height="26.4" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="M7 19.5 13.8 7l7.2 12.5M9.5 15.4h8.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Election Atlas
+      </a>
+      <nav class="page-nav" aria-label="Sections">
+        <a href="#atlas">Atlas</a>
+        <a href="#changes">Change register</a>
+        <a href="#policy">Startup policy</a>
+        <a href="#scenarios">2028 scenarios</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="hero">
+      <p class="eyebrow">United States <span>·</span> 2026 election cycle</p>
+      <h1>U.S. Election Atlas</h1>
+      <p class="deck">Explore 2026 election results, projected 2027 state control, startup policy, and scenarios for 2028.</p>
+      <p id="snapshot" class="snapshot">Loading election snapshot…</p>
+    </header>
+    <section id="atlas" class="atlas" aria-labelledby="atlas-title">
+      <h2 id="atlas-title" class="sr-only">Explore the election atlas</h2>
+      <nav id="view-nav" class="view-nav" aria-label="Election views">
+        <button type="button" data-view="government" aria-pressed="true">Government</button>
+        <button type="button" data-view="governor" aria-pressed="false">Governor</button>
+        <button type="button" data-view="senate" aria-pressed="false">State Senate</button>
+        <button type="button" data-view="house" aria-pressed="false">State House</button>
+        <button type="button" data-view="us_senate" aria-pressed="false">U.S. Senate</button>
+      </nav>
+      <div class="atlas-grid">
+        <div class="map-panel">
+          <div class="map-head">
+            <div>
+              <h3 id="view-title">Projected 2027 state government</h3>
+              <p id="view-caption">Select a state to see its results and sources.</p>
+            </div>
+            <div class="mode-switch" aria-label="State display">
+              <button type="button" data-mode="map" aria-pressed="true">Map</button>
+              <button type="button" data-mode="list" aria-pressed="false">List</button>
+            </div>
+          </div>
+          <ul id="legend" class="legend" aria-label="Map legend"></ul>
+          <div class="chooser">
+            <label for="state-picker">Jump to a state</label>
+            <select id="state-picker"><option value="">National overview</option></select>
+            <div id="search-row" class="search-row" hidden>
+              <label for="state-search">Search states</label>
+              <input id="state-search" type="search" placeholder="State name or abbreviation" autocomplete="off">
+            </div>
+          </div>
+          <a class="skip-map" id="skip-state-choices" href="#inspector-title">Skip state choices and go to the record</a>
+          <div id="map-pane">
+            <p id="map-status" role="status"></p>
+            <svg id="map" viewBox="-12 -12 1070 617" role="group" aria-label="Interactive map of the 50 states"></svg>
+          </div>
+          <div id="list-pane" hidden>
+            <div id="state-list" class="state-list"></div>
+          </div>
+          <div class="map-footer">
+            <span>Alaska and Hawaii shown in insets.</span>
+            <button type="button" id="toggle-flips" aria-pressed="false">Show 2026 changes only</button>
+          </div>
+        </div>
+        <aside class="inspector" aria-labelledby="inspector-title">
+          <div id="inspector-content"></div>
+        </aside>
+      </div>
+      <p class="sr-only" id="announcement" aria-live="polite"></p>
+      <noscript><p>Enable JavaScript to explore the atlas, or use the <a href="./text.html">full text atlas</a>.</p></noscript>
+    </section>
+    <section class="editorial" id="changes" aria-labelledby="changes-title">
+      <div class="section-heading">
+        <h2 id="changes-title">Change register</h2>
+        <p>Selected election changes and policy developments, with the date of each source snapshot.</p>
+      </div>
+      <div class="policy-filters">
+        <label for="register-layer">Layer</label><select id="register-layer"><option value="">All layers</option></select>
+        <label for="register-state">State</label><select id="register-state"><option value="">All states</option></select>
+        <label for="register-search">Search</label><input type="search" id="register-search" placeholder="District, issue, or office">
+      </div>
+      <div id="register-results"></div>
+    </section>
+
+    <section class="editorial" id="policy" aria-labelledby="policy-title">
+      <div class="section-heading">
+        <h2 id="policy-title">Startup policy</h2>
+        <p>State-level policy developments and their implications for founders and investors.</p>
+      </div>
+      <div class="policy-filters">
+        <label for="policy-state">State</label><select id="policy-state"><option value="">All covered states</option></select>
+        <label for="policy-sector">Sector</label><select id="policy-sector"><option value="">All sectors</option></select>
+      </div>
+      <div id="policy-records" class="card-grid"></div>
+    </section>
+    <section class="editorial" id="scenarios" aria-labelledby="scenario-title">
+      <div class="section-heading">
+        <h2 id="scenario-title">2028 scenarios</h2>
+        <p>Conditional paths to the presidency and control of Congress, with the assumptions behind each case.</p>
+      </div>
+      <div id="scenario-map-panel" class="scenario-map-panel" hidden>
+        <h3>Presidential Electoral College</h3>
+        <div id="scenario-switch" class="scenario-switch" aria-label="Presidential scenario map cases"></div>
+        <ul class="legend" aria-label="Presidential map legend">
+          <li><span class="swatch D"></span>2024 Democratic baseline</li>
+          <li><span class="swatch R"></span>2024 Republican baseline</li>
+          <li><span class="swatch gain"></span>Democratic gain in selected case</li>
+        </ul>
+        <svg id="scenario-map" viewBox="-12 -12 985 617" role="img" aria-label="Presidential scenario map"></svg>
+        <p id="scenario-map-caption"></p>
+      </div>
+
+      <div id="scenario-records" class="card-grid"></div>
+    </section>
+    <section class="editorial sources" id="sources" aria-labelledby="sources-title">
+      <div class="section-heading"><h2 id="sources-title">Sources &amp; downloads</h2></div>
+      <div class="source-actions">
+        <a class="secondary" href="./text.html">Full text atlas</a>
+        <a class="primary" href="./election-atlas-2026-11-28.pdf">Updated release PDF</a>
+        <a class="secondary" href="https://raw.githubusercontent.com/ghuang12345/election-atlas/0e785226c6dfcd7a5ab517fe8cf291f12aa80b88/election-atlas.pdf">Original Nov. 27 PDF</a>
+        <button type="button" id="print">Print current page</button>
+      </div>
+      <p id="source-summary"></p>
+      <p><a href="./review.html">Result source register</a> · <a href="./evidence/corrections.json">Correction log</a> · <a href="./evidence/source_inventory.json">Primary-source inventory</a></p>
+
+      <p>Election and legal citations appear beside each record. The original atlas is by Gabriel Huang. <a href="https://github.com/ghuang12345/election-atlas/tree/0e785226c6dfcd7a5ab517fe8cf291f12aa80b88">Original atlas and source data</a></p>
+      <p>Map geometry by Heitordp and Wikimedia Commons contributors. <a href="https://commons.wikimedia.org/wiki/File:Blank_US_Map_(states_only).svg">Albers map geometry (CC0)</a></p>
+    </section>
+  </main>
+  <footer class="wrap site-footer">U.S. Election Atlas</footer>
+</body>
+</html>

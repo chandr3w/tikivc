@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-28",
+  "corrections": [
+    {
+      "id": "al-governor-certified-counts",
+      "state": "AL",
+      "reason": "The existing certified governor record differs by 200 votes in the Jones count and aggregate total from the Alabama Secretary of State's certified canvass. Use the state canvass as controlling.",
+      "prior_values": {
+        "governor_election.winner.votes": 872910,
+        "governor_election.runner_up.votes": 806868,
+        "governor_election.vote_total": 1685702,
+        "governor_election.winner.percent": 51.78,
+        "governor_election.runner_up.percent": 47.87,
+        "governor_election.margin_votes": 66042,
+        "governor_election.margin_pp": 3.92
+      },
+      "set": [
+        {"path": "governor_election.winner.votes", "expected": 872910, "value": 872910},
+        {"path": "governor_election.runner_up.votes", "expected": 806868, "value": 806668},
+        {"path": "governor_election.vote_total", "expected": 1685702, "value": 1685502},
+        {"path": "governor_election.winner.percent", "expected": 51.78, "value": 51.79},
+        {"path": "governor_election.runner_up.percent", "expected": 47.87, "value": 47.86},
+        {"path": "governor_election.margin_votes", "expected": 66042, "value": 66242},
+        {"path": "governor_election.margin_pp", "expected": 3.92, "value": 3.93}
+      ],
+      "attach_sources": [
+        {"path": "governor_election.sources", "source_ids": ["al-2026-certified-canvass"]}
+      ]
+    },
+    {
+      "id": "al-us-senate-certified-counts-and-status",
+      "state": "AL",
+      "reason": "The existing Senate figures and reported status are superseded by Alabama's November 23 certified statewide canvass. The original figures are retained above in this correction manifest for audit history.",
+      "prior_values": {
+        "us_senate_record.races.0.status": "reported",
+        "us_senate_record.races.0.winner.votes": 917347,
+        "us_senate_record.races.0.runner_up.votes": 759336,
+        "us_senate_record.races.0.vote_total": 1676683,
+        "us_senate_record.races.0.margin_votes": 158011,
+        "us_senate_record.races.0.margin_pp": 9.42
+      },
+      "set": [
+        {"path": "us_senate_record.races.0.status", "expected": "reported", "value": "certified"},
+        {"path": "us_senate_record.races.0.winner.name", "expected": "Barry Moore", "value": "Barry Moore"},
+        {"path": "us_senate_record.races.0.winner.votes", "expected": 917347, "value": 918207},
+        {"path": "us_senate_record.races.0.winner.percent", "expected": 54.71, "value": 54.68},
+        {"path": "us_senate_record.races.0.runner_up.name", "expected": "Everett Wess", "value": "Everett Wess"},
+        {"path": "us_senate_record.races.0.runner_up.votes", "expected": 759336, "value": 759018},
+        {"path": "us_senate_record.races.0.runner_up.percent", "expected": 45.29, "value": 45.20},
+        {"path": "us_senate_record.races.0.vote_total", "expected": 1676683, "value": 1679267},
+        {"path": "us_senate_record.races.0.margin_votes", "expected": 158011, "value": 159189},
+        {"path": "us_senate_record.races.0.margin_pp", "expected": 9.42, "value": 9.48},
+        {"path": "us_senate_record.races.0.as_of", "expected": "2026-11-27", "value": "2026-11-23"},
+        {"path": "us_senate_record.races.0.display_basis", "expected": "Reported results, accessed November 27, 2026.", "value": "Certified Alabama statewide canvass, certified November 23, 2026."},
+        {"path": "us_senate_record.races.0.notes", "expected": "Reported general-election results; certification is not confirmed by this source. Shares and margin calculated from reported candidate votes and total.", "value": "Certified general-election totals from the Alabama Secretary of State canvass. Includes 2,042 write-in votes; shares and margin recalculated from all 1,679,267 candidate votes."}
+      ],
+      "attach_sources": [
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["al-2026-certified-canvass"]}
+      ]
+    },
+    {
+      "id": "ar-primary-governor-source",
+      "state": "AR",
+      "reason": "Add the state election results portal as a primary-source lead. The AP/NPR table labels the available totals certified; the official state canvass could not be matched to those exact figures during this review.",
+      "set": [
+        {"path": "governor_election.display_basis", "expected": "Certified results; AP update November 19.", "value": "NPR/AP labels this November 19 table certified; the official Arkansas canvass was not available to match the exact displayed totals in this review."}
+      ],
+      "attach_sources": [{"path": "governor_election.sources", "source_ids": ["ar-2026-sos-results"]}]
+    },
+    {
+      "id": "ca-primary-governor-source",
+      "state": "CA",
+      "reason": "Add the state election results portal as a primary-source lead. The inspected landing page did not establish the Governor canvass certification status; retain the current reported status.",
+      "attach_sources": [{"path": "governor_election.sources", "source_ids": ["ca-2026-sos-results"]}]
+    },
+    {
+      "id": "ct-primary-governor-source",
+      "state": "CT",
+      "reason": "Add the official canvass announcement while preserving the reported result status: the Secretary's notice says official vote totals will be posted in early 2027 and does not provide the precise Governor vote totals.",
+      "set": [
+        {"path": "governor_election.display_basis", "expected": "AP reported results as of November 25, 4:29 p.m.", "value": "AP reported snapshot (November 25, 4:29 p.m.; estimated 98% counted). Connecticut's November 25 official canvass notice does not provide Governor totals; the Secretary says official vote totals will be posted in early 2027."}
+      ],
+      "attach_sources": [{"path": "governor_election.sources", "source_ids": ["ct-2026-official-canvass"]}]
+    },
+    {
+      "id": "fl-primary-governor-source",
+      "state": "FL",
+      "reason": "Add Florida's official results source. Direct fetch was denied during research, so existing candidate figures are not altered.",
+      "set": [
+        {"path": "governor_election.display_basis", "expected": "Certified general-election results.", "value": "Ballotpedia labels these results certified; Florida's official results portal also labels the results official. The Division listed a certification meeting for November 17, but its notice is not the minutes; direct result-page fetch was denied here, so exact official totals were not independently rechecked."}
+      ],
+      "attach_sources": [{"path": "governor_election.sources", "source_ids": ["fl-2026-official-results", "fl-2026-certification-meeting"]}]
+    },
+    {
+      "id": "ga-primary-status-qualification",
+      "state": "GA",
+      "reason": "Add the Secretary's audit outcome source and state the limitation on the full vote figures. The official reporting portal snapshot found in this research is stale and unofficial; the existing AJC tally remains the source of detailed counts.",
+      "set": [
+        {"path": "governor_election.display_basis", "expected": "Certified-results update November 20.", "value": "AJC's full precinct tally; an official Georgia SOS audit notice dated November 19 confirms the Governor contest outcome. The indexed SOS reporting snapshot found here is stale (Nov 4, 141/159 localities) and does not validate these exact totals."}
+      ],
+      "attach_sources": [
+        {"path": "governor_election.sources", "source_ids": ["ga-2026-official-rla"]},
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["ga-2026-official-rla"]}
+      ]
+    },
+    {
+      "id": "id-primary-governor-source",
+      "state": "ID",
+      "reason": "Add the official statewide results portal as a source lead; exact candidate totals were not re-extracted and remain unchanged.",
+      "set": [
+        {"path": "governor_election.display_basis", "expected": "Certified results; AP update November 19.", "value": "NPR/AP labels the November 19 table certified; Idaho's official results portal lists 2026 Official Results, but the official statewide candidate totals were not independently reconciled in this review."}
+      ],
+      "attach_sources": [{"path": "governor_election.sources", "source_ids": ["id-2026-official-results"]}]
+    },
+    {
+      "id": "iowa-primary-status-context",
+      "state": "IA",
+      "reason": "The Senate canvass was certified November 24, while Iowa's Secretary explicitly says the Governor race is the sole race still awaiting certification until the Legislature acts January 12, 2027. Add evidence to both records without changing the Governor's reported status.",
+      "attach_sources": [
+        {"path": "governor_election.sources", "source_ids": ["ia-2026-sos-canvass"]},
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["ia-2026-sos-canvass", "ia-2026-official-results"]}
+      ],
+      "set": [
+        {"path": "governor_election.display_basis", "expected": "Reported returns · November 16, 2026", "value": "Reported return snapshot (November 16, 2026). Iowa's Secretary says Governor and Lieutenant Governor certification remains pending until legislative action on January 12, 2027."},
+        {"path": "us_senate_record.races.0.display_basis", "expected": "Reported results, accessed November 27, 2026.", "value": "Reported Senate tally snapshot accessed November 27, 2026. Iowa's State Board certified the election November 24, but these candidate totals were not reconciled against its official canvass in this review."},
+        {"path": "us_senate_record.races.0.notes", "expected": "Reported general-election results; certification is not confirmed by this source. Shares and margin calculated from reported candidate votes and total.", "value": "The State Board certified Iowa's 2026 election November 24, but the exact Senate totals shown here were not matched to its official canvass. This record remains labeled as a reported tally. Shares and margin are calculated from the displayed reported votes."}
+      ]
+    },
+    {
+      "id": "maine-primary-status-context",
+      "state": "ME",
+      "reason": "Add the official result announcement and file index. The linked Senate and Governor spreadsheets were inaccessible in this review; do not revise counts or status without validating those files.",
+      "attach_sources": [
+        {"path": "governor_election.sources", "source_ids": ["me-2026-official-results"]},
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["me-2026-official-results"]}
+      ]
+    },
+    {
+      "id": "nebraska-pending-status-context",
+      "state": "NE",
+      "reason": "The Secretary announced on November 24 that statewide canvass and certification were scheduled for November 30. As of November 28, keep Senate status reported/unresolved; no result field changes.",
+      "attach_sources": [
+        {"path": "governor_election.sources", "source_ids": ["ne-2026-certification-schedule"]},
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["ne-2026-certification-schedule"]}
+      ]
+    },
+    {
+      "id": "oregon-pending-status-context",
+      "state": "OR",
+      "reason": "Oregon's Secretary says the statewide results remain unofficial until December 10 certification. Preserve the Governor and Senate reported statuses as unresolved on November 28.",
+      "attach_sources": [
+        {"path": "governor_election.sources", "source_ids": ["or-2026-official-status"]},
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["or-2026-official-status", "or-2026-senate-unofficial-results"]}
+      ]
+    }
+  ]
+}
