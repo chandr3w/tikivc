@@ -186,15 +186,15 @@
           "name": "Tommy Tuberville",
           "party": "Republican",
           "votes": 872910,
-          "percent": 51.79
+          "percent": 51.78
         },
         "runner_up": {
           "name": "Doug Jones",
           "party": "Democratic",
-          "votes": 806668,
-          "percent": 47.86
+          "votes": 806868,
+          "percent": 47.87
         },
-        "vote_total": 1685502,
+        "vote_total": 1685702,
         "status": "certified",
         "display_basis": "Certified Alabama statewide canvass.",
         "display_notes": "Shares include write-ins; margin calculated from vote totals.",
@@ -208,6 +208,11 @@
           {
             "title": "Governor of Alabama — 2026 post-election proclamation",
             "url": "https://governor.alabama.gov/wp-content/uploads/2026/11/Post-Election-Proclamation-2026-General-Election.pdf"
+          },
+          {
+            "title": "Alabama governor's post-election proclamation, page 1",
+            "url": "https://governor.alabama.gov/wp-content/uploads/2026/11/Post-Election-Proclamation-2026-General-Election.pdf#page=1",
+            "evidence_id": "al-2026-proclamation"
           }
         ],
         "notes": "Verified as of November 27, 2026. Shares and margin are calculated from the certified vote counts, not rounded source percentages.",
@@ -219,8 +224,8 @@
             "percent": 0.35
           }
         ],
-        "margin_votes": 66242,
-        "margin_pp": 3.93
+        "margin_votes": 66042,
+        "margin_pp": 3.92
       },
       "us_senate_record": {
         "state": "AL",
@@ -252,7 +257,12 @@
                 "url": "https://ballotpedia.org/United_States_Senate_election_in_Alabama,_2026"
               },
               {
-                "title": "Alabama Secretary of State — certified 2026 statewide canvass (Governor page 1; U.S. Senate page 3)",
+                "title": "Alabama governor's post-election proclamation, page 1",
+                "url": "https://governor.alabama.gov/wp-content/uploads/2026/11/Post-Election-Proclamation-2026-General-Election.pdf#page=1",
+                "evidence_id": "al-2026-proclamation"
+              },
+              {
+                "title": "Alabama Secretary of State — certified 2026 statewide canvass (printed pages 1 and 3, PDF pages 5 and 7)",
                 "url": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf",
                 "evidence_id": "al-2026-certified-canvass"
               }
@@ -19889,8 +19899,17 @@
       "scope": "Wyoming 2026 governor winner; imported from existing governor-election-results-2026.json."
     },
     {
+      "id": "al-2026-proclamation",
+      "title": "Alabama governor's post-election proclamation, page 1",
+      "url": "https://governor.alabama.gov/wp-content/uploads/2026/11/Post-Election-Proclamation-2026-General-Election.pdf#page=1",
+      "as_of": "2026-11-23",
+      "accessed": "2026-11-28",
+      "kind": "official proclamation",
+      "scope": "Governor and U.S. Senate, statewide totals"
+    },
+    {
       "id": "al-2026-certified-canvass",
-      "title": "Alabama Secretary of State — certified 2026 statewide canvass (Governor page 1; U.S. Senate page 3)",
+      "title": "Alabama Secretary of State — certified 2026 statewide canvass (printed pages 1 and 3, PDF pages 5 and 7)",
       "url": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf",
       "as_of": "2026-11-23",
       "accessed": "2026-11-28",

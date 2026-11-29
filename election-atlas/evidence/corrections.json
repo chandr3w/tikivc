@@ -5,7 +5,7 @@
     {
       "id": "al-governor-certified-counts",
       "state": "AL",
-      "reason": "The existing certified governor record differs by 200 votes in the Jones count and aggregate total from the Alabama Secretary of State's certified canvass. Use the state canvass as controlling.",
+      "reason": "Both the signed proclamation and the totals row on printed canvass page 1 confirm the original governor tally. A second visual reading corrected a transcription in the first web build.",
       "prior_values": {
         "governor_election.winner.votes": 872910,
         "governor_election.runner_up.votes": 806868,
@@ -15,17 +15,8 @@
         "governor_election.margin_votes": 66042,
         "governor_election.margin_pp": 3.92
       },
-      "set": [
-        {"path": "governor_election.winner.votes", "expected": 872910, "value": 872910},
-        {"path": "governor_election.runner_up.votes", "expected": 806868, "value": 806668},
-        {"path": "governor_election.vote_total", "expected": 1685702, "value": 1685502},
-        {"path": "governor_election.winner.percent", "expected": 51.78, "value": 51.79},
-        {"path": "governor_election.runner_up.percent", "expected": 47.87, "value": 47.86},
-        {"path": "governor_election.margin_votes", "expected": 66042, "value": 66242},
-        {"path": "governor_election.margin_pp", "expected": 3.92, "value": 3.93}
-      ],
       "attach_sources": [
-        {"path": "governor_election.sources", "source_ids": ["al-2026-certified-canvass"]}
+        {"path": "governor_election.sources", "source_ids": ["al-2026-proclamation","al-2026-certified-canvass"]}
       ]
     },
     {
@@ -56,7 +47,7 @@
         {"path": "us_senate_record.races.0.notes", "expected": "Reported general-election results; certification is not confirmed by this source. Shares and margin calculated from reported candidate votes and total.", "value": "Certified general-election totals from the Alabama Secretary of State canvass. Includes 2,042 write-in votes; shares and margin recalculated from all 1,679,267 candidate votes."}
       ],
       "attach_sources": [
-        {"path": "us_senate_record.races.0.sources", "source_ids": ["al-2026-certified-canvass"]}
+        {"path": "us_senate_record.races.0.sources", "source_ids": ["al-2026-proclamation","al-2026-certified-canvass"]}
       ]
     },
     {

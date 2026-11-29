@@ -32,6 +32,8 @@ def validate(data):
             assert abs((w-r)*100/n-race["margin_pp"])<=0.0051,key
             assert race["sources"] and race["status"],key
     assert (total_senate,total_governor)==(35,36)
+    governor=states["AL"]["governor_election"]
+    assert (governor["runner_up"]["votes"],governor["margin_votes"])==(806868,66042)
     alaska=states["AK"]["chambers"]
     assert all(c["rule"]["joint_threshold"]==40 and c["threshold"] is None for c in alaska)
     nebraska=states["NE"]["chambers"]

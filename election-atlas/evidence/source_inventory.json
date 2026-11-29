@@ -8,15 +8,25 @@
     "unresolved": "The available primary source explicitly indicates that the statewide canvass or certification is still pending. Do not promote the result to certified."
   },
   "sources_by_id": {
+    "al-2026-proclamation": {
+      "title": "Alabama governor's post-election proclamation, page 1",
+      "url": "https://governor.alabama.gov/wp-content/uploads/2026/11/Post-Election-Proclamation-2026-General-Election.pdf#page=1",
+      "as_of": "2026-11-23",
+      "accessed": "2026-11-28",
+      "kind": "official proclamation",
+      "scope": "Governor and U.S. Senate, statewide totals",
+      "status_observation": "The proclamation sets out the returns certified November 23.",
+      "observed_fact": "Governor margin 66,042 votes. U.S. Senate margin 159,189 votes."
+    },
     "al-2026-certified-canvass": {
-      "title": "Alabama Secretary of State — certified 2026 statewide canvass (Governor page 1; U.S. Senate page 3)",
+      "title": "Alabama Secretary of State — certified 2026 statewide canvass (printed pages 1 and 3, PDF pages 5 and 7)",
       "url": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf",
       "as_of": "2026-11-23",
       "accessed": "2026-11-28",
       "kind": "official certified election canvass",
       "scope": "Alabama Governor and U.S. Senate statewide candidate totals; canvassing-board certification",
       "status_observation": "Certified by the State Canvassing Board November 23, 2026.",
-      "observed_fact": "Governor totals: Tommy Tuberville 872,910; Doug Jones 806,668; write-ins 5,924. Senate totals: Barry Moore 918,207; Everett Wess 759,018; write-ins 2,042."
+      "observed_fact": "Governor totals: Tommy Tuberville 872,910; Doug Jones 806,868; write-ins 5,924. Senate totals: Barry Moore 918,207; Everett Wess 759,018; write-ins 2,042."
     },
     "ak-2026-certified-results": {
       "title": "Alaska Division of Elections — official 2026 election results",
