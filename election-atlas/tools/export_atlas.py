@@ -137,7 +137,7 @@ def export(root, edition, chrome):
     data=json.loads((root/'atlas-data.json').read_text())
     coverage=json.loads((root/'coverage.json').read_text())
     states=sorted(data["states"],key=lambda s:s["name"])
-    review_register(root,states,edition)
+    review_register(root,states,data["evidence_inventory"]["as_of"])
     with sync_playwright() as pw:
         args={"args":["--disable-dev-shm-usage","--renderer-process-limit=1"]}
         if chrome: args["executable_path"]=chrome
@@ -148,7 +148,7 @@ def export(root, edition, chrome):
             policies, cases=insights['policies'],insights['scenarios']
             intro=f'<p class="meta">U.S. ELECTION ATLAS · {e(edition)}</p>'
             index='<nav id="contents" aria-label="State index"><h2>State index</h2><div class="index">'+''.join(a(s["name"],'#'+s['state']) for s in states)+'</div></nav>'
-            overview='<p>Results carry their own observation dates. Government control describes the incoming 2027 term. Local coverage follows selected measures and jurisdictions. The 2028 cases are hypothetical.</p>'
+            overview='<p>November projections describe incoming state control. Local coverage is selective. The 2028 cases are hypothetical. Test them in the '+a('Scenario Lab',BASE_URL+'model.html')+'.</p>'
             text=intro+'<h1>Election atlas in text</h1><p>'+a('Open the interactive map','./')+' · '+a('Policy cards','#policies')+' · '+a('2028 scenarios','#scenarios')+' · '+a('Result source register','review.html')+'</p>'+overview+index
             text+='<section id="policies"><h2>Startup policy</h2>'+''.join(map(policy,policies))+'</section><section id="scenarios"><h2>2028 scenarios</h2>'+''.join(map(scenario,cases))+'</section>'
             text+=''.join(state_text(s,coverage) for s in states)

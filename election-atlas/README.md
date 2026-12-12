@@ -1,6 +1,6 @@
 # U.S. Election Atlas
 
-The [web edition](https://tiki.vc/election-atlas/), [text edition](https://tiki.vc/election-atlas/text.html), [result source register](https://tiki.vc/election-atlas/review.html) and [November 28 PDF](https://tiki.vc/election-atlas/election-atlas-2026-11-28.pdf) use the same release data. The site runs as static files on Tiki.VC's existing GitHub Pages deployment.
+The [web edition](https://tiki.vc/election-atlas/), [text edition](https://tiki.vc/election-atlas/text.html), [result source register](https://tiki.vc/election-atlas/review.html) and [December 11 PDF](https://tiki.vc/election-atlas/election-atlas-2026-12-11.pdf) retain separate observation dates. The [Scenario Lab](https://tiki.vc/election-atlas/model.html) uses those starting cases and the December 11 congressional baseline. The site runs as static files on Tiki.VC's existing GitHub Pages deployment.
 
 ## Data and ownership
 
@@ -15,6 +15,12 @@ Gabriel Huang produced the original five election views. This edition starts wit
 
 The register distinguishes the status assigned to a displayed tally from what another reader could confirm against an official source. A statewide certification date does not establish that an older vote count matches the canvass. Use the document behind the status before changing a tally. When party or coalition control changes, reconcile the underlying records, map categories, legislative descriptions and related policy assumptions together.
 
+## Scenario Lab
+
+The model is deterministic. Its URLs store electoral and Senate flips against fixed baselines, the Democratic House total and optional comparison, policy, state and defection inputs. Preserve the baselines when extending this release so old links remain meaningful. The pin captures the federal map and House total. Vote assumptions, policy topic, Louisiana results and state stress settings apply across cases.
+
+Update `model.js` and `insights.js` together for the starting cases. The 40 held Democratic-aligned Senate seats plus 16 defenses give the 56-seat anchor. Update the House baseline and Louisiana selector in `model.html` and `model.js` when the two runoffs resolve. Keep `discussion.js` policy dates and evidence links aligned with the atlas. The independent `state-lab.js` uses the existing state chamber and veto data.
+
 ## Rebuild and verify
 
 From this directory, run the following on David in a task-owned staging copy. The data build uses Python 3.10 or later and its standard library. The browser checks and export use Python Playwright with Chromium. Set `ATLAS_CHROME` to an available Chrome executable when using a system browser. Neither the website nor its readers need Python or Playwright.
@@ -22,15 +28,16 @@ From this directory, run the following on David in a task-owned staging copy. Th
 ```sh
 python3 tools/build_atlas_data.py --input _source/atlas-2026-11-27.json.gz --output atlas-data.json
 python3 tools/verify_data.py atlas-data.json
-python3 tools/export_atlas.py . --edition 2026-11-28
+python3 tools/export_atlas.py . --edition 2026-12-11
 ```
 
 Serve the staging directory over loopback. Run the browser check against its URL with a trailing slash. Supply a local copy of axe-core to include automated accessibility checks.
 
 ```sh
 python3 tools/check_browser.py http://127.0.0.1:8000/ --axe /path/to/axe.min.js
+python3 tools/check_model.py http://127.0.0.1:8000/model.html --axe /path/to/axe.min.js
 ```
 
 The browser check exercises all 250 state/view combinations, an Alabama correction, Nebraska's unicameral legislature, keyboard selection, the three electoral maps and narrow-screen reflow. Also inspect the rendered PDF and try a policy/source lookup on a phone-sized viewport. Mark the distinction between these checks and a user study with human readers.
 
-For the next dated release, set its date in the evidence inventory and export command, update the PDF link in the app and this file, then commit the sources and regenerated outputs together. The published source is the main branch of chandr3w/tikivc. Confirm the Pages deployment and open a state deep link, a policy permalink, the text edition and the PDF on the public domain. Keep previous dated release PDFs addressable. The original evidence snapshot is retained for future comparisons.
+For the next dated release, set its date in the export command and change the inventory date only after a new evidence review, update the PDF link in the app and this file, then commit the sources and regenerated outputs together. The published source is the main branch of chandr3w/tikivc. Confirm the Pages deployment and open a state deep link, a policy permalink, the text edition and the PDF on the public domain. Keep previous dated release PDFs addressable. The original evidence snapshot is retained for future comparisons.

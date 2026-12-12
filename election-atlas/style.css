@@ -49,6 +49,9 @@ h1, .section-heading h2 { font-family: var(--serif); font-weight: 500; letter-sp
 h1 { font-size: clamp(2.75rem, 6vw, 5.3rem); margin: .3rem 0 .4rem; }
 .deck { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.18rem); max-width: 65ch; }
 .snapshot { color: var(--muted); margin-top: .7rem; font-size: .8rem; }
+.lab-entry { display:inline-block; background:#205644; color:white; padding:.6rem .95rem; border-radius:6px; font-weight:650; margin-top:.85rem; text-decoration:none; }
+.lab-entry:hover { background:#16392e; text-decoration:underline; }
+@media print { .lab-entry { display:none; } }
 .atlas { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--white); }
 .view-nav { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--border); background: #f2f4ee; }
 .view-nav button { border: 0; border-radius: 0; padding: .8rem .4rem; background: transparent; color: var(--muted); font-weight: 650; border-bottom: 3px solid transparent; }

@@ -1,12 +1,15 @@
 {
-  "as_of": "2026-11-28",
+  "as_of": "2026-12-11",
   "layers": [
     {
       "id": "federal",
       "title": "Congressional seats gained",
-      "as_of": "2026-11-24",
-      "note": "Selected changes based on media race calls. State certification follows its own schedule. AP had called at least 259 Democratic House wins and reported one uncalled contest and two runoffs.",
+      "as_of": "2026-12-11",
+      "note": "Selected changes based on reported results. The House count stands at 260 Democrats and 173 Republicans, with two Louisiana runoffs on December 12. State certification follows its own schedule.",
       "sources": [
+        {"label":"AP election results via NPR","url":"https://apps.npr.org/2026-election-results/"},
+        {"label":"Minnesota canvass, December 8","url":"https://www.mprnews.org/story/2026/12/08/jake-johnsons-upset-close-legislative-races-go-before-minnesota-canvassing-board"},
+        {"label":"Louisiana runoff guide","url":"https://apnews.com/article/48eccf29506ea83e797ca5790827858b"},
         {
           "label": "CBS 2026 House flip tracker",
           "url": "https://www.cbsnews.com/news/house-districts-flipped-2026-midterm-elections/"
@@ -41,10 +44,10 @@
         "IN": "U.S. House gains for Democrats in 5.",
         "KS": "U.S. Senate seat flipped Republican to Democratic.",
         "KY": "U.S. House gains for Democrats in 6.",
-        "LA": "AP reported two House races headed for December runoffs as of Nov. 24.",
+        "LA": "LA-05 and LA-06 go to runoffs on December 12. The two results will set the final House margin.",
         "ME": "U.S. House gains for Republicans in 2. U.S. Senate seat flipped Republican to Democratic.",
         "MI": "U.S. House gains for Democrats in 4, 7, 10.",
-        "MN": "AP still had MN-01 uncalled on Nov. 24, with a recount scheduled for Nov. 30.",
+        "MN": "Democrat Jake Johnson flipped MN-01 by 317 votes. The state canvassing board certified the result on December 8 after a recount.",
         "MO": "U.S. House gains for Democrats in 2.",
         "MS": "U.S. Senate seat flipped Republican to Democratic.",
         "MT": "U.S. House gains for Democrats in 1.",

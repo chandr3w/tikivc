@@ -362,6 +362,10 @@ function inspector() {
   const result = document.createDocumentFragment();
   result.append(heading(state.name), el('p', describe(state), 'key-result'));
   const related = el('div', undefined, 'state-research');
+  const model = new URL('model.html', location.href);
+  model.searchParams.set('local', selectedState);
+  model.hash = 'state-lab';
+  related.append(link('Test control and veto power in ' + state.name, model.href));
   const policyCount = window.ATLAS_INSIGHTS?.policies.filter(row => row.state === selectedState).length || 0;
   if (policyCount) {
     const target = new URL(location.href);
@@ -559,6 +563,7 @@ function buildScenarioMap(scenarios) {
     const summary = total + ' Democratic electoral votes. ' + (gainNames ? 'Gains from 2024: ' + gainNames + '. ' : '') +
       'The 226-vote baseline includes the District of Columbia and Nebraska’s 2nd District. Maine and Nebraska are shaded by their statewide 2024 winner. Their district-level allocations stay at the 2024 baseline in these cases.';
     byId('scenario-map-caption').textContent = summary;
+    byId('edit-case').href = 'model.html?scenario=' + row.id;
     map.setAttribute('aria-label', row.title + ' · ' + total + ' Democratic electoral votes');
     if (write) setParams({ scenario: row.id });
   }

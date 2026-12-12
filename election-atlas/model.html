@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2028 Scenario Lab · U.S. Election Atlas</title>
+  <meta name="description" content="Build and compare 2028 election scenarios. Change electoral votes, Senate races and House seats to test policy assumptions for startups.">
+  <link rel="icon" href="atlas-icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="model.css">
+  <link rel="stylesheet" href="state-lab.css">
+  <script defer src="insights.js"></script>
+  <script defer src="discussion.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="state-lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to scenario controls</a>
+<header class="masthead"><div class="wrap mast-inner">
+  <a class="brand" href="./"><img src="atlas-icon.svg" width="28" height="28" alt="">Election Atlas</a>
+  <nav class="page-nav" aria-label="Explore"><a href="./#atlas">2026 results</a><a href="#discussion">Policy implications</a><a href="#state-lab">State model</a><a href="#methods">Assumptions</a></nav>
+</div></header>
+<main class="wrap" id="main">
+  <div class="lab-head">
+    <div><p class="eyebrow">United States · December 11, 2026</p><h1>2028 Scenario Lab</h1></div>
+    <div class="actions"><button id="pin">Pin federal case</button><button id="copy" class="solid">Copy scenario link</button><button id="print">Print</button></div>
+  </div>
+  <div id="feedback" role="status"></div>
+  <noscript><p>Enable JavaScript to calculate scenarios, or <a href="text.html#scenarios">read the three original cases in text</a>.</p></noscript>
+  <div class="cases">
+    <span>Democratic cases</span>
+    <div id="presets" class="seg" role="group" aria-label="Choose starting case">
+      <button data-case="bear">Bear</button><button data-case="base">Base</button><button data-case="bull">Bull</button>
+    </div>
+    <button id="reset">Reset edits</button>
+    <strong id="result"></strong>
+  </div>
+  <div class="score" aria-live="polite" aria-atomic="true">
+    <section id="electors"></section><section id="senators"></section><section id="representatives"></section>
+  </div>
+  <aside id="compare" hidden><div><strong id="versus"></strong><p id="deltas"></p><p id="differences"></p></div><div class="actions"><button id="swap">Swap cases</button><button id="unpin">Remove pin</button></div></aside>
+  <section class="workbench" aria-label="Federal model">
+    <div class="canvas">
+      <div class="canvas-title">
+        <h2 id="map-title">Electoral College</h2>
+        <div class="seg" role="group" aria-label="Map layer"><button data-layer="ev">President</button><button data-layer="sen">Senate</button></div>
+      </div>
+      <p id="instruction"></p>
+      <svg id="lab-map" viewBox="-8 -6 1060 610" aria-hidden="true"></svg>
+      <div id="key"><span><i class="blue"></i>Democratic</span><span><i class="red"></i>Republican</span><span><i class="stripe"></i>Flipped</span><span id="off-year" hidden><i></i>No race</span></div>
+      <p id="map-note"></p>
+    </div>
+    <div class="inputs">
+      <h2 id="choices-title"></h2>
+      <p class="hint" id="choices-hint"></p>
+      <div id="close-races"></div>
+      <details id="more"><summary id="more-title"></summary><div id="other-races"></div></details>
+      <div class="house-input"><label for="house">Democratic House seats</label><input id="house" type="number" min="0" max="435" step="1" value="235">
+        <input id="seats" aria-label="Democratic House seats slider" type="range" min="0" max="435" value="235">
+        <p id="house-note"></p>
+      </div>
+      <details id="runoffs"><summary>2026 House starting point</summary>
+        <p>260 Democratic wins, 173 Republican wins and two Louisiana runoffs on December 12. Choose how many of the two Democrats win to set the comparison. The 2028 seat count is an independent input.</p>
+        <label for="la">Democratic runoff wins</label>
+        <select id="la"><option value="x">Unresolved</option><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+      </details>
+    </div>
+  </section>
+  <section class="leverage"><div><h2>What changes the outcome?</h2><p id="hinge"></p></div><div id="try"></div></section>
+  <details class="ledger" open><summary>Federal assumptions and comparison</summary><div id="ledger-content"></div></details>
+  <section id="coalition" class="chapter">
+    <p class="eyebrow">Vote math · January 2029</p>
+    <h2>Could a Democratic bill pass?</h2>
+    <p>Test how many Republican votes a proposal needs if some Democrats vote against it. Apply the same defections to each case, up to the size of its caucus.</p>
+    <div class="defections">
+      <label>House Democrats opposed <input id="house-no" type="number" value="0" min="0" max="435" step="1"></label>
+      <label>D-aligned senators opposed <input id="senate-no" type="number" value="0" min="0" max="100" step="1"></label>
+    </div>
+    <div id="votes" class="ledger" aria-live="polite"></div>
+    <p class="hint">All members vote. A Democratic vice president backs the bill in a tie. Cloture usually takes 60 votes if debate is contested. Eligible budget measures can avoid that hurdle. Passage still depends on floor access, the same text clearing both chambers and presidential action. <a href="https://www.senate.gov/about/powers-procedures/voting.htm">Senate voting rules</a></p>
+  </section>
+  <section id="discussion" class="chapter">
+    <p class="eyebrow">From elections to operating decisions</p>
+    <h2>What could actually change?</h2>
+    <div class="seg" role="group" aria-label="Choose policy topic"><button data-topic="ai">AI regulation</button><button data-topic="power">Power &amp; siting</button><button data-topic="funding">Federal funding</button></div>
+    <div id="analysis" aria-live="polite"></div>
+  </section>
+  <section id="state-lab" aria-label="State policy stress test"></section>
+  <section id="methods" class="chapter">
+    <h2>Assumptions and sources</h2>
+    <div class="method-grid">
+      <article><h3>How to read the cases</h3><p>Bear, base and bull describe Democratic electoral performance. They are the November 28 scenarios, with independently adjustable outcomes and no probability weights. All votes are allocated to two sides. The model holds district boundaries and allocation rules fixed. It does not simulate polling error, candidate quality, turnout or correlated swings.</p><a href="./#scenarios">Read the original scenario narratives</a></article>
+      <article><h3>Electoral votes</h3><p>The 2024 result gives Democrats 226 electors. The model counts 538 electors, including D.C. and separate statewide and district votes for Maine and Nebraska. At 269 each, the incoming House votes by state delegation for president, requiring 26 states. The Senate chooses the vice president. The House seat total alone cannot resolve this outcome.</p><a href="https://www.archives.gov/electoral-college/2024">2024 returns</a> · <a href="https://www.archives.gov/electoral-college/faq">Contingent election rules</a></article>
+      <article><h3>Congressional inputs</h3><p>The December 11 House snapshot includes Minnesota’s certified 1st District result. The Senate starts with 56 Democratic-aligned seats, including two independents. The 35 modeled races comprise 34 Class III seats and Tennessee’s expected special election. The other 65 seats stay fixed. Future vacancies could change this set.</p><a href="https://apps.npr.org/2026-election-results/">AP returns via NPR</a> · <a href="https://apnews.com/article/48eccf29506ea83e797ca5790827858b">Louisiana runoffs</a> · <a href="https://www.senate.gov/senators/Class_III.htm">Class III</a> · <a href="https://ballotpedia.org/United_States_Senate_elections,_2028">2028 calendar</a></article>
+      <article><h3>Power and timing</h3><p>These results describe January 20, 2029 onward. Congress takes office January 3. The outgoing vice president can break ties until the new term begins. A new vice president may break a 50–50 tie. The policy discussion assumes party cohesion. Changing defections affects the vote table only.</p><a href="https://www.senate.gov/about/powers-procedures/voting.htm">Senate voting</a> · <a href="https://constitution.congress.gov/constitution/amendment-20/">Transition dates</a> · <a href="./review.html">2026 evidence register</a></article>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-footer">U.S. Election Atlas · Based on Gabriel Huang’s election research · <a href="./#sources">Sources and downloads</a></footer>
+</body></html>

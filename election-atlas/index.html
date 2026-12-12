@@ -26,7 +26,8 @@
         <a href="#atlas">Atlas</a>
         <a href="#changes">Change register</a>
         <a href="#policy">Startup policy</a>
-        <a href="#scenarios">2028 scenarios</a>
+        <a href="model.html">Scenario Lab</a>
+        <a href="#scenarios">2028 cases</a>
         <a href="#sources">Sources</a>
       </nav>
     </div>
@@ -36,6 +37,7 @@
       <p class="eyebrow">United States <span>·</span> 2026 election cycle</p>
       <h1>U.S. Election Atlas</h1>
       <p class="deck">Explore 2026 election results, projected 2027 state control, startup policy, and scenarios for 2028.</p>
+      <a class="lab-entry" href="model.html">Model a 2028 outcome</a>
       <p id="snapshot" class="snapshot">Loading election snapshot…</p>
     </header>
     <section id="atlas" class="atlas" aria-labelledby="atlas-title">
@@ -115,11 +117,12 @@
     <section class="editorial" id="scenarios" aria-labelledby="scenario-title">
       <div class="section-heading">
         <h2 id="scenario-title">2028 scenarios</h2>
-        <p>Conditional paths to the presidency and control of Congress, with the assumptions behind each case.</p>
+        <p>November 28 starting cases. Open the model to change the map, compare Congress and test the effect on startup policy.</p>
       </div>
       <div id="scenario-map-panel" class="scenario-map-panel" hidden>
         <h3>Presidential Electoral College</h3>
         <div id="scenario-switch" class="scenario-switch" aria-label="Presidential scenario map cases"></div>
+        <a class="lab-entry" id="edit-case" href="model.html">Edit this case in Scenario Lab</a>
         <ul class="legend" aria-label="Presidential map legend">
           <li><span class="swatch D"></span>2024 Democratic baseline</li>
           <li><span class="swatch R"></span>2024 Republican baseline</li>
@@ -130,12 +133,18 @@
       </div>
 
       <div id="scenario-records" class="card-grid"></div>
+      <div class="source-actions" aria-label="Discussion examples">
+        <a class="secondary" href="model.html?scenario=base&amp;model=base~MI.NE2.PA.WI~GA.OH~235&amp;pin=base~MI.NV.PA.WI~GA.OH~235">Test a 269–269 tie</a>
+        <a class="secondary" href="model.html?scenario=bull&amp;senate-no=2#coalition">Test two Senate defections</a>
+        <a class="secondary" href="model.html?local=GA&amp;upper=2#state-lab">Flip two Georgia Senate seats</a>
+      </div>
     </section>
     <section class="editorial sources" id="sources" aria-labelledby="sources-title">
       <div class="section-heading"><h2 id="sources-title">Sources &amp; downloads</h2></div>
       <div class="source-actions">
         <a class="secondary" href="./text.html">Full text atlas</a>
-        <a class="primary" href="./election-atlas-2026-11-28.pdf">Updated release PDF</a>
+        <a class="primary" href="./election-atlas-2026-12-11.pdf">December 11 PDF</a>
+        <a class="secondary" href="./election-atlas-2026-11-28.pdf">November 28 PDF</a>
         <a class="secondary" href="https://raw.githubusercontent.com/ghuang12345/election-atlas/0e785226c6dfcd7a5ab517fe8cf291f12aa80b88/election-atlas.pdf">Original Nov. 27 PDF</a>
         <button type="button" id="print">Print current page</button>
       </div>
