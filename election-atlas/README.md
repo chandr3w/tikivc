@@ -19,7 +19,13 @@ The register distinguishes the status assigned to a displayed tally from what an
 
 The model is deterministic. Its URLs store electoral and Senate flips against fixed baselines, the Democratic House total and optional comparison, policy, state and defection inputs. Preserve the baselines when extending this release so old links remain meaningful. The pin captures the federal map and House total. Vote assumptions, policy topic, Louisiana results and state stress settings apply across cases.
 
-Update `model.js` and `insights.js` together for the starting cases. The 40 held Democratic-aligned Senate seats plus 16 defenses give the 56-seat anchor. Update the House baseline and Louisiana selector in `model.html` and `model.js` when the two runoffs resolve. Keep `discussion.js` policy dates and evidence links aligned with the atlas. The independent `state-lab.js` uses the existing state chamber and veto data.
+Update `federal.js` and `insights.js` together for the starting cases. The 40 held Democratic-aligned Senate seats plus 16 defenses give the 56-seat anchor. Update the House baseline and Louisiana selector in `model.html` and `model.js` when the two runoffs resolve. Keep `discussion.js` policy dates and evidence links aligned with the atlas. The independent `state-lab.js` uses the existing state chamber and veto data.
+
+## 2028–2032 policy scenarios
+
+[Policy scenarios](https://tiki.vc/election-atlas/paths.html) uses the same `federal.js` electoral units, government rules and URL encoding as the 2028 map. `paths.js` applies a selectable 2030 census projection, the 2030 and 2032 Senate cohorts, House assumptions and company sensitivities. Retain the 34 regular Class III winners from 2028 and remove the Tennessee special before adding the 21 returning Class II seats in 2030. Replace Class II with the 2032 returns two years later. Check the method text and change vector together when the apportionment illustration changes.
+
+Maintain fiscal policy records in `policy-fiscal.js`, and the remaining records and illustrative company inputs in `policies.js`. The enactment setting is an explicit assumption. Statutory facts, potential amendments and financial illustrations have distinct roles. Share links include edited inputs in the URL. No company inputs are collected in an application database. The dated PDF covers the original atlas and its three 2028 cases.
 
 ## Rebuild and verify
 
@@ -36,6 +42,7 @@ Serve the staging directory over loopback. Run the browser check against its URL
 ```sh
 python3 tools/check_browser.py http://127.0.0.1:8000/ --axe /path/to/axe.min.js
 python3 tools/check_model.py http://127.0.0.1:8000/model.html --axe /path/to/axe.min.js
+python3 tools/check_paths.py http://127.0.0.1:8000/paths.html --axe /path/to/axe.min.js
 ```
 
 The browser check exercises all 250 state/view combinations, an Alabama correction, Nebraska's unicameral legislature, keyboard selection, the three electoral maps and narrow-screen reflow. Also inspect the rendered PDF and try a policy/source lookup on a phone-sized viewport. Mark the distinction between these checks and a user study with human readers.

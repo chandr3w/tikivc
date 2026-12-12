@@ -6,6 +6,7 @@ body { font-size: 1rem; }
 .lab-head { padding:1.8rem 0 1rem; }
 .lab-head h1 { font-size:clamp(2.2rem,4.2vw,3.65rem);margin: .22rem 0 0; }
 .actions { justify-content:flex-start;gap:.45rem; }
+.actions .lab-entry {margin:0;font-size:.9rem;}
 button,select,input,summary { font-size:.9rem; }
 button { font-weight:600;min-height:40px; }
 button:disabled { opacity:.52;cursor:default; }

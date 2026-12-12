@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2028–2032 policy scenarios · U.S. Election Atlas</title>
+  <meta name="description" content="Follow a US policy from the 2028 election through the 2030 midterms and 2032 election. Compare electoral maps, Congress and startup exposure.">
+  <link rel="icon" href="atlas-icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="model.css">
+  <link rel="stylesheet" href="paths.css">
+  <script defer src="insights.js"></script>
+  <script defer src="federal.js"></script>
+  <script defer src="policy-fiscal.js"></script>
+  <script defer src="policies.js"></script>
+  <script defer src="paths.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to election assumptions</a>
+<header class="masthead"><div class="wrap mast-inner">
+  <a class="brand" href="./"><img src="atlas-icon.svg" width="28" height="28" alt="">Election Atlas</a>
+  <nav class="page-nav" aria-label="Explore"><a href="model.html" id="back">2028 map</a><a href="#policy">Policy impact</a><a href="#compare-paths">All nine paths</a><a href="#method">Assumptions</a></nav>
+</div></header>
+<main class="wrap" id="main">
+  <div class="lab-head">
+    <div><p class="eyebrow">United States · December 11, 2026</p><h1>2028–2032 policy scenarios</h1></div>
+    <div class="actions"><button id="reset-path">Reset</button><button id="share" class="solid">Copy scenario link</button><button id="print">Print</button></div>
+  </div>
+  <div id="feedback" role="status"></div>
+  <noscript><p>Please enable JavaScript to model a path. <a href="text.html">Read the original 2028 cases</a>.</p></noscript>
+  <p class="lead">Choose Democratic performance in each election. Follow one proposal through three Congresses. These cases carry no probability weights.</p>
+  <section aria-label="Election path" class="timeline">
+    <div class="term">
+      <div class="term-head"><h2>2028</h2><span>President &amp; Congress</span></div>
+      <div class="seg" aria-label="2028 Democratic case" role="group" id="start"></div>
+      <div id="score28" class="outcome" aria-live="polite"></div>
+      <a id="edit" href="model.html">Edit 2028 races on the map →</a>
+    </div>
+    <div class="term">
+      <div class="term-head"><h2>2030</h2><span>Midterms</span></div>
+      <div class="seg" aria-label="2030 Democratic case" role="group" id="mid"></div>
+      <div id="score30" class="outcome" aria-live="polite"></div>
+      <button class="link" id="edit30">Edit 2030 seats</button>
+    </div>
+    <div class="term">
+      <div class="term-head"><h2>2032</h2><span>President &amp; Congress</span></div>
+      <div class="seg" aria-label="2032 Democratic case" role="group" id="end"></div>
+      <div id="score32" class="outcome" aria-live="polite"></div>
+      <button class="link" id="edit32">Edit 2032 states and seats</button>
+    </div>
+  </section>
+  <section class="census" aria-label="Electoral College sensitivity">
+    <div><h2 id="census-title">2032 electoral votes</h2><p id="effect"></p></div>
+    <label>2032 allocation<select id="allocation"><option value="projected">Illustrative 2030 census</option><option value="fixed">Keep 2028 allocation</option></select></label>
+  </section>
+  <details id="adjust">
+    <summary>Change the midterms, 2032 seats or individual state winners</summary>
+    <div class="settings">
+      <div><h3>Democratic seats won</h3><p class="hint">Senate inputs count only the 33 regular races in each year. House inputs count all 435 seats.</p>
+        <div class="fields">
+          <label>2030 Senate <input id="s30" type="number" min="0" max="33"></label>
+          <label>2030 House <input id="h30" type="number" min="0" max="435"></label>
+          <label>2032 Senate <input id="s32" type="number" min="0" max="33"></label>
+          <label>2032 House <input id="h32" type="number" min="0" max="435"></label>
+        </div>
+        <p id="carry" class="hint"></p>
+      </div>
+      <div><h3>2032 presidential map</h3><p class="hint">Switch a winner or start from your 2028 map. Maine and Nebraska districts are separate.</p>
+        <div class="choices"><select id="unit" aria-label="2032 electoral contest"></select><button id="flip">Switch winner</button><button id="repeat">Repeat 2028 winners</button></div>
+        <p id="changes"></p>
+      </div>
+    </div>
+  </details>
+  <section id="policy" class="chapter">
+    <p class="eyebrow">Startup exposure</p><h2>Which policies could change?</h2>
+    <div id="topics" role="group" aria-label="Policy"></div>
+    <div class="policy-detail" aria-live="polite">
+      <div class="brief">
+        <div><p class="eyebrow">Current law and implementation</p><h3 id="subject"></h3><p id="baseline"></p><p id="sources"></p></div>
+        <div><p class="eyebrow">Hypothetical legislation</p><p id="action"></p>
+          <label>Assume this proposal becomes law<select id="enact"><option value="none">Leave open</option><option value="2029">In 2029</option><option value="2031">In 2031</option><option value="2033">In 2033</option></select></label>
+        </div>
+      </div>
+      <div id="stages" class="timeline"></div>
+      <div class="exposure">
+        <div><h3>Company sensitivity</h3><p class="hint">Use illustrative figures. Inputs appear in the URL and stay independent of election results.</p></div>
+        <label><span id="label-x"></span><input id="x" type="number" min="0" max="1000000000000" step="any"></label>
+        <label><span id="label-y"></span><input id="y" type="number" min="0" step="any"></label>
+        <div><output for="x y" id="amount"></output><p id="metric"></p></div>
+        <p id="example-note" class="hint"></p>
+      </div>
+      <div class="conclusion">
+        <div><h3>Operating decision</h3><p id="impact"></p></div>
+        <div><h3>Evidence to watch</h3><p id="watch"></p></div>
+        <div><h3>What survives a reversal?</h3><p id="later"></p></div>
+      </div>
+    </div>
+  </section>
+  <section id="compare-paths" class="chapter">
+    <p class="eyebrow">Compare the alternatives</p><h2>Nine paths to 2033</h2>
+    <p id="matrix-intro"></p>
+    <div class="ledger"><table id="matrix" aria-label="Government after 2032 by Democratic case in 2028 and 2032"></table></div>
+  </section>
+  <section id="method" class="chapter"><h2>How to interpret the model</h2>
+    <div class="method-grid">
+      <article><h3>Starting cases</h3><p>Bear, base and bull describe weaker, middle and stronger Democratic results. For both presidential years the cases add Michigan, then Pennsylvania, Wisconsin and Nevada, then Arizona, Georgia and North Carolina to the Democratic 2024 map. The 2032 map is independent unless you copy 2028. A 269 tie leaves the executive unresolved. A tied Senate follows the vice president under the two-party assumption.</p><a href="https://www.archives.gov/electoral-college/faq">Contingent elections</a> · <a href="model.html#methods">2028 inputs</a></article>
+      <article><h3>The census experiment</h3><p>One published projection extrapolates 2020–25 population trends. Apply only its seat changes. Texas gains four, Florida three, and AZ, GA, ID, NC and UT one each. California loses four, New York two, and IL, MN, OR, PA, RI and WI one each. The total stays at 538. The actual 2030 count and redistricting remain unknown.</p><a href="https://www.osbm.nc.gov/blog/2026/02/02/could-nc-add-us-house-seat-2030">NC State Data Center projection</a> · <a href="https://www.archives.gov/electoral-college/allocation">Electoral allocation</a></article>
+      <article><h3>Congress and the midterms</h3><p>These are illustrative seat assumptions. In 2030 Democrats win 15, 17 or 21 Class I seats and lose 40, lose 20 or gain 15 House seats from 2028, bounded at 0 and 435. In 2032 they win 17, 19 or 25 Class II seats and hold 208, 222 or 248 House seats. All 34 Class III seats from 2028 carry through 2032. The 21 Democratic-aligned Class II seats are held through 2030. The Tennessee special expires in 2031. No further vacancies are modeled.</p><a href="https://www.senate.gov/senators/Class_I.htm">Class I</a> · <a href="https://www.senate.gov/senators/Class_II.htm">Class II</a> · <a href="https://www.senate.gov/senators/Class_III.htm">Class III</a></article>
+      <article><h3>Legislation and timing</h3><p>Each period starts after the January transition. Party responses are illustrative negotiating positions. Vote gaps assume full attendance and cohesion for the president’s party. The detailed 2028 map’s defection controls apply only there. Selecting an enactment year assumes a coalition, identical bills, presidential approval and continued effect subject to stated deadlines. A later election alone cannot repeal a statute.</p><a href="https://www.senate.gov/about/powers-procedures/filibusters-cloture.htm">Cloture</a> · <a href="https://www.budget.senate.gov/chairman/budget-points-of-order/">Reconciliation limits</a></article>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-footer">U.S. Election Atlas · Original research by Gabriel Huang · <a href="./#sources">Sources and downloads</a></footer>
+</body>
+</html>
