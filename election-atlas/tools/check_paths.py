@@ -12,7 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 def check_economy(page):
     q = page.locator
     expect(q("#layers button")).to_have_count(8)
-    expect(q("#topics button")).to_have_count(23)
+    expect(q("#topics button")).to_have_count(26)
     expect(q("#all-paths tbody tr")).to_have_count(27)
     expect(q("#path-weight")).to_contain_text("5.54%")
     expect(q("#prob02")).to_contain_text("20.8%")
@@ -81,6 +81,105 @@ def check_economy(page):
     q("#sensitivity-table summary").click()
 
 
+def check_job_quality(page, url):
+    q = page.locator
+    page.goto(url+"?economy=jobless&policy=first-job", wait_until="networkidle")
+    expect(q("#changes-table .computed td").first).to_have_text("63.8%")
+    expect(q("#changes-table .computed td").last).to_have_text("30.0%")
+    expect(q("#incumbency")).to_contain_text("49.7% → 62.7%")
+    expect(q("#gap-note")).to_contain_text("$50.47B")
+    with page.expect_download() as download:
+        q("#export").click()
+    with open(download.value.path(), encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 27
+    for col in ("joint_probability", "jobs_only_probability"):
+        assert math.isclose(sum(float(r[col]) for r in rows), 1)
+    first = rows[0]
+    assert math.isclose(float(first["earnings_gap_bn_2028"]), 2.25*60*(.18+.82*.28*.3)+3*.25*45*.5)
+    assert math.isclose(float(first["insurance_payment_bn_2032"]), 8.25*(1-.35*.3)*7.5*.25)
+    assert math.isclose(float(first["restored_payment_bn_2028"]), 2.25*.28*.78*.25)
+    assert math.isclose(float(first["firstJob_payment_bn_2032"]), 1.5)
+    for y in ("2028", "2032"):
+        assert math.isclose(float(first["earnings_gap_bn_"+y]), sum(float(first[k+"_bn_"+y]) for k in ("lower_pay","fewer_hours","delayed_entry")))
+    q("#jobs-only").click()
+    expect(q("#prob02")).to_have_text("24.1%")
+    expect(q("#changes-table .difference td").first).to_have_text("0.00 pp")
+    q("#jobs-only").click()
+    q("#use-cut").uncheck()
+    expect(q("#cut28")).to_be_disabled()
+    expect(q("#changes-table .contribution").first).to_contain_text("0.00 pp")
+    q("#use-cut").check()
+    q("#cohorts summary").click()
+    for name, value in (("retained28","10"),("slower28","5"),("earnings-response","0")):
+        q("#"+name).fill(value)
+        q("#"+name).press("Tab")
+    expect(q("#gap-note")).to_contain_text("$80.47B")
+    expect(q("#changes-table .computed td").first).to_have_text("60.2%")
+    q("#restore-quality").click()
+    q("#allocation").select_option("fixed")
+    expect(q("#changes-table .computed td").last).to_have_text("62.2%")
+    q("#outcome").select_option("bull")
+    expect(q("#changes-table .computed td").first).to_have_text("27.2%")
+    expect(q("#changes-table .computed td").last).to_have_text("30.0%")
+    q("#blend").click()
+    q("#entry32").fill("50")
+    q("#entry32").press("Tab")
+    q("#takeup").fill("10")
+    q("#takeup").press("Tab")
+    page.reload(wait_until="networkidle")
+    expect(q("#bridges article").last).to_contain_text("1.5M missing")
+    expect(q("#bridges article").last).to_contain_text("$750M")
+    q("#bridges article").last.locator("button.link").click()
+    expect(q("#channel")).to_have_value("entry")
+    q("#sector").select_option("ai")
+    q("#company-search").fill("Fin AI")
+    expect(q("#company-list button:visible")).to_have_count(1)
+    expect(q("#investment h3")).to_have_text("Intercom")
+    q("#investment button").click()
+    expect(q("#action")).to_contain_text("$5,000")
+    q("#company-jump button").first.click()
+    expect(q("#investment h3")).to_have_text("Handshake")
+    q("#clear-companies").click()
+    expect(q("#company-list button:visible")).to_have_count(16)
+    for i in range(16):
+        q("#company-list button").nth(i).click()
+        assert q("#investment a").get_attribute("href").startswith("https://")
+        assert q("#investment h4").count()==3
+        assert q(".company-terms p").count()==2
+        assert "undefined" not in q(".company-terms").text_content()
+    q('[data-company="argyle"]').click()
+    q(".company-terms summary").click()
+    expect(q(".company-terms")).to_contain_text("Democratic trifecta")
+    q("#start button").first.click()
+    q(".company-terms summary").click()
+    expect(q(".company-terms")).to_contain_text("Republican trifecta")
+    assert page.evaluate("""() => {
+      const all=[...workTechnologies,...industryTechnologies];
+      return new Set(all.map(c=>c.company)).size===16 && Object.keys(policyLayers).every(k=>all.filter(c=>c.layer===k).length===2) &&
+        all.every(c=>policyPaths.some(p=>p.id===c.policy) && c.risk && c.test && c.transmission && c.evidence);
+    }""")
+    # Every subset uses the same unemployment path. No overlap between
+    # lost hours and lower hourly pay. Blends sum complete histories.
+    assert page.evaluate("""() => {
+      const near=(a,b)=>Math.abs(a-b)<1e-9;
+      const run=s=>atlasEconomy.evaluate(new URLSearchParams(s));
+      for (const economy of ['boom','jobless','transition','slump','mix']) {
+        const d=run('economy='+economy);
+        for (const sub of d.comparisons) {
+          if (!near(sub.paths.reduce((s,r)=>s+r.prob,0),1)) return false;
+          if (sub.periods.some((p,i)=>!near(p.unemployment,d.periods[i].unemployment))) return false;
+        }
+        const zero=run('economy='+economy+'&response=0');
+        if(zero.comparisons.some(r=>!near(r.totals[0][2],.2))) return false;
+      }
+      const saturated=run('cut28=100&part28=100&entry28=0').periods[0];
+      if (!near(saturated.earningsGap,saturated.working*60) || !near(saturated.insurance,saturated.working*10)) return false;
+      const mix=run('economy=mix&entry32=50');
+      return mix.paths.every(r=>near(r.prob,mix.alternatives.reduce((s,a,i)=>s+mix.shares[i]*a.paths.find(t=>t.path.join()==r.path.join()).prob,0)));
+    }""")
+
+
 def check(url, axe):
     with sync_playwright() as pw:
         opts = {"args": ["--disable-dev-shm-usage", "--renderer-process-limit=1"]}
@@ -91,7 +190,8 @@ def check(url, axe):
             page.set_default_timeout(7000)
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto(url, wait_until="networkidle")
+            check_job_quality(page, url)
+            page.goto(url+"?quality=0", wait_until="networkidle")
             q = page.locator
             check_economy(page)
             expect(q("#score32")).to_contain_text("264 D · 274 R")
@@ -136,7 +236,7 @@ def check(url, axe):
             for layer, items in {
                 "venture": {"qsbs":"$5,000,000","domestic-rd":"$105,000","carried-interest":"$7,200,000","corporate-tax":"$200,000"},
                 "ai": {"ai":"500","ai-retraining":"$3,600,000","training-rights":"$250,000"},
-                "labor": {"h1b":"$108,000","worker-classification":"$750,000","automation":"$1,200,000"},
+                "labor": {"h1b":"$108,000","worker-classification":"$750,000","automation":"$1,200,000","wage-insurance":"$600,000","hours-credit":"$62,400","first-job":"$400,000"},
                 "health": {"medicaid":"$48,000","medicare-telehealth":"$432,000","drug-prices":"$1,800,000"},
                 "finance": {"stablecoins":"$75,000","fed-master-account-clock":"$1,200,000","token-markets":"$280,000"},
                 "industry": {"chip-credit":"$28,000,000","steel-tariffs":"$500,000"},
@@ -170,6 +270,8 @@ def check(url, axe):
             expect(q("#amount")).to_have_text("$5,000,000")
             q("#adjust summary").click()
             q("#sensitivity-table summary").click()
+            q("#cohorts summary").click()
+            q(".company-terms summary").click()
             for width in (320, 390, 820, 1420):
                 page.set_viewport_size({"width": width, "height": 850})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
@@ -182,7 +284,7 @@ def check(url, axe):
                     }""")
                     assert not failures, (width, failures)
             assert not errors, errors
-    print("27 paths, 56 electoral units, nine matrix cells, Tennessee rollover, ties, 23 policy calculations, probability normalization, CSV export, shared inputs and four widths passed.")
+    print("27 paths, 56 electoral units, nine matrix cells, Tennessee rollover, ties, 26 policy calculations, eight labor combinations, 16 companies, probability normalization, CSV export, shared inputs and four widths passed.")
     if axe:
         print("Automated WCAG A/AA checks passed.")
 

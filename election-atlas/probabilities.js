@@ -41,7 +41,17 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
       };
       row.append(field);
     }
-    $('assumptions').append(row);
+    const bit={cut:1,part:2,entry:4}[key];
+    if(bit) {
+      const toggle=document.createElement('input');
+      toggle.type='checkbox';
+      toggle.id='use-'+key;
+      toggle.onchange=()=>set({quality:current.config.quality^bit});
+      const title=node('label','');
+      title.append(toggle,row.firstChild);
+      row.prepend(title);
+    }
+    $(bit?'quality-inputs':'assumptions').append(row);
   }
   $('restore-economy').onclick=()=>selectEconomy(current.config.preset);
   $('blend').onclick=()=>selectEconomy(current.config.blended?'transition':'mix');
@@ -62,7 +72,8 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
   });
   $('apply-mix').onclick=()=>{
     const mix=Object.fromEntries(showMix().map((v,i)=>['mix'+i,v]));
-    set({...mix,economy:'mix',...Object.fromEntries(keys.map(key=>[key,null]))});
+    const reset=current.config.blended?{}:Object.fromEntries(keys.map(key=>[key,null]));
+    set({...mix,economy:'mix',...reset});
     $('economy').scrollIntoView();
     $('blend').focus({preventScroll:true});
   };
@@ -134,7 +145,7 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     }
     const dem=bullGiven(true), rep=bullGiven(false);
     const later=dem&&rep?'The 2032 bull probability is '+dem+' if Democrats win in 2028 and '+rep+' if Republicans win.':'Your starting weights exclude one party from the 2028 presidency.';
-    $('labor-effect').textContent='At fixed growth and inflation, AI displacement '+delta+'. '+later;
+    $('labor-effect').textContent='At fixed growth and inflation, the modeled AI labor shock '+delta+'. '+later;
     $('live-scores').textContent='Economic stress before party signs or persistence, 2028 / 2030 / 2032 · '+periods.map(p=>p.pressure.toFixed(3)).join(' / ')+'.';
   }
   $('odds').append(node('span','Election'),...cases.map(n=>node('span',n)));
@@ -179,7 +190,7 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     return t;
   }
   function comparison(data) {
-    const rows=[{...data,name:'Current inputs'},...data.alternatives,{...data.blended,name:'Weighted mix'},{...data.counterfactual,name:'No AI displacement'}].map(item=>[
+    const rows=[{...data,name:'Current inputs'},...data.alternatives,{...data.blended,name:'Weighted mix'},{...data.counterfactual,name:'No AI labor shock'}].map(item=>[
       item.name,...[0,2].flatMap(i=>[millions(item.periods[i].gap),pct(item.totals[i][0]),pct(item.totals[i][1]),pct(item.totals[i][2])])
     ]);
     $('econ-comparison').replaceChildren(cellTable(['Economy','2028 out','Bear ’28','Base ’28','Bull ’28','2032 out','Bear ’32','Base ’32','Bull ’32'],rows));
@@ -221,9 +232,17 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
   $('export').onclick=()=>{
     const data=current;
     const labels=['2028','2030','2032'];
-    const header=[...labels.map(y=>'case_'+y),'joint_probability',...labels.map(y=>'conditional_'+y),'allocation','response_pct','seeking_pct','economy',...Object.keys(presets).map(id=>'mix_'+id),...weights.flatMap((_,i)=>ids.map(id=>'weight_'+years[i]+'_'+id)),...labels.flatMap(y=>['gross_m','rehired_pct','baseline_u','gdp','pce','still_out_m','unemployment','control','dem_ev','dem_senate','dem_house'].map(k=>k+'_'+y))];
-    const rows=data.paths.map(row=>[...row.path,row.prob,...row.conditional,$('allocation').value,data.config.response,data.config.seeking,data.config.blended?'mix':data.config.preset,...(data.config.blended?data.shares:['','','','']),...data.config.priors.flat(),
-      ...data.periods.flatMap((p,i)=>[p.lost,p.hired,p.other,p.gdp,p.pce,p.gap,p.unemployment,row.terms[i].control,i===1?'':row.terms[i].ev,row.terms[i].senate,row.terms[i].house])]);
+    const baseline=new Map(data.comparisons[0].paths.map(row=>[row.path.join('.'),row.prob]));
+    const periodFields={
+      lost:'gross_m',hired:'rehired_pct',other:'baseline_u',gdp:'gdp',pce:'pce',gap:'still_out_m',unemployment:'unemployment',
+      cut:'pay_cut_pct',part:'part_time_pct',entry:'first_job_shortfall_pct',shortHours:'involuntary_pt_m',missed:'missed_starts_m',
+      staying:'retained_m',wageDrag:'pay_shortfall_pct',retainedLoss:'retained_gap_bn',payLoss:'lower_pay_bn',hoursLoss:'fewer_hours_bn',
+      entryLoss:'delayed_entry_bn',earningsGap:'earnings_gap_bn'
+    };
+    const budgets=['insurance','restored','firstJob'];
+    const header=[...labels.map(y=>'case_'+y),'joint_probability','jobs_only_probability','weekly_hours_lost','planned_starts_m','delay_months','quality_mask','earnings_response_pct','participation_pct',...labels.map(y=>'conditional_'+y),'allocation','response_pct','seeking_pct','economy',...Object.keys(presets).map(id=>'mix_'+id),...weights.flatMap((_,i)=>ids.map(id=>'weight_'+years[i]+'_'+id)),...labels.flatMap(y=>[...Object.values(periodFields),...budgets.map(k=>k+'_payment_bn'),'control','dem_ev','dem_senate','dem_house'].map(k=>k+'_'+y))];
+    const rows=data.paths.map(row=>[...row.path,row.prob,baseline.get(row.path.join('.')),data.config.hours,data.config.starts,data.config.delay,data.config.quality,data.config.sensitivity,data.config.takeup,...row.conditional,$('allocation').value,data.config.response,data.config.seeking,data.config.blended?'mix':data.config.preset,...(data.config.blended?data.shares:['','','','']),...data.config.priors.flat(),
+      ...data.periods.flatMap((p,i)=>[...Object.keys(periodFields).map(k=>p[k]),...budgets.map(k=>p[k]*data.config.takeup/100),row.terms[i].control,i===1?'':row.terms[i].ev,row.terms[i].senate,row.terms[i].house])]);
     const url=URL.createObjectURL(new Blob([[header,...rows].map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');
     a.href=url;
@@ -237,13 +256,16 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     mix.forEach((n,i)=>$('mix'+i).value=n);
     showMix();
     $('blend').setAttribute('aria-pressed',blended);
-    $('input-note').textContent=blended?'Weighted averages across four outlooks. Choose any single economy to edit the inputs, or change weights under Compare economies.':'Enter cumulative U.S. workers displaced since November 2026. Count each person once.';
+    $('input-note').textContent=blended?'Weighted averages across four outlooks. Choose a single economy to edit these five inputs. Edit pay, hours and first jobs below.':'Enter cumulative U.S. workers displaced since November 2026. Count each person once.';
     let changed=false;
     values.forEach((v,i)=>v.forEach((n,j)=>{
       const field=$(fields[j][0]+(i?32:28));
       const period=data.periods[i*2];
-      field.disabled=blended;
-      field.value=blended?+period[fields[j][0]].toFixed(2):n;
+      const enabled=j<5 || !!(data.config.quality&(1<<(j-5)));
+      if(j>=5) $('use-'+fields[j][0]).checked=enabled;
+      field.disabled=j<5?blended:!enabled;
+      if(j>=5) field.step=blended?'any':fields[j][4];
+      field.value=enabled?(blended?+period[fields[j][0]].toFixed(2):n):0;
       changed ||= n!==presets[preset].values[i][j];
     }));
     const description=blended?'Blend · '+Object.values(presets).map((p,i)=>p.name+' '+pct(data.shares[i])).join(', '):presets[preset].name+(changed?' · edited':'');

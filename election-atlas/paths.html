@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI, jobs and US elections, 2028–32 · U.S. Election Atlas</title>
-  <meta name="description" content="Test how AI job displacement, rehiring, growth and inflation affect 27 election scenarios and 23 startup policy cases across eight sectors.">
+  <meta name="description" content="Model how AI displacement, lower wages, lost hours and fewer first jobs affect 27 election paths, 26 policy cases and 16 companies across eight sectors.">
   <link rel="icon" href="../waterfall/assets/atas-mark-white.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atas.css">
   <link rel="stylesheet" href="paths.css">
+  <link rel="stylesheet" href="work.css">
   <script defer src="insights.js"></script>
   <script defer src="federal.js"></script>
   <script defer src="policy-fiscal.js"></script>
@@ -16,6 +17,10 @@
   <script defer src="policy-sector.js"></script>
   <script defer src="policy-extensions.js"></script>
   <script defer src="policies.js"></script>
+  <script defer src="policy-work.js"></script>
+  <script defer src="technology-work.js"></script>
+  <script defer src="technology-industry.js"></script>
+  <script defer src="work.js"></script>
   <script defer src="economy.js"></script>
   <script defer src="probabilities.js"></script>
   <script defer src="paths.js"></script>
@@ -24,12 +29,12 @@
 <a class="skip" href="#main">Skip to economic assumptions</a>
 <header class="masthead"><div class="wrap mast-inner">
   <a class="brand" href="./"><img src="../waterfall/assets/atas-logo-white.png" width="92" height="23" alt="Atas">Election Atlas</a>
-  <nav class="page-nav" aria-label="Explore"><a href="#economy">Economy</a><a href="#elections">Elections</a><a href="#policy">Policy</a><a href="#compare-paths">All paths</a><a href="#method" class="methods-link">Methods</a><a href="model.html" id="back">2028 map ↗</a></nav>
+  <nav class="page-nav" aria-label="Explore"><a href="#economy">Economy</a><a href="#job-quality">Job quality</a><a href="#elections">Elections</a><a href="#policy">Policy</a><a href="#companies">Companies</a><a href="#compare-paths">All paths</a><a href="#method" class="methods-link">Methods</a><a href="model.html" id="back">2028 map ↗</a></nav>
 </div></header>
 <main class="wrap" id="main">
   <div class="lab-head">
     <div><h1>AI, jobs &amp; elections <span>2028–32</span></h1>
-    <p class="lead">U.S. election scenarios under four economic outlooks. Updated December 11, 2026.</p></div>
+    <p class="lead">Test how pay, hours and first jobs could shape U.S. elections and startup demand. Updated December 11, 2026.</p></div>
     <div class="actions"><button id="reset-path">Reset</button><button id="print">Print</button><button id="share" class="solid">Copy link ↗</button></div>
   </div>
   <div id="feedback" role="status"></div>
@@ -58,7 +63,7 @@
       <section aria-labelledby="prob-title" class="probability">
         <div class="row"><h2 id="prob-title">Democratic case probabilities</h2><a href="#method" class="methods-link">How weights work</a></div>
         <div id="odds" role="group" aria-label="Choose an election case by year"></div>
-        <p class="hint">Judgment-based probabilities for weaker, middle and stronger Democratic outcomes. Each row averages over the other elections. Select a cell to edit the path.</p>
+        <p class="hint">Judgment-based probabilities for weaker, middle and stronger Democratic outcomes. Each row averages over the other elections. Select a cell to edit the path. <a href="#job-quality">Isolate pay, hours and hiring ↓</a></p>
       </section>
     </div>
   </div>
@@ -67,9 +72,45 @@
     <p class="hint">The initial mix gives gradual adjustment the most weight. A productivity boom and weak rehiring remain plausible alternatives. Recession gets the smallest weight because this case combines a 2028 contraction with slow growth in 2032. These are judgment calls. Change the relative weights and apply them to use the blend.</p>
     <div id="mix-fields"></div>
     <div class="row"><span id="normalized" class="hint"></span><button id="apply-mix">Apply blend</button></div>
-    <p class="hint">“Out” counts displaced workers still out of work. Each preset uses your election weights, search rate and voter response. The last row removes AI displacement while holding other inputs fixed.</p>
+    <p class="hint">“Out” counts displaced workers still out of work. Each preset uses your election weights, search rate and voter response. The last row removes displacement and the first-job shortfall while holding growth, inflation and baseline unemployment fixed.</p>
     <div id="econ-comparison"></div>
   </details>
+  <section id="job-quality" class="chapter" tabindex="-1">
+    <div class="row title"><h2>Job quality &amp; first jobs</h2><div class="work-nav"><a id="work-economy" href="#economy"></a><a class="methods-link" href="#method">Assumptions &amp; sources</a></div></div>
+    <div class="bench">
+      <div class="controls">
+        <div class="row"><h3 id="quality-title">Labor assumptions</h3><button class="link" id="restore-quality">Restore</button></div>
+        <div class="inputs-head"><span>Include in model</span><span>2028</span><span>2032</span></div>
+        <div id="quality-inputs" role="group" aria-labelledby="quality-title"></div>
+        <p class="hint" id="quality-note"></p>
+        <details id="cohorts"><summary>Retained workers, hours &amp; voter response</summary>
+          <p class="hint">Optional wage pressure on people who stay employed. Compare their real pay with what they would have earned without AI.</p>
+          <div class="inputs-head"><span>Same job</span><span>2028</span><span>2032</span></div>
+          <div class="input-row"><span>Workers (M)</span><input id="retained28" type="number" min="0" max="130" step="0.1" aria-label="Workers keeping jobs in 2028 (millions)"><input id="retained32" type="number" min="0" max="130" step="0.1" aria-label="Workers keeping jobs in 2032 (millions)"></div>
+          <div class="input-row"><span>Pay shortfall (%)</span><input id="slower28" type="number" min="0" max="100" step="0.1" aria-label="Pay shortfall for retained workers in 2028 (%)"><input id="slower32" type="number" min="0" max="100" step="0.1" aria-label="Pay shortfall for retained workers in 2032 (%)"></div>
+          <label>Weekly hours lost from 40<input type="number" id="hours" min="6" max="39" step="1"></label>
+          <label>Annual first jobs planned (M)<input type="number" id="starts" min="0" max="10" step="0.1"></label>
+          <label>Delay before first job (months)<input type="number" id="delay" min="0" max="12" step="1"></label>
+          <label>Voter response to lost earnings (%)<input type="number" id="earnings-response" min="0" max="200"></label>
+          <p class="hint">At 100%, losing $60,000 has about the same effect as one more person unemployed. Set 0% to keep the earnings estimates and remove their effect on votes.</p>
+        </details>
+        <button id="jobs-only">Use employment alone</button>
+      </div>
+      <div class="work-impact">
+        <div class="row"><h3>Effect on election odds</h3>
+          <select id="outcome" aria-label="Election probability to compare"><option value="win">Democratic presidency</option><option value="bear">Democratic bear</option><option value="base">Democratic base</option><option value="bull">Democratic bull</option></select>
+        </div>
+        <p class="paper" id="paper-outcome"></p>
+        <div id="changes-table"></div>
+        <p id="incumbency" class="takeaway" role="status"></p>
+        <p class="hint">These are judgment-based scenarios. Changes in percentage points average all six orders of adding the three factors. Values use the 27 preset paths and the selected electoral allocation. Totals use unrounded values.</p>
+      </div>
+    </div>
+    <div class="row work-sub"><h3>Where earnings fall</h3><label for="takeup">Assumed participation (%) <input id="takeup" type="number" min="0" max="100" value="25"></label></div>
+    <p class="hint" id="gap-note"></p>
+    <div id="bridges"></div>
+    <p class="hint">Each proposal stands alone. Participation sets the share of eligible workers who receive benefits, recover hours or start and keep a job. Payment estimates use each election’s workforce for scale. Payments would follow enactment. They exclude administration and do not feed back into votes.</p>
+  </section>
   <section id="elections" class="chapter">
     <div class="row title"><h2>Election path</h2><div id="path-weight" role="status"></div></div>
     <p id="path-factors" class="hint"></p>
@@ -116,7 +157,7 @@
     </div>
   </details>
   </section>
-  <section id="policy" class="chapter">
+  <section id="policy" class="chapter" tabindex="-1">
     <div class="row title"><h2>Startup policy</h2><span class="hint" id="policy-count"></span></div>
     <div class="policy-grid">
     <p class="paper" id="paper-policy"></p>
@@ -132,6 +173,7 @@
       </div>
       <div id="stages" class="timeline"></div>
       <p id="policy-linkage"></p>
+      <div id="company-jump"></div>
       <div class="exposure">
         <div><h3>Company sensitivity</h3><p class="hint">Use illustrative figures. Inputs appear in the URL and stay independent of election results.</p></div>
         <label><span id="label-x"></span><input id="x" type="number" min="0" max="1000000000000" step="any"></label>
@@ -146,6 +188,20 @@
       </div>
     </div>
     </div></div>
+  </section>
+  <section id="companies" class="chapter" tabindex="-1">
+    <div class="row title"><h2>Startup investment exposure</h2><span id="company-count" role="status"></span></div>
+    <p class="takeaway">Select a technology to trace changes in customer demand, test a policy response and identify what to measure. The sources describe products. The investment cases are hypotheses.</p>
+    <div id="company-filters">
+      <label>Labor change<select id="channel"><option value="">All changes</option></select></label>
+      <label>Investment area<select id="sector"><option value="">All eight areas</option></select></label>
+      <label>Company or technology<input type="search" id="company-search" placeholder="Search companies and products"></label>
+      <button id="clear-companies">Show all</button>
+    </div>
+    <div class="explorer">
+      <div id="company-list" role="group" aria-label="Company examples"></div>
+      <article id="investment" aria-live="polite"></article>
+    </div>
   </section>
   <section id="compare-paths" class="chapter">
     <div class="row title"><h2>All 27 paths</h2><button id="export">Download CSV ↓</button></div>
@@ -169,9 +225,9 @@
     <section>
       <h3>How the model assigns probabilities</h3>
       <p>The starting weights and coefficients are illustrative judgments. No election or payroll regression produced them. They apply to broad bear, base and bull scenarios for Democrats. The three starting maps leave out many close outcomes. Treat small differences as sensitivity to assumptions.</p>
-      <p>The optional blend begins at 45% gradual adjustment, 25% productivity boom, 20% jobless growth and 10% recession. It weights complete three-election paths, keeping the same economic outlook throughout each path. The displayed reemployment rate is total expected rehires divided by expected displacement. Other figures are weighted means. Edit the four relative weights in the comparison below the chart. This blend uses the original economic presets, excluding custom edits.</p>
+      <p>The optional blend begins at 45% gradual adjustment, 25% productivity boom, 20% jobless growth and 10% recession. It weights complete three-election paths, keeping the same economic outlook throughout each path. The displayed reemployment rate is total expected rehires divided by expected displacement. Other figures are weighted means. Edit the four relative weights in the comparison below the chart. The blend starts from preset values. Editing a job quality rate within the blend replaces that rate in all four economies. The blended pay and part-time rates weight each rehire equally. Changing economies restores the preset rates.</p>
       <p>The reference weights are 45 / 35 / 20 in 2028, 30 / 40 / 30 in 2030 and 25 / 40 / 35 in 2032. The 2028 base already delivers a Democratic trifecta, so bear receives the largest individual weight. The 2032 base loses the presidency under the projected census. Bull receives a higher starting weight that year. Changing the allocation changes control within a case, while its weight stays fixed.</p>
-      <p>Each election has an economic stress score. Multiply the unemployment gap above 4.2% by 0.22 and inflation above 2% by 0.14. Subtract 0.12 times real growth above 2.2%. All gaps are in percentage points. Multiply by the voter response setting and cap at ±1.25. The coefficients give employment the largest effect. Set response to zero to remove the economic effect.</p>
+      <p>Each election has an economic stress score. Multiply the unemployment gap above 4.2% by 0.22 and inflation above 2% by 0.14. Subtract 0.12 times real growth above 2.2%. All gaps are in percentage points. Add 0.22 times the earnings loss equivalent scaled by the response to lost earnings. Multiply by the voter response setting and cap at ±1.25. The coefficients give employment the largest effect. Set response to zero to remove the economic effect.</p>
       <p>Positive stress favors the opposition. Use the score as written against a Republican president, starting in 2028. Reverse its sign against a Democratic president. The winner of 2028 sets the sign in 2030 and 2032. Midterms add 0.23 against the president’s party. For persistence, code bear, base and bull as −1, 0 and +1. Add 0.12 times the 2028 code to both later scores and 0.16 times the midterm code to 2032.</p>
       <p>Multiply each starting weight by exp(case code × final score) and normalize the row. A score of +0.20 multiplies the bull-to-base odds by 1.22. Multiply P(2028) × P(2030 given 2028) × P(2032 given both) for each path. The 27 paths sum to 100% before rounding. Policy adoption requires separate assumptions.</p>
       <p id="live-scores"></p>
@@ -179,9 +235,17 @@
     <section>
       <h3>Measuring job loss</h3>
       <p>Start with the <a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">November 2026 BLS labor force</a> of 170.505 million, including 163.637 million employed. Hold that scale fixed. Model distinct previously employed people who lose a job to AI starting after this date. A worker counts once. The percentage back at work applies to everyone displaced through that election. Midterm inputs are the midpoint of the two endpoints.</p>
-      <p>Multiply gross displacement by the share still out. Job seekers join the unemployed and the rest leave the labor force. Divide baseline unemployed plus new seekers by the reduced labor force. Enter unemployment without the AI shock. Supply real GDP growth and PCE inflation as annual rates including productivity effects. This simplified model omits demographics, wages after reemployment, occupational mix and local voting patterns.</p>
+      <p>Multiply gross displacement by the share still out. Job seekers join the unemployed and the rest leave the labor force. Divide baseline unemployed plus new seekers by the reduced labor force. Enter unemployment without the AI shock. Supply real GDP growth and PCE inflation as annual rates including productivity effects. This simplified model omits demographics, occupational mix and local voting patterns.</p>
       <p>The <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">December 2026 Fed projections</a> supply reference points for growth and joblessness. The 2028 median for PCE inflation is 2.2%, with a 2% longer-run rate. The economic cases are independent stress tests. There is no Fed forecast for 2032 here.</p>
       <p><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Stanford payroll research</a> found a 19% relative employment shortfall among highly exposed 22–25-year-olds by June 2026. <a href="https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market">Yale’s broader analysis</a> found little aggregate change. Neither identifies a national count of jobs lost to AI. <a href="https://www.cambridge.org/core/journals/british-journal-of-political-science/article/inflation-and-incumbent-support-experimental-evidence-from-the-2024-us-presidential-election/A00393BF40613670170EBE1AF1D4CA87">Research on inflation and approval</a> informs the direction of the incumbent effect. The size remains an assumption.</p>
+    </section>
+    <section>
+      <h3>Wages, hours and entry-level work</h3>
+      <p>Wage compression covers a lower inflation-adjusted hourly rate after rehire and an optional pay shortfall among workers who keep their jobs. Apply the average pay cut across all rehires, starting at $60,000 a year for a 40-hour week. Underemployment here means accepting part-time hours while wanting full-time work. Price missing hours at the new rate to avoid counting the same pay loss twice. Assume the same wage cut on both schedules. For retained workers, multiply the separately entered headcount by $60,000 and the percentage below expected pay. Exclude rehires and new entrants. This group defaults to zero, applies across economies and receives no wage insurance.</p>
+      <p>First jobs are a separate annual cohort of new workers. Multiply planned starts by the hiring shortfall, $45,000 a year and the fraction of a year delayed. Assume no substitute earnings during the delay. Use constant 2026 dollars and compare each year separately. Never sum across years. The three factors leave unemployment unchanged.</p>
+      <p>Divide total missing earnings by $60,000, divide again by the 170.505 million reference labor force and multiply by 100. At 100% voter response to lost earnings, each point of this equivalent loss adds as much stress as one point of unemployment. The separate economic response scales the entire score afterward. Both wage levels, the cohort size, hours, delay and electoral response are modeling choices. To test weaker effects, turn factors off or change the voter response. The model omits lasting career damage and any separate effect of graduate job mismatch.</p>
+      <p>To split the probability change, recompute the entire path distribution for all eight combinations of factors. Average each factor’s incremental effect over all six possible orders, including feedback from the 2028 winner. The conditional 2032 figures also update the relative weights of the economies given that winner. A zero-weight presidency has no conditional probability.</p>
+      <p>The <a href="https://www.bls.gov/news.release/archives/disp_08272026.htm">BLS displacement survey</a> found that about 49% of long-tenured workers displaced in 2023–25 who moved between full-time wage jobs and reported prior earnings earned at least as much afterward. It does not estimate the hourly cut assumed here. The <a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">November 2026 jobs report</a> counted 4.456 million people working part time for economic reasons across the U.S. The <a href="https://www.newyorkfed.org/research/college-labor-market">New York Fed’s graduate underemployment series</a> examines jobs that typically do not require degrees. The Stanford employment gap above cannot tell us how many first jobs disappeared.</p>
     </section>
     <div class="method-grid">
       <article><h3>Starting cases</h3><p>Bear, base and bull describe weaker, middle and stronger Democratic results. For both presidential years the cases add Michigan, then Pennsylvania, Wisconsin and Nevada, then Arizona, Georgia and North Carolina to the Democratic 2024 map. The 2032 map is independent unless you copy 2028. A 269 tie leaves the executive unresolved. A tied Senate follows the vice president under the two-party assumption.</p><a href="https://www.archives.gov/electoral-college/faq">Contingent elections</a> · <a href="model.html#methods">2028 inputs</a></article>

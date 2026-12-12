@@ -33,11 +33,21 @@ The labor model starts with 170.505 million people in the November 2026 labor fo
 
 For a blend, sum the four weighted joint probabilities for each path, then derive conditional probabilities from the joint table. Input summaries are weighted averages, with the reemployment share weighted by displacement. An average unemployment rate in a blended CSV can differ from recomputation using the average inputs. Preset blend weights are 45 / 25 / 20 / 10 and can be edited. Zero-weight histories have no conditional interpretation. Their joint weight is zero.
 
+### Pay, underemployment and first jobs
+
+Use [the job quality comparison](https://tiki.vc/election-atlas/paths.html?economy=mix#job-quality) to isolate three factors at a fixed unemployment path. The query parameter `quality` uses bit 1 for wages, 2 for hours and 4 for entry jobs. Set it to 0 to reproduce the employment-only model. Rates in a single economy apply to its worker cohorts. Edits made inside a blend replace each edited rate in every component. Rates for pay and hours shown in a blend weight by rehires. Apply insurance caps and calculate dollar gaps before taking weighted means.
+
+Assume $60,000 of annual pay at 40 hours. Charge the full hourly rate loss first, then value involuntary reductions in hours at the new rate. Add any shortfall for workers who kept their jobs, which starts at zero. New entrants have a separate $45,000 benchmark and zero earnings during the assumed delay. `sensitivity` scales the voter response to these missing earnings relative to unemployment. Setting it to zero preserves the earnings comparison. The model assigns no added unemployment to these cohorts.
+
+`work.js` maps each of the eight combinations of active factors to election results and averages marginal contributions over the six orders of inclusion. Incumbency conditions use complete paths. The company explorer uses `technology-work.js` and `technology-industry.js`. Product sources support the product descriptions only. Keep investment hypotheses, risks, diligence tests, policy IDs and sector coverage together when updating a company.
+
+The CSV includes a second joint path probability without job quality effects and each period’s earnings and proposal amounts. Monetary fields ending in `_bn` before the year use billions of constant 2026 dollars. The three proposal costs are separate illustrations at the same participation rate. They have different payment periods and can cover overlapping workers.
+
 ### Policy and design
 
-The eight policy layers use `policies.js` to assemble 23 records from that file plus `policy-fiscal.js`, `policy-sector.js`, `policy-growth.js` and `policy-extensions.js`. Preserve each URL ID. Check the responsible authority, applicable dates, deadlines in `paths.js`, sources and calculator examples together. Actions are explicit assumptions. An FOMC move, a presidential proclamation and an act of Congress have different decision rules. Legislative control weights never substitute for passage probabilities. The calculator uses the supplied company inputs independently of the electoral weights.
+The eight policy layers use `policies.js` and `policy-work.js` to assemble 26 records with `policy-fiscal.js`, `policy-sector.js`, `policy-growth.js` and `policy-extensions.js`. Preserve each URL ID. Check the responsible authority, applicable dates, deadlines in `paths.js`, sources and calculator examples together. Actions are explicit assumptions. An FOMC move, a presidential proclamation and an act of Congress have different decision rules. Legislative control weights never substitute for passage probabilities. The calculator uses the supplied company inputs independently of the electoral weights.
 
-`atas.css` shares the Atas App tokens, logo and three self-hosted fonts with the existing site. The relative `../waterfall/assets/` path must also be available on the staging server. `maps.css` styles the two maps. `paths.css` handles the economics view and its print layout.
+`atas.css` shares the Atas App tokens, logo and three self-hosted fonts with the existing site. The relative `../waterfall/assets/` path must also be available on the staging server. `maps.css` styles the two maps. `paths.css` and `work.css` handle the economics view and its print layout.
 Share links include edited inputs in the URL. No company inputs are collected in an application database. The dated PDF covers the original atlas and its three 2028 cases.
 
 ## Rebuild and verify

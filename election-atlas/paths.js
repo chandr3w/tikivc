@@ -62,15 +62,20 @@
     params = new URLSearchParams(location.search);
     render();
   }
-  function set(settings,replace=false) {
+  function set(settings,replace=false,section) {
     for (const [key,value] of Object.entries(settings)) {
       if (value==null || value==='') params.delete(key);
       else params.set(key,value);
     }
     const url = new URL(location.href);
     url.search = params;
+    if(section) url.hash=section;
     if (url.href!==location.href) history[replace?'replaceState':'pushState'](null,'',url);
     render();
+    if(section) {
+      $(section).focus({preventScroll:true});
+      $(section).scrollIntoView();
+    }
   }
   const choose = {
     start:scenario=>({scenario,model:null}),
@@ -82,6 +87,7 @@
   }
   const odds = window.createOddsPanel({set,choose,calculate,node,button});
   const layers = window.policyLayers;
+  const work = window.createWorkPanel({node,set,button,topics,layers});
   $('policy-count').textContent=Object.keys(layers).length+' layers · '+topics.length+' policy models';
   for(const [id,name] of Object.entries(layers)) {
     const policies=topics.filter(p=>p.layer===id);
@@ -199,6 +205,8 @@
     }
     const x=input('x',dx), y=input('y',dy);
     let total=x*y*scale/100;
+    if (p.calc==='insurance') total=x*Math.min(10000,y/2);
+    if (p.calc==='restored') total=x*Math.min(10,y)*3*26;
     if (p.calc==='cap') total=Math.min(15000000,x)-Math.min(x,y);
     if (p.calc==='multiply') total=x*y;
     if (p.calc==='bps') total=x*y/10000;
@@ -331,6 +339,7 @@
     showMap(state,terms[2]);
     const data=odds(params,state,custom);
     showPolicy(state,terms,data);
+    work(params,state,data,terms);
     matrix(state,data);
   }
   window.addEventListener('popstate',restore);
