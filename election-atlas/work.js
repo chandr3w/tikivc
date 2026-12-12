@@ -2,7 +2,7 @@
 
 window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers}) {
   const $=id=>document.getElementById(id);
-  const companies=[...window.workTechnologies,...window.industryTechnologies];
+  const companies=window.allTechnologies;
   const policy=id=>topics.find(p=>p.id===id);
   const channels=[
     {id:'pay',name:'Wage compression',key:'payLoss',label:'Lower hourly pay',policy:'wage-insurance',cost:'insurance',
@@ -111,7 +111,8 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     }
   }
 
-  const keyOf=c=>c.company.toLowerCase().replaceAll(' ','-');
+  const keyOf=window.companyKey;
+  $('channel').add(new Option('Other policy drivers','policy'));
   for(const c of channels) $('channel').add(new Option(c.name,c.id));
   for(const [id,name] of Object.entries(layers)) $('sector').add(new Option(name,id));
   for(const id of ['channel','sector']) $(id).onchange=e=>set({[id]:e.target.value,company:null});
@@ -125,12 +126,12 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     return btn;
   });
   $('investment').tabIndex=-1;
-  function showCompanies(params,{topic,year},data,terms) {
+  function showCompanies(params,{topic,year},data,terms,forecast) {
     const related=companies.filter(c=>c.policy===topic.id);
     $('company-jump').replaceChildren(...related.map(c=>jump('Explore '+c.company,{company:keyOf(c)})));
     const query=params.get('find')||'';
     $('company-search').value=query;
-    $('channel').value=channels.some(c=>c.id===params.get('channel'))?params.get('channel'):'';
+    $('channel').value=(params.get('channel')==='policy'||channels.some(c=>c.id===params.get('channel')))?params.get('channel'):'';
     $('sector').value=Object.hasOwn(layers,params.get('sector'))?params.get('sector'):'';
     const matching=companies.filter((c,i)=>{
       const match=(!$('channel').value||c.channel===$('channel').value) &&
@@ -158,30 +159,38 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     ends.forEach(i=>{
       const period=data.periods[i];
       const box=node('div','');
-      box.append(node('span',2028+i*2+' · '+channel.name,'hint'),node('strong',channel.amount(period)));
+      const decision=forecast.policies[c.policy].rows[i].all;
+      const label=channel?channel.name:'First adoption in term';
+      const measure=channel?channel.amount(period):(decision.fresh*100).toFixed(1)+'% across all paths';
+      box.append(node('span',2028+i*2+' · '+label,'hint'),node('strong',measure));
       scale.append(box);
     });
     const action=policyButton(c.policy);
     if(topic.id===c.policy) action.onclick=()=>set({},false,'policy');
     const p=policy(c.policy);
     const adopted=topic.id===c.policy && $('enact').value!=='none';
-    const context=adopted?'Assumed enacted in '+year+'. '+p.action:'Possible legislation · '+p.action;
+    const kind=window.atlasAdoption.eventType(p);
+    const context=kind+(adopted?' assumed in '+year:' scenario')+' · '+p.action;
     const govt=node('details','','company-terms');
     govt.append(node('summary','How the selected election path could change this policy'));
     for(const i of ends) {
       const term=terms[i],start=2029+2*i;
       const divided=term.president!==term.houseParty || term.president!==term.senateParty;
       let agenda=term.president==='?'?'The presidency remains unresolved.':p[divided?'split':term.president.toLowerCase()];
+      if(p.route==='fed') agenda='The FOMC acts independently. The model uses inflation and unemployment to estimate the chance of this rate increase.';
+      if(p.route==='agency' && term.president!=='?') agenda=p[term.president.toLowerCase()]+(divided?' '+p.split:'');
       if(adopted && start>=year) agenda=start===year?p.impact:p.later;
-      else if(p.id==='chip-credit' && start>2031) agenda='The proposed window for new construction has closed. '+p.later;
+      else if(start>window.policyDeadlines[p.id]) agenda='The proposed window has closed. '+p.later;
       govt.append(node('strong',start+' · '+term.control),node('p',agenda));
     }
     const status=node('p',context,'hypothesis');
+    const compare=button('Model sales impact ↑',()=>set({firm:keyOf(c),focus:c.policy},false,'sales-impact'));
+    compare.className='link';
     view.replaceChildren(node('p',layers[c.layer]+' / '+c.tech,'eyebrow'),node('h3',c.company),source,node('p',c.evidence),scale,
-      node('p','U.S. scenario totals. Company exposure depends on its own customers and contracts.','hint'),action,status,govt,
+      node('p',channel?'U.S. scenario totals. Company exposure depends on its own customers and contracts.':'Estimates average the election paths. The selected path below illustrates one government.','hint'),action,compare,status,govt,
       node('h4','How demand could change'),node('p',c.transmission),node('h4','What could break the case'),node('p',c.risk),node('h4','What to measure'),node('p',c.test));
   }
-  return (params,state,data,terms)=>{
+  return (params,state,data,terms,forecast)=>{
     const {quality,blended,preset}=data.config;
     const economy=blended?'Weighted mix':window.atlasEconomy.presets[preset].name;
     $('work-economy').textContent=economy+' · change outlook ↑';
@@ -199,6 +208,6 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     $('jobs-only').textContent=quality?'Use employment alone':'Include all three factors';
     showOdds(data,$('outcome').value);
     showBridges(data,+$('takeup').value,state.topic);
-    showCompanies(params,state,data,terms);
+    showCompanies(params,state,data,terms,forecast);
   };
 };

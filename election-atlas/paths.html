@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI, jobs and US elections, 2028–32 · U.S. Election Atlas</title>
-  <meta name="description" content="Model how AI displacement, lower wages, lost hours and fewer first jobs affect 27 election paths, 26 policy cases and 16 companies across eight sectors.">
+  <meta name="description" content="Model how AI displacement, lower wages, lost hours and fewer first jobs affect 27 election paths, 26 policy decisions and 31 companies across eight sectors.">
   <link rel="icon" href="../waterfall/assets/atas-mark-white.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atas.css">
   <link rel="stylesheet" href="paths.css">
   <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="outlook.css">
   <script defer src="insights.js"></script>
   <script defer src="federal.js"></script>
   <script defer src="policy-fiscal.js"></script>
@@ -20,6 +21,12 @@
   <script defer src="policy-work.js"></script>
   <script defer src="technology-work.js"></script>
   <script defer src="technology-industry.js"></script>
+  <script defer src="technology-capital.js"></script>
+  <script defer src="technology-services.js"></script>
+  <script defer src="technology-infrastructure.js"></script>
+  <script defer src="policy-assumptions.js"></script>
+  <script defer src="adoption.js"></script>
+  <script defer src="outlook.js"></script>
   <script defer src="work.js"></script>
   <script defer src="economy.js"></script>
   <script defer src="probabilities.js"></script>
@@ -29,12 +36,12 @@
 <a class="skip" href="#main">Skip to economic assumptions</a>
 <header class="masthead"><div class="wrap mast-inner">
   <a class="brand" href="./"><img src="../waterfall/assets/atas-logo-white.png" width="92" height="23" alt="Atas">Election Atlas</a>
-  <nav class="page-nav" aria-label="Explore"><a href="#economy">Economy</a><a href="#job-quality">Job quality</a><a href="#elections">Elections</a><a href="#policy">Policy</a><a href="#companies">Companies</a><a href="#compare-paths">All paths</a><a href="#method" class="methods-link">Methods</a><a href="model.html" id="back">2028 map ↗</a></nav>
+  <nav class="page-nav" aria-label="Explore"><a href="#economy">Economy</a><a href="#job-quality">Job quality</a><a href="#elections">Elections</a><a href="#adoption">Winners &amp; losers</a><a href="#policy-odds">Policy odds</a><a href="#companies">Companies</a><a href="#compare-paths">All paths</a><a href="#method" class="methods-link">Methods</a><a href="model.html" id="back">2028 map ↗</a></nav>
 </div></header>
 <main class="wrap" id="main">
   <div class="lab-head">
     <div><h1>AI, jobs &amp; elections <span>2028–32</span></h1>
-    <p class="lead">Test how pay, hours and first jobs could shape U.S. elections and startup demand. Updated December 11, 2026.</p></div>
+    <p class="lead">Trace changes in pay and hiring through U.S. elections to <a href="#adoption">policy odds and startup demand</a>. Updated December 11, 2026.</p></div>
     <div class="actions"><button id="reset-path">Reset</button><button id="print">Print</button><button id="share" class="solid">Copy link ↗</button></div>
   </div>
   <div id="feedback" role="status"></div>
@@ -157,6 +164,74 @@
     </div>
   </details>
   </section>
+  <section id="adoption" class="chapter" tabindex="-1">
+    <div class="row title"><h2>Startup winners &amp; losers</h2><div class="actions"><a class="link" href="#policy-odds">All 26 decisions ↓</a><button id="export-impact">Export analysis ↓</button></div></div>
+    <p class="takeaway">Which business models have the most to gain or lose from policy? Compare the expected change in one year of U.S. revenue for equally sized businesses. Each company illustrates a product, including incumbents that compete with startups.</p>
+    <div id="forecast-settings">
+      <label>After the election<select id="horizon"><option value="2028">2028 · 2029–30</option><option value="2030">2030 · 2031–32</option><option value="2032">2032 · 2033–34</option></select></label>
+      <label>Democratic case<select id="forecast-case"><option value="all">All paths, weighted</option><option value="bear">Bear</option><option value="base">Base</option><option value="bull">Bull</option><option value="path">Selected election path</option></select></label>
+      <label>Policy timing<select id="scope"><option value="fresh">First adopted in term</option><option value="by">Adopted by term end</option><option value="open">If still open at start</option></select></label>
+      <label>U.S. sales ($M)<input type="number" id="sales" min="0.1" max="10000" step="0.1"></label>
+    </div>
+    <div class="row"><p id="forecast-note" role="status"></p><label id="executive-option"><input type="checkbox" id="include-actions">Include tariff and Fed decisions in rankings</label></div>
+    <div id="rankings">
+      <section><h3>Potential winners</h3><div id="upside"></div></section>
+      <section><h3>Potential losers</h3><div id="downside"></div></section>
+    </div>
+    <div class="row rank-foot"><button id="more-firms" aria-expanded="false" aria-controls="upside downside">Show all companies</button><span class="hint" id="rank-count"></span></div>
+    <div id="inactive-firms"></div>
+    <p class="hint">Each row models one policy against the same economy without that decision. Inputs are estimates for comparable products. A sales change cannot establish company valuation, profit or investor returns. Select a company to inspect and edit the assumptions. The CSV retains unrounded probabilities.</p>
+    <details class="disclosure" id="leaders">
+      <summary>Compare the largest gains and losses across all six election cases</summary>
+      <div id="leader-cases"></div>
+      <p class="hint">Select a row to apply its election case. For any company, the sales assumptions below control the ranking across all six cases.</p>
+    </details>
+    <section id="sales-impact" tabindex="-1">
+      <div class="row"><h3 id="impact-title"></h3><button class="link" id="impact-profile">View company &amp; sources →</button></div>
+      <div id="impact-body">
+        <div><p class="eyebrow" id="impact-tech"></p><p id="impact-mechanism"></p><p class="hint" id="impact-risk"></p><p id="impact-test"></p></div>
+        <div>
+          <div class="row"><h4>Commercial assumptions</h4><button class="link" id="restore-impact">Restore company</button></div>
+          <label>Sales exposed (%)<input id="exposed" type="number" min="0" max="100" step="0.1"></label>
+          <label>Chance of sales effect if adopted (%)<input id="reach" type="number" min="0" max="100" step="0.1"></label>
+          <label>Change in exposed sales (%)<input id="move" type="number" min="-100" max="100" step="0.1"></label>
+          <p id="impact-math"></p>
+          <p id="impact-total" role="status"></p>
+          <button id="impact-odds">Inspect the policy odds ↓</button>
+        </div>
+      </div>
+      <div id="impact-cases"></div>
+    </section>
+  </section>
+  <section id="policy-odds" class="chapter" tabindex="-1">
+    <div class="row title"><h2>Policy adoption</h2><a class="link" href="#adoption">Change election or timing ↑</a></div>
+    <p id="adoption-caption"></p>
+    <p class="hint">24 bills, one presidential proclamation and one Fed decision. Each column conditions on the Democratic case in that election. Rows can overlap. Select a proposal for the reasoning and all nine presidential combinations.</p>
+    <div id="adoption-table" role="region" aria-label="Policy adoption probabilities by election and Democratic case" tabindex="0"></div>
+    <div class="row"><p class="hint">“Closed” means the deadline has passed. A dash means the election weights exclude the case or the presidency is unresolved.</p><button id="restore-odds" class="link">Restore all policy odds</button></div>
+    <section id="decision" tabindex="-1">
+      <div class="row"><h3 id="decision-name"></h3><button id="decision-link" class="link">Policy detail &amp; calculator →</button></div>
+      <p id="decision-action"></p>
+      <div id="decision-body">
+        <div><p id="decision-reason"></p><p id="decision-priors"></p>
+          <label>Multiply this proposal’s odds (%)<input type="number" min="0" max="300" step="0.1" id="odds-factor"></label>
+          <p id="decision-stats"></p>
+          <div id="decision-firms"></div>
+        </div>
+        <div><h4>2028 rows × 2032 columns</h4><p class="hint" id="pair-note"></p><div id="pair-grid"></div></div>
+      </div>
+    </section>
+    <details class="disclosure" id="forecast-method">
+      <summary>How to read the probabilities and the startup ranking</summary>
+      <p>All probabilities are subjective as of December 11, 2026. A success means the material provisions and timing in the proposal become law, including through another bill. A narrower compromise does not count. <a href="https://thelawmakers.org/wp-content/uploads/2024/11/WhereBillsDie_CEL_2024_Final.pdf">Research on provisions enacted in other bills</a> illustrates why an individual bill’s fate can be a poor measure. The priors are judgments about the agenda, willingness to compromise and legislative route. No historical model fitted them.</p>
+      <p>For each two-year term, start with the proposal’s chance while still open under a unified or divided government of each party. Convert the chance to odds by dividing it by one minus the chance. Multiply the odds by 0.85 when a unified majority has 222 or fewer House seats or 51 or fewer senators. A unified majority gets a further multiplier that rises linearly from 1 at 54 senators to 1.5 at 60 for ordinary and spending bills, or 1.15 for budget bills. Cap the multiplier there. Budget priors allow for possible reconciliation. <a href="https://www.senate.gov/about/powers-procedures/voting.htm">Senate cloture</a> and <a href="https://www.budget.senate.gov/chairman/budget-points-of-order/">budget restrictions</a> inform this distinction. Neither threshold guarantees passage.</p>
+      <p>Labor stress can lift the odds up to 50%, linearly. The full increase applies at 4 million displaced people still out for retraining or automation, $100 billion in lost pay for wage insurance, 2 million part-time rehires for hours, classification or Medicaid, 1 million missing starts for the first-job credit and 7% unemployment for the rebate, starting at 4%. One million missing starts halves the visa expansion odds. The steel window gets a factor of 0.25 in 2031 and the chip window 0.5. Closing dates set later chances to zero.</p>
+      <p>The tariff action uses the president alone. The <a href="https://www.federalreserve.gov/monetarypolicy/fomc.htm">Fed decision</a> tracks the first modeled 50 basis point hike. Its odds multiplier is 1 plus 1.5 times inflation above 2% minus 0.5 times unemployment above 4.2%, bounded between 0.25 and 3. Election cases in a blend can imply different economic conditions. Party control has no direct effect on the Fed.</p>
+      <p>Apply your odds adjustment last and convert back to probability. A 200% setting doubles odds, moving a 20% chance to 33%. Multiply each term’s chance by the probability the proposal survived earlier terms without adoption. The “if still open” view divides the first-decision chance by the probability of no earlier decision. The cumulative view adds those first decisions once. It includes expired laws and does not imply they remain in force. Repeat decisions, repeal and package interactions are outside this model.</p>
+      <p>Average complete paths within each case, including economic weights and the 2030 midterm. The paired table conditions on both elections. A selected custom path uses your government totals and original economic weights. The enactment selector below is a separate what-if illustration. It leaves these estimated probabilities unchanged.</p>
+      <p>Multiply the probability of adoption by the chance that customers respond, the share of sales exposed and the change on that share. The result covers the first full year of commercial impact whenever it occurs. Assume zero policy effect otherwise. These inputs are editable estimates, with lower response chances for indirect links. The ranking excludes continuing effects from previous adoption in the single-term view, baseline growth, costs, discounting and interactions across proposals.</p>
+    </details>
+  </section>
   <section id="policy" class="chapter" tabindex="-1">
     <div class="row title"><h2>Startup policy</h2><span class="hint" id="policy-count"></span></div>
     <div class="policy-grid">
@@ -164,7 +239,7 @@
     <div id="layers" role="group" aria-label="Eight policy layers"></div><div class="sector-content">
     <div id="topics" role="group" aria-label="Policy"></div>
     <div class="policy-detail" aria-live="polite">
-      <p id="policy-weight"></p>
+      <p id="policy-weight"></p><p id="path-adoption"></p><button class="link" id="policy-inspect">Compare this proposal across cases ↑</button>
       <div class="brief">
         <div><p class="eyebrow">Current baseline</p><h3 id="subject"></h3><p id="baseline"></p><p id="sources"></p></div>
         <div><p class="eyebrow" id="proposal-label">Hypothetical legislation</p><p id="action"></p>
@@ -193,7 +268,7 @@
     <div class="row title"><h2>Startup investment exposure</h2><span id="company-count" role="status"></span></div>
     <p class="takeaway">Select a technology to trace changes in customer demand, test a policy response and identify what to measure. The sources describe products. The investment cases are hypotheses.</p>
     <div id="company-filters">
-      <label>Labor change<select id="channel"><option value="">All changes</option></select></label>
+      <label>Demand driver<select id="channel"><option value="">All changes</option></select></label>
       <label>Investment area<select id="sector"><option value="">All eight areas</option></select></label>
       <label>Company or technology<input type="search" id="company-search" placeholder="Search companies and products"></label>
       <button id="clear-companies">Show all</button>
@@ -229,7 +304,7 @@
       <p>The reference weights are 45 / 35 / 20 in 2028, 30 / 40 / 30 in 2030 and 25 / 40 / 35 in 2032. The 2028 base already delivers a Democratic trifecta, so bear receives the largest individual weight. The 2032 base loses the presidency under the projected census. Bull receives a higher starting weight that year. Changing the allocation changes control within a case, while its weight stays fixed.</p>
       <p>Each election has an economic stress score. Multiply the unemployment gap above 4.2% by 0.22 and inflation above 2% by 0.14. Subtract 0.12 times real growth above 2.2%. All gaps are in percentage points. Add 0.22 times the earnings loss equivalent scaled by the response to lost earnings. Multiply by the voter response setting and cap at ±1.25. The coefficients give employment the largest effect. Set response to zero to remove the economic effect.</p>
       <p>Positive stress favors the opposition. Use the score as written against a Republican president, starting in 2028. Reverse its sign against a Democratic president. The winner of 2028 sets the sign in 2030 and 2032. Midterms add 0.23 against the president’s party. For persistence, code bear, base and bull as −1, 0 and +1. Add 0.12 times the 2028 code to both later scores and 0.16 times the midterm code to 2032.</p>
-      <p>Multiply each starting weight by exp(case code × final score) and normalize the row. A score of +0.20 multiplies the bull-to-base odds by 1.22. Multiply P(2028) × P(2030 given 2028) × P(2032 given both) for each path. The 27 paths sum to 100% before rounding. Policy adoption requires separate assumptions.</p>
+      <p>Multiply each starting weight by exp(case code × final score) and normalize the row. A score of +0.20 multiplies the bull-to-base odds by 1.22. Multiply P(2028) × P(2030 given 2028) × P(2032 given both) for each path. The 27 paths sum to 100% before rounding. Policy adoption uses separate assumptions in the Policy adoption section.</p>
       <p id="live-scores"></p>
     </section>
     <section>

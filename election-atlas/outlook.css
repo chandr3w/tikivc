@@ -1,0 +1,127 @@
+.app .page-nav {gap:0 clamp(.65rem,1.45vw,1.4rem)}
+#forecast-settings {display:grid;grid-template-columns:1.1fr 1.45fr 1.25fr .8fr;align-items:end;gap:.8rem;margin:1.2rem 0 .75rem}
+#forecast-settings :is(input,select) {width:100%;margin-top:.3rem;display:block}
+#forecast-note,#rank-count,#forecast-method p,#adoption-caption,#path-adoption {font-size:.86rem;color:var(--muted)}
+#executive-option {display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:44px}
+#executive-option input {width:17px;height:17px;min-height:17px;accent-color:var(--g)}
+#leaders {margin:.9rem 0}
+#leader-cases table {table-layout:fixed}
+#leader-cases :is(th,td) {text-align:left;padding:.2rem}
+#leader-cases th:first-child {width:21%}
+#leader-cases button {text-align:left;background:transparent;border-color:transparent;width:100%;padding:.55rem;overflow-wrap:anywhere}
+#leader-cases button:hover {background:var(--hover-surface)}
+#leader-cases small {display:block;color:var(--muted);margin-top:.15rem}
+#leaders .hint {margin-top:.75rem}
+@media screen and (max-width:600px) {
+  #leader-cases button {padding:.22rem .1rem;font-size:.76rem}
+  #leader-cases :is(th,td) {font-size:.7rem}
+}
+#rankings,#decision-body,#impact-body {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3.5vw,3.5rem)}
+#rankings {margin:1.2rem 0 .25rem}
+#rankings h3 {font-size:1.45rem;padding:.8rem 0;border-block:1px solid var(--border-strong)}
+#rankings button {display:flex;position:relative;align-items:start;text-align:left;justify-content:space-between;gap:.75rem;width:100%;border-radius:0;background:transparent;border-width:0 0 1px;border-color:var(--border);padding:.95rem .6rem;min-height:5.6rem;font:500 clamp(1rem,1.45vw,1.3rem) var(--disp)}
+#rankings button:hover {background:var(--hover-surface)}
+#rankings button[aria-pressed=true] {background:var(--g-ink);border-color:var(--g-soft)}
+#rankings strong {text-align:right;font:500 1.3rem var(--disp);font-variant-numeric:tabular-nums}
+#rankings small {display:block;font:300 .82rem/1.36 var(--sans);margin-top:.35rem;color:var(--muted)}
+#rankings strong small {font:400 .75rem var(--mono)}
+#rankings i {height:2px;position:absolute;background:var(--platinum);left:0;bottom:0}
+#upside i {background:var(--g)}
+#rankings .hint {margin-top:1rem}
+.rank-foot {margin:.8rem 0}
+#inactive-firms,#decision-firms {display:flex;flex-wrap:wrap;gap:.4rem}
+#inactive-firms:not(:empty) {margin-bottom:.7rem}
+#sales-impact,#decision {padding:clamp(1rem,2.4vw,2rem);background:var(--panel);border:1px solid var(--border);margin-top:1.25rem}
+#sales-impact .row h3,#decision .row h3 {font-size:clamp(1.55rem,2vw,2.15rem)}
+#impact-body,#decision-body {margin-top:1.1rem}
+#impact-body p,#decision-body p {margin-bottom:.85rem}
+#impact-body>div+div,#decision-body>div+div {border-left:1px solid var(--border-strong);padding-left:clamp(1rem,2.3vw,2rem)}
+#impact-body h4,#decision-body h4 {font-size:1.22rem}
+#impact-body label,#decision-body label {display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid var(--border);padding:.32rem 0}
+#impact-body input,#decision-body input {width:6.25rem;text-align:right;font-family:var(--mono)}
+#impact-math,#decision-priors,#decision-stats {font-size:.86rem;color:var(--muted);margin-top:.7rem}
+#impact-total {font:500 clamp(1.05rem,1.5vw,1.45rem)/1.3 var(--disp);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#impact-odds {font-size:.81rem}
+#impact-cases {margin-top:1.35rem}
+#impact-cases td {font:400 .82rem var(--mono)}
+#impact-cases td:last-child {color:var(--g)}
+@media screen and (max-width:540px) {
+  #impact-cases :is(td,th) {padding:.45rem .12rem;font-size:clamp(.58rem,2.85vw,.85rem);overflow-wrap:anywhere}
+  #impact-cases table {table-layout:fixed}
+  #impact-cases tr>:first-child {width:19%}
+}
+#policy-odds>.hint {margin-top:.45rem}
+#adoption-table {max-height:33rem;overflow:auto;margin:1rem 0 .5rem;border-block:1px solid var(--border-strong);scrollbar-color:var(--border-strong) var(--panel);scroll-padding-top:4rem}
+#adoption-table table {table-layout:fixed}
+#adoption-table thead {position:sticky;top:0;z-index:1;background:var(--panel-el)}
+#adoption-table tr>*:first-child {width:31%}
+#adoption-table tbody th {padding:0}
+#adoption-table button {display:block;text-align:left;width:100%;padding:.5rem .6rem;border-width:0 0 0 2px;border-color:transparent;border-radius:0;background:transparent;font-size:.85rem}
+#adoption-table button:focus-visible {outline-offset:-4px}
+#adoption-table button[aria-pressed=true] {border-color:var(--g);background:var(--g-ink)}
+#adoption-table small {display:block;color:var(--muted)}
+#adoption-table td {font:400 .8rem var(--mono);background:linear-gradient(to right,rgba(213,217,226,.14) var(--chance),transparent 0)}
+#adoption-table td:last-child {color:var(--g);background:linear-gradient(to right,var(--g-ink) var(--chance),transparent 0);border-left:1px solid var(--border-strong)}
+#adoption-table tr>*:nth-child(5) {border-left:1px solid var(--border-strong)}
+#adoption-table td.muted-cell {color:var(--muted);font-size:.72rem}
+#decision-action {max-width:96ch;margin-top:.55rem}
+#pair-note {margin:.5rem 0}
+#pair-grid {display:grid;grid-template-columns:.88fr repeat(3,minmax(0,1fr));align-items:center;gap:.4rem;text-align:center}
+#pair-grid span {font-size:.81rem;color:var(--muted)}
+#pair-grid button {padding:.25rem;font:400 .83rem var(--mono);min-height:3.5rem}
+#forecast-method p {margin-top:.8rem;max-width:96ch}
+@media screen and (max-width:940px) {
+  #forecast-settings {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #impact-body,#decision-body {grid-template-columns:minmax(0,1fr)}
+  #impact-body>div+div,#decision-body>div+div {padding:1rem 0 0;border:0;border-top:1px solid var(--border-strong)}
+  #adoption-table :is(th,td) {padding:.6rem .3rem}
+  #adoption-table tr>*:first-child {width:27%}
+}
+@media screen and (max-width:760px) {
+  #rankings {grid-template-columns:minmax(0,1fr)}
+  #rankings button {min-height:4.75rem;padding:.75rem .3rem}
+  #adoption-table {scroll-padding-top:.2rem}
+  #adoption-table :is(table,tbody) {display:block}
+  #adoption-table thead {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  #adoption-table tr {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:.8rem}
+  #adoption-table tr>*:first-child {width:100%;grid-column:1/-1}
+  #adoption-table td {display:flex;flex-direction:column;gap:.25rem;text-align:left;border:0}
+  #adoption-table tr>*:nth-child(5) {border:0}
+  #adoption-table td:before {content:attr(data-label);font:300 .73rem var(--sans);color:var(--muted)}
+  #adoption-table td:last-child {grid-column:1/-1;flex-direction:row;justify-content:space-between}
+}
+@media screen and (max-width:525px) {
+  #forecast-settings {grid-template-columns:minmax(0,1fr)}
+  #impact-body input,#decision-body input {flex:0 0 4.8rem;padding:.4rem}
+  #pair-grid {gap:.2rem}
+  #pair-grid button {font-size:.7rem}
+}
+@media print {
+  .app #adoption,.app #policy-odds,.app #decision,.app #policy {break-before:page}
+  #executive-option,#leaders,#forecast-settings,.rank-foot,#inactive-firms,#impact-odds,#decision-firms,#adoption-table+.row {display:none}
+  #rankings,#impact-body,#decision-body {gap:1rem}
+  #rankings button {min-height:0;padding:.35rem;font-size:10pt}
+  #rankings button:nth-child(n+5) {display:none}
+  #rankings strong {font-size:10pt}
+  #rankings small,#rankings strong small {font-size:7pt;margin-top:.12rem}
+  #rankings h3,#sales-impact .row h3,#decision .row h3,#impact-body h4,#decision-body h4 {font-size:12pt}
+  #sales-impact,#decision {padding:.55rem;margin-top:.6rem;break-inside:avoid}
+  #impact-body,#decision-body {margin-top:.5rem}
+  #impact-body p,#decision-body p,#impact-body label,#decision-body label,#impact-total,#forecast-note,#adoption-caption {font-size:8pt;margin-bottom:.3rem}
+  #impact-body input,#decision-body input {width:3rem;font-size:8pt}
+  #adoption-table {max-height:none;overflow:visible;margin-top:.45rem}
+  #adoption-table thead {position:static}
+  #adoption-table :is(th,td,button),#adoption-table td.muted-cell {font-size:7pt;min-height:0;padding:1.8pt}
+  #pair-grid button {min-height:1.5rem}
+  #impact-cases {margin-top:.45rem}
+  #impact-cases :is(td,th) {font-size:8pt;padding:.2rem}
+  .app #policy :is(.conclusion p,.brief p,#stages p,#policy-linkage,#example-note,#path-adoption,#policy-weight) {font-size:8pt;line-height:1.4}
+  .app #policy :is(.brief,.exposure) {margin:.5rem 0;padding:.5rem}
+  .app #policy :is(.policy-grid,#policy-weight) {margin-top:.4rem}
+  .app #policy .conclusion {break-inside:avoid}
+  .app #decision {break-before:auto}
+  #adoption-table :is(th,td,button),#adoption-table td.muted-cell {padding:1pt}
+  .app #decision :is(p,h4,label,input) {font-size:7.4pt;margin:.3rem 0}
+  .app #decision {padding:.35rem;margin-top:.4rem}
+  #decision-body {margin-top:.25rem}
+}

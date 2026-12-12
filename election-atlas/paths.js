@@ -87,6 +87,7 @@
   }
   const odds = window.createOddsPanel({set,choose,calculate,node,button});
   const layers = window.policyLayers;
+  const outlook = window.createPolicyOutlook({node,set,button,topics,layers});
   const work = window.createWorkPanel({node,set,button,topics,layers});
   $('policy-count').textContent=Object.keys(layers).length+' layers · '+topics.length+' policy models';
   for(const [id,name] of Object.entries(layers)) {
@@ -258,8 +259,7 @@
     }
     $('enact').value = year||'none';
     $('stages').replaceChildren();
-    const deadlines={'clean-power-timing':2030,'medicare-telehealth':2030,'chip-credit':2031,'steel-tariffs':2031,'federal-borrowing':2032,h1b:2032};
-    const deadline=deadlines[p.id];
+    const deadline=window.policyDeadlines[p.id];
     for(const option of $('enact').options) option.disabled=!!deadline && Number(option.value)>deadline;
     if(deadline && year>deadline) {year=0;$('enact').value='none';}
     terms.forEach((term,i)=>{
@@ -339,7 +339,8 @@
     showMap(state,terms[2]);
     const data=odds(params,state,custom);
     showPolicy(state,terms,data);
-    work(params,state,data,terms);
+    const forecast=outlook(params,state,data,terms,custom);
+    work(params,state,data,terms,forecast);
     matrix(state,data);
   }
   window.addEventListener('popstate',restore);
