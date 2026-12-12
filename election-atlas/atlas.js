@@ -148,10 +148,10 @@ function addMapControl(node, state) {
 function buildMap() {
   const map = byId('map');
   const definitions = svg('defs');
-  for (const [party, color] of Object.entries({ D: '#406e9b', R: '#af484e', neutral: '#d0d5ce' })) {
+  for (const [party, color] of Object.entries({ D: '#d5d9e2', R: '#51515c', neutral: '#24242a' })) {
     const pattern = svg('pattern', { id: 'hatch-' + party, width: 10, height: 10, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(42)' });
     pattern.append(svg('rect', { width: 10, height: 10, fill: color }),
-      svg('path', { d: 'M 0 0 V 10', stroke: party === 'neutral' ? '#465c55' : '#fff', 'stroke-width': 3, opacity: .43 }));
+      svg('path', { d: 'M 0 0 V 10', stroke: party === 'D' ? '#0a0a0c' : '#fff', 'stroke-width': 3, opacity: .28 }));
     definitions.append(pattern);
   }
   const shapes = svg('g');

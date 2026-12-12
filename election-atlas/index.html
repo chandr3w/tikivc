@@ -3,31 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#16382f">
+  <meta name="theme-color" content="#0a0a0c">
   <meta name="description" content="Explore U.S. election results, incoming state governments, startup policy, and 2028 scenarios.">
   <title>U.S. Election Atlas</title>
-  <link rel="icon" type="image/svg+xml" href="atlas-icon.svg">
+  <link rel="icon" type="image/png" href="../waterfall/assets/atas-mark-white.png">
   <meta property="og:title" content="U.S. Election Atlas">
   <meta property="og:description" content="Explore all 50 states, trace startup policy to its source, and compare three 2028 election scenarios.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="atas.css">
+  <link rel="stylesheet" href="maps.css">
   <script defer src="./insights.js"></script>
   <script defer src="./atlas.js"></script>
 </head>
-<body>
+<body class="app">
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
     <div class="wrap mast-inner">
-      <a class="brand" href="./" aria-label="U.S. Election Atlas home">
-        <svg aria-hidden="true" viewBox="0 0 28 28" fill="none"><rect x=".8" y=".8" width="26.4" height="26.4" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="M7 19.5 13.8 7l7.2 12.5M9.5 15.4h8.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Election Atlas
-      </a>
+      <a class="brand" href="./"><img src="../waterfall/assets/atas-logo-white.png" width="92" height="23" alt="Atas">Election Atlas</a>
       <nav class="page-nav" aria-label="Sections">
         <a href="#atlas">Atlas</a>
         <a href="#changes">Change register</a>
         <a href="#policy">Startup policy</a>
         <a href="model.html">Scenario Lab</a>
         <a href="#scenarios">2028 cases</a>
+        <a href="paths.html">AI &amp; elections ↗</a>
         <a href="#sources">Sources</a>
       </nav>
     </div>
@@ -36,9 +36,9 @@
     <header class="hero">
       <p class="eyebrow">United States <span>·</span> 2026 election cycle</p>
       <h1>U.S. Election Atlas</h1>
-      <p class="deck">Explore 2026 election results, projected 2027 state control, startup policy, and scenarios for 2028.</p>
+      <p class="deck">Explore 2026 election results, projected 2027 state control, startup policy and election scenarios through 2032.</p>
       <a class="lab-entry" href="model.html">Model a 2028 outcome</a>
-      <a class="lab-entry" href="paths.html">Compare 2028 and 2032 policy</a>
+      <a class="lab-entry" href="paths.html">AI, jobs and election probabilities →</a>
       <p id="snapshot" class="snapshot">Loading election snapshot…</p>
     </header>
     <section id="atlas" class="atlas" aria-labelledby="atlas-title">

@@ -3,33 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>2028–2032 policy scenarios · U.S. Election Atlas</title>
-  <meta name="description" content="Follow a US policy from the 2028 election through the 2030 midterms and 2032 election. Compare electoral maps, Congress and startup exposure.">
-  <link rel="icon" href="atlas-icon.svg">
+  <title>AI, jobs and US elections, 2028–32 · U.S. Election Atlas</title>
+  <meta name="description" content="Test how AI job displacement, rehiring, growth and inflation affect 27 election scenarios and 23 startup policy cases across eight sectors.">
+  <link rel="icon" href="../waterfall/assets/atas-mark-white.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="model.css">
+  <link rel="stylesheet" href="atas.css">
   <link rel="stylesheet" href="paths.css">
   <script defer src="insights.js"></script>
   <script defer src="federal.js"></script>
   <script defer src="policy-fiscal.js"></script>
+  <script defer src="policy-growth.js"></script>
+  <script defer src="policy-sector.js"></script>
+  <script defer src="policy-extensions.js"></script>
   <script defer src="policies.js"></script>
+  <script defer src="economy.js"></script>
+  <script defer src="probabilities.js"></script>
   <script defer src="paths.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to election assumptions</a>
+<body class="app">
+<a class="skip" href="#main">Skip to economic assumptions</a>
 <header class="masthead"><div class="wrap mast-inner">
-  <a class="brand" href="./"><img src="atlas-icon.svg" width="28" height="28" alt="">Election Atlas</a>
-  <nav class="page-nav" aria-label="Explore"><a href="model.html" id="back">2028 map</a><a href="#policy">Policy impact</a><a href="#compare-paths">All nine paths</a><a href="#method">Assumptions</a></nav>
+  <a class="brand" href="./"><img src="../waterfall/assets/atas-logo-white.png" width="92" height="23" alt="Atas">Election Atlas</a>
+  <nav class="page-nav" aria-label="Explore"><a href="#economy">Economy</a><a href="#elections">Elections</a><a href="#policy">Policy</a><a href="#compare-paths">All paths</a><a href="#method" class="methods-link">Methods</a><a href="model.html" id="back">2028 map ↗</a></nav>
 </div></header>
 <main class="wrap" id="main">
   <div class="lab-head">
-    <div><p class="eyebrow">United States · December 11, 2026</p><h1>2028–2032 policy scenarios</h1></div>
-    <div class="actions"><button id="reset-path">Reset</button><button id="share" class="solid">Copy scenario link</button><button id="print">Print</button></div>
+    <div><h1>AI, jobs &amp; elections <span>2028–32</span></h1>
+    <p class="lead">U.S. election scenarios under four economic outlooks. Updated December 11, 2026.</p></div>
+    <div class="actions"><button id="reset-path">Reset</button><button id="print">Print</button><button id="share" class="solid">Copy link ↗</button></div>
   </div>
   <div id="feedback" role="status"></div>
-  <noscript><p>Please enable JavaScript to model a path. <a href="text.html">Read the original 2028 cases</a>.</p></noscript>
-  <p class="lead">Choose Democratic performance in each election. Follow one proposal through three Congresses. These cases carry no probability weights.</p>
-  <section aria-label="Election path" class="timeline">
+  <noscript><p>Enable JavaScript to calculate probabilities. <a href="text.html">Read the original 2028 cases</a>.</p></noscript>
+  <div id="economy" class="bench">
+    <section class="controls" aria-labelledby="edit-title">
+      <div class="row"><h2 id="edit-title">Economy</h2><div class="actions"><button id="blend">Blend all four</button><button class="link" id="restore-economy">Restore</button></div></div>
+      <div id="economies" role="group" aria-label="Economic assumptions"></div>
+      <div class="paper" id="paper-economy"></div>
+      <div class="inputs-head"><span id="input-status">Election year</span><span>2028</span><span>2032</span></div>
+      <div id="assumptions"></div>
+      <p id="input-note" class="hint"></p>
+      <label class="row" for="response">Voter response to economic stress <output id="sensitivity" for="response"></output></label>
+      <input type="range" id="response" min="0" max="200" step="5">
+      <div class="row hints"><span>None</span><span>Reference</span><span>Double</span></div>
+      <button id="tune" class="link">Edit starting weights and job search rate →</button>
+    </section>
+    <div class="results">
+      <section aria-labelledby="workers-title">
+        <div class="row"><h2 id="workers-title">Workers displaced by AI</h2>
+          <div class="key"><span>Back at work</span><span>Still out</span></div>
+        </div>
+        <div id="workforce"></div>
+        <p id="labor-effect" class="takeaway"></p>
+      </section>
+      <section aria-labelledby="prob-title" class="probability">
+        <div class="row"><h2 id="prob-title">Democratic case probabilities</h2><a href="#method" class="methods-link">How weights work</a></div>
+        <div id="odds" role="group" aria-label="Choose an election case by year"></div>
+        <p class="hint">Judgment-based probabilities for weaker, middle and stronger Democratic outcomes. Each row averages over the other elections. Select a cell to edit the path.</p>
+      </section>
+    </div>
+  </div>
+  <details id="sensitivity-table" class="disclosure"><summary>Compare economies, edit their weights and isolate AI’s effect</summary>
+    <h3>Economic mix</h3>
+    <p class="hint">The initial mix gives gradual adjustment the most weight. A productivity boom and weak rehiring remain plausible alternatives. Recession gets the smallest weight because this case combines a 2028 contraction with slow growth in 2032. These are judgment calls. Change the relative weights and apply them to use the blend.</p>
+    <div id="mix-fields"></div>
+    <div class="row"><span id="normalized" class="hint"></span><button id="apply-mix">Apply blend</button></div>
+    <p class="hint">“Out” counts displaced workers still out of work. Each preset uses your election weights, search rate and voter response. The last row removes AI displacement while holding other inputs fixed.</p>
+    <div id="econ-comparison"></div>
+  </details>
+  <section id="elections" class="chapter">
+    <div class="row title"><h2>Election path</h2><div id="path-weight" role="status"></div></div>
+    <p id="path-factors" class="hint"></p>
+  <div aria-label="Election path" class="timeline">
     <div class="term">
       <div class="term-head"><h2>2028</h2><span>President &amp; Congress</span></div>
       <div class="seg" aria-label="2028 Democratic case" role="group" id="start"></div>
@@ -48,7 +92,7 @@
       <div id="score32" class="outcome" aria-live="polite"></div>
       <button class="link" id="edit32">Edit 2032 states and seats</button>
     </div>
-  </section>
+  </div>
   <section class="census" aria-label="Electoral College sensitivity">
     <div><h2 id="census-title">2032 electoral votes</h2><p id="effect"></p></div>
     <label>2032 allocation<select id="allocation"><option value="projected">Illustrative 2030 census</option><option value="fixed">Keep 2028 allocation</option></select></label>
@@ -71,17 +115,23 @@
       </div>
     </div>
   </details>
+  </section>
   <section id="policy" class="chapter">
-    <p class="eyebrow">Startup exposure</p><h2>Which policies could change?</h2>
+    <div class="row title"><h2>Startup policy</h2><span class="hint" id="policy-count"></span></div>
+    <div class="policy-grid">
+    <p class="paper" id="paper-policy"></p>
+    <div id="layers" role="group" aria-label="Eight policy layers"></div><div class="sector-content">
     <div id="topics" role="group" aria-label="Policy"></div>
     <div class="policy-detail" aria-live="polite">
+      <p id="policy-weight"></p>
       <div class="brief">
-        <div><p class="eyebrow">Current law and implementation</p><h3 id="subject"></h3><p id="baseline"></p><p id="sources"></p></div>
-        <div><p class="eyebrow">Hypothetical legislation</p><p id="action"></p>
-          <label>Assume this proposal becomes law<select id="enact"><option value="none">Leave open</option><option value="2029">In 2029</option><option value="2031">In 2031</option><option value="2033">In 2033</option></select></label>
+        <div><p class="eyebrow">Current baseline</p><h3 id="subject"></h3><p id="baseline"></p><p id="sources"></p></div>
+        <div><p class="eyebrow" id="proposal-label">Hypothetical legislation</p><p id="action"></p>
+          <label><span id="enact-label">Assume enactment</span><select id="enact"><option value="none">Leave open</option><option value="2029">In 2029</option><option value="2031">In 2031</option><option value="2033">In 2033</option></select></label>
         </div>
       </div>
       <div id="stages" class="timeline"></div>
+      <p id="policy-linkage"></p>
       <div class="exposure">
         <div><h3>Company sensitivity</h3><p class="hint">Use illustrative figures. Inputs appear in the URL and stay independent of election results.</p></div>
         <label><span id="label-x"></span><input id="x" type="number" min="0" max="1000000000000" step="any"></label>
@@ -95,20 +145,52 @@
         <div><h3>What survives a reversal?</h3><p id="later"></p></div>
       </div>
     </div>
+    </div></div>
   </section>
   <section id="compare-paths" class="chapter">
-    <p class="eyebrow">Compare the alternatives</p><h2>Nine paths to 2033</h2>
+    <div class="row title"><h2>All 27 paths</h2><button id="export">Download CSV ↓</button></div>
+    <div id="control-summary"></div>
+    <p class="hint">All three 2028 presets produce unified government. The zero for divided control in 2029 reflects this restriction. You can split control manually in the 2028 map. Edited paths carry no assigned probability.</p>
+    <div id="all-paths"></div>
+    <h3>Hold the midterms fixed</h3>
     <p id="matrix-intro"></p>
     <div class="ledger"><table id="matrix" aria-label="Government after 2032 by Democratic case in 2028 and 2032"></table></div>
   </section>
-  <section id="method" class="chapter"><h2>How to interpret the model</h2>
+  <dialog id="method" aria-labelledby="methods-title">
+    <div class="row dialog-header"><h2 id="methods-title">Model assumptions</h2><form method="dialog"><button>Close ×</button></form></div>
+    <div id="method-content">
+    <section aria-labelledby="prior-heading">
+      <h3 id="prior-heading">Starting weights</h3>
+      <p>Give each outcome a relative weight from 0 to 100. Rows normalize automatically. A row of zeros resets to the original weights.</p>
+      <div id="priors"></div>
+      <label>Share of displaced workers still out of work who keep looking (%) <input id="seeking" type="number" min="0" max="100"></label>
+      <div class="row"><button id="reset-priors">Restore weights and search rate</button><button id="apply-settings" class="solid">Apply</button></div>
+    </section>
+    <section>
+      <h3>How the model assigns probabilities</h3>
+      <p>The starting weights and coefficients are illustrative judgments. No election or payroll regression produced them. They apply to broad bear, base and bull scenarios for Democrats. The three starting maps leave out many close outcomes. Treat small differences as sensitivity to assumptions.</p>
+      <p>The optional blend begins at 45% gradual adjustment, 25% productivity boom, 20% jobless growth and 10% recession. It weights complete three-election paths, keeping the same economic outlook throughout each path. The displayed reemployment rate is total expected rehires divided by expected displacement. Other figures are weighted means. Edit the four relative weights in the comparison below the chart. This blend uses the original economic presets, excluding custom edits.</p>
+      <p>The reference weights are 45 / 35 / 20 in 2028, 30 / 40 / 30 in 2030 and 25 / 40 / 35 in 2032. The 2028 base already delivers a Democratic trifecta, so bear receives the largest individual weight. The 2032 base loses the presidency under the projected census. Bull receives a higher starting weight that year. Changing the allocation changes control within a case, while its weight stays fixed.</p>
+      <p>Each election has an economic stress score. Multiply the unemployment gap above 4.2% by 0.22 and inflation above 2% by 0.14. Subtract 0.12 times real growth above 2.2%. All gaps are in percentage points. Multiply by the voter response setting and cap at ±1.25. The coefficients give employment the largest effect. Set response to zero to remove the economic effect.</p>
+      <p>Positive stress favors the opposition. Use the score as written against a Republican president, starting in 2028. Reverse its sign against a Democratic president. The winner of 2028 sets the sign in 2030 and 2032. Midterms add 0.23 against the president’s party. For persistence, code bear, base and bull as −1, 0 and +1. Add 0.12 times the 2028 code to both later scores and 0.16 times the midterm code to 2032.</p>
+      <p>Multiply each starting weight by exp(case code × final score) and normalize the row. A score of +0.20 multiplies the bull-to-base odds by 1.22. Multiply P(2028) × P(2030 given 2028) × P(2032 given both) for each path. The 27 paths sum to 100% before rounding. Policy adoption requires separate assumptions.</p>
+      <p id="live-scores"></p>
+    </section>
+    <section>
+      <h3>Measuring job loss</h3>
+      <p>Start with the <a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">November 2026 BLS labor force</a> of 170.505 million, including 163.637 million employed. Hold that scale fixed. Model distinct previously employed people who lose a job to AI starting after this date. A worker counts once. The percentage back at work applies to everyone displaced through that election. Midterm inputs are the midpoint of the two endpoints.</p>
+      <p>Multiply gross displacement by the share still out. Job seekers join the unemployed and the rest leave the labor force. Divide baseline unemployed plus new seekers by the reduced labor force. Enter unemployment without the AI shock. Supply real GDP growth and PCE inflation as annual rates including productivity effects. This simplified model omits demographics, wages after reemployment, occupational mix and local voting patterns.</p>
+      <p>The <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">December 2026 Fed projections</a> supply reference points for growth and joblessness. The 2028 median for PCE inflation is 2.2%, with a 2% longer-run rate. The economic cases are independent stress tests. There is no Fed forecast for 2032 here.</p>
+      <p><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Stanford payroll research</a> found a 19% relative employment shortfall among highly exposed 22–25-year-olds by June 2026. <a href="https://budgetlab.yale.edu/research/what-we-do-and-dont-know-about-how-ai-affecting-labor-market">Yale’s broader analysis</a> found little aggregate change. Neither identifies a national count of jobs lost to AI. <a href="https://www.cambridge.org/core/journals/british-journal-of-political-science/article/inflation-and-incumbent-support-experimental-evidence-from-the-2024-us-presidential-election/A00393BF40613670170EBE1AF1D4CA87">Research on inflation and approval</a> informs the direction of the incumbent effect. The size remains an assumption.</p>
+    </section>
     <div class="method-grid">
       <article><h3>Starting cases</h3><p>Bear, base and bull describe weaker, middle and stronger Democratic results. For both presidential years the cases add Michigan, then Pennsylvania, Wisconsin and Nevada, then Arizona, Georgia and North Carolina to the Democratic 2024 map. The 2032 map is independent unless you copy 2028. A 269 tie leaves the executive unresolved. A tied Senate follows the vice president under the two-party assumption.</p><a href="https://www.archives.gov/electoral-college/faq">Contingent elections</a> · <a href="model.html#methods">2028 inputs</a></article>
       <article><h3>The census experiment</h3><p>One published projection extrapolates 2020–25 population trends. Apply only its seat changes. Texas gains four, Florida three, and AZ, GA, ID, NC and UT one each. California loses four, New York two, and IL, MN, OR, PA, RI and WI one each. The total stays at 538. The actual 2030 count and redistricting remain unknown.</p><a href="https://www.osbm.nc.gov/blog/2026/02/02/could-nc-add-us-house-seat-2030">NC State Data Center projection</a> · <a href="https://www.archives.gov/electoral-college/allocation">Electoral allocation</a></article>
       <article><h3>Congress and the midterms</h3><p>These are illustrative seat assumptions. In 2030 Democrats win 15, 17 or 21 Class I seats and lose 40, lose 20 or gain 15 House seats from 2028, bounded at 0 and 435. In 2032 they win 17, 19 or 25 Class II seats and hold 208, 222 or 248 House seats. All 34 Class III seats from 2028 carry through 2032. The 21 Democratic-aligned Class II seats are held through 2030. The Tennessee special expires in 2031. No further vacancies are modeled.</p><a href="https://www.senate.gov/senators/Class_I.htm">Class I</a> · <a href="https://www.senate.gov/senators/Class_II.htm">Class II</a> · <a href="https://www.senate.gov/senators/Class_III.htm">Class III</a></article>
-      <article><h3>Legislation and timing</h3><p>Each period starts after the January transition. Party responses are illustrative negotiating positions. Vote gaps assume full attendance and cohesion for the president’s party. The detailed 2028 map’s defection controls apply only there. Selecting an enactment year assumes a coalition, identical bills, presidential approval and continued effect subject to stated deadlines. A later election alone cannot repeal a statute.</p><a href="https://www.senate.gov/about/powers-procedures/filibusters-cloture.htm">Cloture</a> · <a href="https://www.budget.senate.gov/chairman/budget-points-of-order/">Reconciliation limits</a></article>
+      <article><h3>Legislation and timing</h3><p>Each period starts after the January transition. The election weights cover the presets only. Party responses are illustrative negotiating positions. Vote gaps assume full attendance and cohesion for the president’s party. The detailed 2028 map’s defection controls apply only there. For bills, the chosen year assumes passage and presidential approval. Executive and central bank decisions follow their own processes. A later election alone cannot repeal a statute.</p><a href="https://www.senate.gov/about/powers-procedures/filibusters-cloture.htm">Cloture</a> · <a href="https://www.budget.senate.gov/chairman/budget-points-of-order/">Reconciliation limits</a></article>
     </div>
-  </section>
+    </div>
+  </dialog>
 </main>
 <footer class="wrap site-footer">U.S. Election Atlas · Original research by Gabriel Huang · <a href="./#sources">Sources and downloads</a></footer>
 </body>

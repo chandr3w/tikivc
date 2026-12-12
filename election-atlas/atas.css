@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Atas VC — design tokens
+   Verbatim from atas.vc (style.css), the data room (dataroom.css), and the
+   fund simulator. Two modes in one file: Brand (default) and App.
+   Load the three fonts alongside these tokens (see the @font-face block or the
+   Google Fonts line in the starter).
+   ========================================================================== */
+
+/* ---- BRAND MODE (default: website, data room, LP-facing surfaces) --------- */
+:root {
+  /* mint — the ONLY chromatic accent */
+  --g:      #4ECD89;   /* accent: links, focus ring, active, punch word, CTA */
+  --g-2:    #6CE8A3;   /* accent hover / brighter */
+  --g-soft: rgba(78,205,137,.55);
+  --g-dim:  rgba(78,205,137,.28);
+  --g-ink:  rgba(78,205,137,.08);   /* faintest mint wash (hover backgrounds) */
+
+  /* canvas */
+  --bg:     #000;      /* pure black — the whole page */
+  --bg-2:   #02060a;   /* barely-there lift for inset fields */
+
+  /* ink — white at descending opacity tiers (this replaces "gray text") */
+  --ink:    #fff;                    /* pure white — rare, peak emphasis */
+  --ink-2:  rgba(255,255,255,.95);   /* body text */
+  --ink-3:  rgba(255,255,255,.55);   /* secondary / captions */
+  --ink-4:  rgba(255,255,255,.3);    /* muted / footnotes */
+  --ink-5:  rgba(255,255,255,.12);   /* faintest / disabled */
+
+  /* hairlines — depth without boxes */
+  --line:   rgba(255,255,255,.08);
+  --line-2: rgba(255,255,255,.18);
+
+  /* status */
+  --error:  #E5786B;   /* muted coral — never pure red */
+
+  /* secondary accent (use sparingly, NEVER brown) */
+  --platinum: #d5d9e2;
+
+  /* type */
+  --disp: 'Bricolage Grotesque', 'Inter', sans-serif;  /* display / headlines */
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; /* body / UI */
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;     /* chrome / labels / CTA */
+
+  /* motion */
+  --ease: cubic-bezier(.22,1,.36,1);  /* the house ease-out */
+}
+
+/* ---- APP MODE (dense data surfaces: CRM, dashboards, simulators) ----------
+   Apply by adding class="app" (or data-mode="app") to a wrapper, or fork these
+   into the app's own :root. Layered panels + a cooler mint for long sessions. */
+.app, [data-mode="app"] {
+  --bg:            #0a0a0c;   /* near-black canvas */
+  --panel:         #121215;   /* base panel */
+  --panel-2:       #17171b;   /* raised panel */
+  --panel-el:      #1c1c21;   /* elevated (popovers, menus) */
+  --hover-surface: #1a201d;   /* visible neutral hover step for rows */
+  --hover-surface-strong: #202823; /* controls and compact buttons */
+  --border:        #26262c;
+  --border-strong: #34343c;
+
+  --text:   #f2f2f4;
+  --muted:  #8f8f9a;
+  --muted-2:#86868f;   /* AA-passing secondary on panels */
+
+  --accent:        #4ECD89;              /* same mint across brand and app */
+  --accent-dim:    rgba(78,205,137,.12);
+  --accent-strong: #3eae76;
+
+  --gold:     #d5d9e2;                    /* platinum — the secondary accent */
+  --gold-dim: rgba(213,217,226,.12);
+
+  --negative: #d9694f;
+  --warn:     #e0a530;
+
+  --radius: 4px;
+}
+
+
+@font-face {font-family:'Bricolage Grotesque';src:url('../waterfall/assets/fonts/BricolageGrotesque.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face {font-family:Inter;src:url('../waterfall/assets/fonts/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face {font-family:'JetBrains Mono';src:url('../waterfall/assets/fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 900;font-display:swap}
+html {scrollbar-width:thin;scrollbar-color:var(--g-dim) transparent;scroll-padding-top:12px}
+body.app {
+  --paper:var(--bg);--ink:var(--text);--soft:var(--panel-2);--white:var(--panel);
+  --serif:var(--disp);--muted:rgba(255,255,255,.67);--blue:#d5d9e2;--red:#51515c;--neutral:#24242a;
+  color-scheme:dark;background:var(--bg);color:var(--ink-2);
+  font:300 clamp(14px,1.05vw,16px)/1.55 var(--sans);font-synthesis:none;
+}
+.app .wrap {width:min(100% - clamp(2.5rem,7vw,7.8rem),1400px);margin-inline:auto}
+.app h1,.app h2,.app h3,.app h4 {font-family:var(--disp);color:var(--text);font-weight:500;letter-spacing:-.025em;line-height:1.12}
+.app h1 {font-size:clamp(2.35rem,4.05vw,4.5rem);font-weight:600;font-variation-settings:'opsz' 60,'wdth' 96;line-height:1;letter-spacing:-.04em}
+.app h1 span {color:var(--muted);font-weight:300}
+.app h2 {font-size:clamp(1.38rem,1.65vw,1.75rem)}
+.app h3 {font-size:clamp(1.2rem,1.5vw,1.6rem)}
+.app strong,.app b,.app th,.app label {font-weight:400}
+.app .hint,.app .muted {color:var(--muted);font:300 .83rem/1.52 var(--sans)}
+.app .eyebrow {text-transform:none;font:400 .78rem/1.5 var(--sans);color:var(--muted);letter-spacing:.015em}
+.app a {color:var(--platinum);text-decoration-color:var(--ink-4);text-underline-offset:3px}
+.app a:hover {color:white;text-decoration-color:var(--g)}
+.app em {color:var(--g);font-style:normal}
+.app :focus-visible {outline:2px solid var(--g);outline-offset:3px}
+.app .skip:focus {z-index:10;background:var(--bg);color:var(--text)}
+.app .masthead {background:var(--bg);border-bottom:1px solid var(--border)}
+.app .mast-inner {display:flex;min-height:64px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem}
+.app .brand {display:inline-flex;align-items:center;min-height:44px;gap:1.25rem;font:400 1rem var(--disp);color:var(--text);letter-spacing:-.02em}
+.app .brand img {width:auto;height:23px;box-sizing:content-box;padding-right:1.25rem;border-right:1px solid var(--border-strong)}
+.app .page-nav {display:flex;flex-wrap:wrap;gap:0 clamp(.85rem,2.1vw,2.2rem);align-items:center}
+.app .page-nav a {display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid transparent;color:var(--muted);font-size:.84rem;font-weight:300}
+.app .page-nav a:hover {color:var(--text);border-color:var(--g);text-decoration:none}
+.app :where(button,select,input,.source-actions a,.lab-entry) {min-height:44px;min-width:0;max-width:100%;font:300 .87rem/1.35 var(--sans);border-radius:var(--radius);padding:.5rem .8rem;border:1px solid var(--border-strong);color:var(--ink-2);background-color:var(--panel-2)}
+.app :where(button,select,input,.source-actions a,.lab-entry):hover {background-color:var(--hover-surface-strong);border-color:var(--g-dim);color:var(--text)}
+.app select {appearance:none;padding-right:2.15rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d5d9e2' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .65rem center}
+.app input {background-color:var(--bg);font-variant-numeric:tabular-nums}
+.app input[type=number] {appearance:textfield;-moz-appearance:textfield}
+.app input::-webkit-inner-spin-button,.app input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+.app input[type=range] {padding:0;border:0;accent-color:var(--g);cursor:pointer;background:transparent}
+.app :is(input,select):focus-visible {border-color:var(--g);outline-offset:1px}
+.app button[aria-pressed=true] {background-color:var(--panel-el);border-color:var(--g-soft);color:var(--g)}
+.app button[aria-pressed=true]:hover {background-color:var(--hover-surface-strong)}
+.app button.solid,.app .source-actions .primary {background:var(--g);color:#000;border-color:var(--g);font:400 .78rem var(--mono);text-transform:lowercase;letter-spacing:.045em}
+.app button.solid:hover,.app .source-actions .primary:hover {background:var(--g-2);color:#000}
+.app .link,.app .methods-link:not(.page-nav a) {display:inline-flex;align-items:center;justify-content:center;padding:0 .3rem;min-height:44px;color:var(--platinum);border:0;background:transparent;text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:4px;font-size:.81rem}
+.app .link:hover,.app .methods-link:not(.page-nav a):hover {background:var(--hover-surface)}
+.app summary {min-height:44px;line-height:1.55;padding:.7rem .35rem;color:var(--platinum);font-size:.88rem;font-weight:400}
+.app summary:hover {background:var(--hover-surface)}
+.app ::marker {color:var(--g)}
+.app #feedback:not(:empty){padding:.5rem 0;color:var(--g);font-size:.85rem}
+.app .site-footer {padding:1.75rem 0;border-top:1px solid var(--border);margin-top:3rem}
+@media(max-width:800px) {
+  .app .wrap {width:calc(100% - 2rem)}
+  .app .mast-inner {flex-direction:column;align-items:flex-start;gap:0;padding:.35rem 0}
+  .app .page-nav {gap:0 .85rem}
+  .app .page-nav a {font-size:.79rem}
+  .app .brand img {height:19px}
+  .app input,.app select {font-size:1rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .app :is(button,select,input,a,summary) {transition:color .16s var(--ease),border-color .16s var(--ease),background-color .16s var(--ease)}
+}
+@media print {
+  body.app {color-scheme:light;--bg:white;--panel:white;--panel-2:#f4f4f4;--panel-el:#eee;--ink-2:#111;--muted:#444;--text:#111;--g:#105b39;--platinum:#444;--border:#bbb;--border-strong:#999;--ink-4:#999;font-size:9pt}
+  .app .wrap {width:100%}
+  .app :is(input,select,button) {min-height:0;padding:.1rem;font-size:9pt}
+  .app .masthead,.app .actions,.app .link,.app .methods-link,.app #feedback {display:none}
+  .app * {print-color-adjust:exact}
+}

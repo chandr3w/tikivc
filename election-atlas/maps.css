@@ -1,0 +1,48 @@
+/* Election maps use platinum and graphite. Mint identifies the current selection. */
+.app .hero {padding:2rem 0}
+.app :is(.atlas,.score,.workbench,.detail-card,.editorial-card,.scenario-map-panel,.register-layer,.state-lab-controls,.state-lab-result,.state-list,.leverage,.mode-switch,.overview-stats div) {border-radius:var(--radius)}
+.app :is(.view-nav,.inspector,.inputs,.state-lab-result,.ledger thead th,.different td:last-child,.leverage,.mode-switch,#compare,#votes tr.current) {background:var(--panel-2);color:var(--text);border-color:var(--border)}
+.app .view-nav button {background:transparent;color:var(--muted);padding:.75rem .4rem;border:0;border-radius:0;border-bottom:2px solid transparent}
+.app .view-nav button[aria-pressed=true] {color:var(--g);border-color:var(--g);background:var(--panel)}
+.app .view-nav button:hover,.app .state-list button:hover,.app .mode-switch button:hover {background:var(--hover-surface)}
+.app .mode-switch button {border-color:transparent}
+.app .state-list button {display:grid;background-color:var(--panel);border:0;border-bottom:1px solid var(--border)}
+.app .mode-switch button[aria-pressed=true],.app .state-list button[aria-pressed=true],.app #toggle-flips[aria-pressed=true],.app .scenario-switch button[aria-pressed=true] {background:var(--hover-surface-strong);color:var(--g)}
+.app #map,.app #scenario-map {background:var(--panel)}
+.app .state-path,.app .map-callout rect,.app .area {stroke:var(--panel)}
+.app .state-path[aria-pressed=true],.app .map-callout[aria-pressed=true] rect {stroke:var(--g);stroke-width:6}
+.app .map-labels text,.app .map-callout text {fill:white;font:500 16px var(--sans)}
+.app .map-labels text.D,.app .map-callout text.D {fill:#0a0a0c}
+.app .map-callout line {stroke:#777780}
+.app .scenario-shape.gain,.app .swatch.gain {fill:var(--g);background:var(--g)}
+.app .swatch {border:1px solid #ffffff35}
+.app .swatch.hatched,.app #key .stripe {background:repeating-linear-gradient(130deg,#53535d 0 3px,#d5d9e2 3px 4px)}
+.app .lab-entry {display:inline-flex;align-items:center;text-decoration:none;font-weight:400}
+.app .lab-entry[href^="paths"] {border-color:var(--g-soft);color:var(--g)}
+.app #result,.app .count b,.app [data-party] b {color:var(--text);font-family:var(--disp);font-weight:500}
+.app .count b:last-child,.app [data-party=R] b {color:var(--muted)}
+.app .bar,.app #key .red {background:var(--red)}
+.app #key i {background:var(--neutral);border:1px solid var(--ink-4)}
+.app .bar span,.app #key .blue {background:var(--blue);border:none}
+.app .bar:after {background:var(--bg);outline:none}
+.app #lab-map text {stroke:none;font:500 17px var(--sans)}
+.app .score h2 {font:400 .91rem var(--sans);color:var(--muted);letter-spacing:0}
+.app #compare {border-radius:var(--radius);border-color:var(--g-dim)}
+.app button[data-unit]:hover,.app .solid:hover {border-color:var(--g-dim)}
+.app button[data-unit] {min-height:44px}
+.app .inputs .house-input {border-color:var(--border-strong)}
+.app #seats {accent-color:var(--g)}
+.app .editorial-card :is(dt,.meta),.app .state-lab-controls label,.app .state-lab-result dt,.app .overview-stats dd {font-weight:400}
+.app .overview-stats dd {font-family:var(--mono)}
+.app :is(.editorial-card .meta,.race-status,.register-date) {color:var(--muted)}
+@media(max-width:660px){
+  .app .view-nav button {font-size:.72rem;padding:.5rem .12rem;overflow-wrap:anywhere}
+  .app .mode-switch button,.app .seg button {padding:.4rem .5rem}
+  .app .score h2,.app .score p {font-size:.77rem}
+  .app .state-list button {grid-template-columns:1fr 1fr;padding:.5rem}
+  .app .score .count {font-size:1.05rem}
+}
+@media print {
+  .app #lab-map,.app #map {background:var(--panel)}
+  .app .lab-entry {display:none}
+}

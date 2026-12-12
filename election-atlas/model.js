@@ -94,7 +94,7 @@
     const defs=make('defs');
     for(const party of ['D','R']) {
       const pattern=make('pattern',{id:'flip-'+party,width:10,height:10,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'});
-      pattern.append(make('rect',{width:10,height:10,fill:party==='D'?'#315e90':'#a63d40'}),make('path',{d:'M0 0V10',stroke:'white','stroke-width':3,opacity:0.46}));
+      pattern.append(make('rect',{width:10,height:10,fill:party==='D'?'#d5d9e2':'#51515c'}),make('path',{d:'M0 0V10',stroke:party==='D'?'black':'white','stroke-width':3,opacity:0.26}));
       defs.append(pattern);
     }
     const geography=make('g'), labels=make('g'), markers=make('g');
@@ -117,7 +117,7 @@
       if(index>=0) {
         const cy=80+index*35;
         const box=make('rect',{x:990,y:cy-14,width:54,height:28,rx:4});
-        markers.append(make('line',{x1:x,y1:y,x2:990,y2:cy,stroke:'#687e76'}),box);
+        markers.append(make('line',{x1:x,y1:y,x2:990,y2:cy,stroke:'#777780'}),box);
         text.setAttribute('x',1017);text.setAttribute('y',cy);
         hit.push(box);
         markers.append(text);
@@ -130,7 +130,7 @@
   function drawMap() {
     const isEV=layer==='ev';
     byId('map-title').textContent=isEV?'Electoral College':'Senate races';
-    byId('instruction').textContent=isEV?'Select a state to change its statewide winner.':'Select a colored state to change the winning caucus.';
+    byId('instruction').textContent=isEV?'Select a state to change its statewide winner.':'Select a state with a race to change the winning caucus.';
     byId('choices-title').textContent=isEV?'Swing states':'Senate battlegrounds';
     byId('choices-hint').textContent=isEV?'Each button shows the winner and electoral votes.':'Each selection changes one seat. D includes aligned independents.';
     byId('more-title').textContent=isEV?'All other states, D.C. and split electors':'Other Senate races, including Tennessee';
@@ -141,9 +141,9 @@
       const party=active?winner(working,layer,code):'none';
       const changed=flipped(working,layer,code);
       tip.textContent=unit(code)+' · '+(active?partyNames[party]+' '+(isEV?electoral[code]+' EV':'seat'):'No scheduled race');
-      text.setAttribute('fill',code==='HI'?'#16382f':active?'white':'#40544f');
+      text.setAttribute('fill',code==='HI'?'white':party==='D'?'#0a0a0c':'white');
       for (const element of hit) {
-        element.setAttribute('fill',changed?'url(#flip-'+party+')':party==='D'?'#386897':party==='R'?'#ac4447':'#d9e0dc');
+        element.setAttribute('fill',changed?'url(#flip-'+party+')':party==='D'?'#d5d9e2':party==='R'?'#51515c':'#24242a');
         element.style.cursor=active?'pointer':'default';
       }
     }

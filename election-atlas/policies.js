@@ -71,3 +71,17 @@ const examples = {
   grid:['Monthly carrying cost ($)',250000,'Delay (months)',6,120,'cash tied up by delay',1,'Count fixed costs before energization. A grant alone does not establish how many months the project saves.']
 };
 for (const p of window.policyPaths) p.example = examples[p.id];
+
+window.policyLayers = {
+  venture:'Venture economics', ai:'AI and automation', energy:'Energy abundance',
+  labor:'Immigration and labor', health:'Healthcare', finance:'Financial regulation',
+  industry:'Industrial policy', macro:'Macroeconomics'
+};
+const classifications = {
+  ai:['ai','statute','hours'], 'domestic-rd':['venture','budget','percent'],
+  qsbs:['venture','budget','cap'], 'clean-power-timing':['energy','budget','percent'],
+  medicaid:['health','budget','percent'], stablecoins:['finance','statute','bps'],
+  grid:['energy','spending','multiply']
+};
+for (const p of window.policyPaths) [p.layer,p.route,p.calc] = classifications[p.id];
+window.policyPaths.push(...window.sectorPolicies,...window.growthPolicies,...window.extraPolicies);

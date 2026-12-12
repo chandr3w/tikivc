@@ -17,7 +17,7 @@ The register distinguishes the status assigned to a displayed tally from what an
 
 ## Scenario Lab
 
-The model is deterministic. Its URLs store electoral and Senate flips against fixed baselines, the Democratic House total and optional comparison, policy, state and defection inputs. Preserve the baselines when extending this release so old links remain meaningful. The pin captures the federal map and House total. Vote assumptions, policy topic, Louisiana results and state stress settings apply across cases.
+The single-cycle map calculates deterministic outcomes. Its URLs store electoral and Senate flips against fixed baselines, the Democratic House total and optional comparison, policy, state and defection inputs. Preserve the baselines when extending this release so old links remain meaningful. The pin captures the federal map and House total. Vote assumptions, policy topic, Louisiana results and state stress settings apply across cases.
 
 Update `federal.js` and `insights.js` together for the starting cases. The 40 held Democratic-aligned Senate seats plus 16 defenses give the 56-seat anchor. Update the House baseline and Louisiana selector in `model.html` and `model.js` when the two runoffs resolve. Keep `discussion.js` policy dates and evidence links aligned with the atlas. The independent `state-lab.js` uses the existing state chamber and veto data.
 
@@ -25,7 +25,20 @@ Update `federal.js` and `insights.js` together for the starting cases. The 40 he
 
 [Policy scenarios](https://tiki.vc/election-atlas/paths.html) uses the same `federal.js` electoral units, government rules and URL encoding as the 2028 map. `paths.js` applies a selectable 2030 census projection, the 2030 and 2032 Senate cohorts, House assumptions and company sensitivities. Retain the 34 regular Class III winners from 2028 and remove the Tennessee special before adding the 21 returning Class II seats in 2030. Replace Class II with the 2032 returns two years later. Check the method text and change vector together when the apportionment illustration changes.
 
-Maintain fiscal policy records in `policy-fiscal.js`, and the remaining records and illustrative company inputs in `policies.js`. The enactment setting is an explicit assumption. Statutory facts, potential amendments and financial illustrations have distinct roles. Share links include edited inputs in the URL. No company inputs are collected in an application database. The dated PDF covers the original atlas and its three 2028 cases.
+### Economic scenarios and probabilities
+
+`economy.js` holds four editable economic paths, subjective election weights, the displacement and job-search calculation, and the three conditional outcome distributions. `probabilities.js` presents the mix, comparison tables, 27 joint weights and CSV. Model assumptions and dated references are in the Methods dialog. Each party-performance case describes a preset bundle of outcomes. There are no split-control 2029 presets. Use the 2028 map to test those possibilities separately. Manual changes to a map or seat total remove the joint weight from that custom path. They do not change the 27-preset distribution.
+
+The labor model starts with 170.505 million people in the November 2026 labor force. Count previously employed people once. For each election subtract displaced workers who found jobs, then split the remaining group into job seekers and exits. The midterm uses the midpoint of each pair of inputs. The reference labor market, growth and inflation gaps drive an exponential tilt of the starting weights against the incumbent. The 2028 president sets the direction for both 2030 and 2032. Election weights and coefficients are assumptions, with no fitted regression or poll data. The results describe the selected cases only.
+
+For a blend, sum the four weighted joint probabilities for each path, then derive conditional probabilities from the joint table. Input summaries are weighted averages, with the reemployment share weighted by displacement. An average unemployment rate in a blended CSV can differ from recomputation using the average inputs. Preset blend weights are 45 / 25 / 20 / 10 and can be edited. Zero-weight histories have no conditional interpretation. Their joint weight is zero.
+
+### Policy and design
+
+The eight policy layers use `policies.js` to assemble 23 records from that file plus `policy-fiscal.js`, `policy-sector.js`, `policy-growth.js` and `policy-extensions.js`. Preserve each URL ID. Check the responsible authority, applicable dates, deadlines in `paths.js`, sources and calculator examples together. Actions are explicit assumptions. An FOMC move, a presidential proclamation and an act of Congress have different decision rules. Legislative control weights never substitute for passage probabilities. The calculator uses the supplied company inputs independently of the electoral weights.
+
+`atas.css` shares the Atas App tokens, logo and three self-hosted fonts with the existing site. The relative `../waterfall/assets/` path must also be available on the staging server. `maps.css` styles the two maps. `paths.css` handles the economics view and its print layout.
+Share links include edited inputs in the URL. No company inputs are collected in an application database. The dated PDF covers the original atlas and its three 2028 cases.
 
 ## Rebuild and verify
 
@@ -45,6 +58,6 @@ python3 tools/check_model.py http://127.0.0.1:8000/model.html --axe /path/to/axe
 python3 tools/check_paths.py http://127.0.0.1:8000/paths.html --axe /path/to/axe.min.js
 ```
 
-The browser check exercises all 250 state/view combinations, an Alabama correction, Nebraska's unicameral legislature, keyboard selection, the three electoral maps and narrow-screen reflow. Also inspect the rendered PDF and try a policy/source lookup on a phone-sized viewport. Mark the distinction between these checks and a user study with human readers.
+The paths check covers the 27 election combinations, all policy calculators, mixed and single economic weights, CSV totals, shareable inputs and mobile layouts. The browser check exercises all 250 state/view combinations, an Alabama correction, Nebraska's unicameral legislature, keyboard selection, the three electoral maps and narrow-screen reflow. Also inspect the rendered PDF and try a policy/source lookup on a phone-sized viewport. Mark the distinction between these checks and a user study with human readers.
 
 For the next dated release, set its date in the export command and change the inventory date only after a new evidence review, update the PDF link in the app and this file, then commit the sources and regenerated outputs together. The published source is the main branch of chandr3w/tikivc. Confirm the Pages deployment and open a state deep link, a policy permalink, the text edition and the PDF on the public domain. Keep previous dated release PDFs addressable. The original evidence snapshot is retained for future comparisons.
