@@ -142,7 +142,8 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     });
     const c=matching.find(c=>keyOf(c)===params.get('company'))||matching.find(c=>c.policy===topic.id)||matching[0];
     const view=$('investment');
-    $('company-count').textContent=matching.length+' of '+companies.length+' companies';
+    const count=matching.length+' of '+companies.length+' companies'+(c?' · '+c.company:'');
+    if($('company-count').textContent!==count) $('company-count').textContent=count;
     list.forEach(b=>b.setAttribute('aria-pressed',!!c&&b.dataset.company===keyOf(c)));
     if(!c) {
       view.replaceChildren(node('h3','No matching companies'),node('p','Try one filter at a time or choose Show all.'));
@@ -150,8 +151,15 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     }
     const chosen=list[companies.indexOf(c)];
     const parent=$('company-list');
-    const item=chosen.getBoundingClientRect(),box=parent.getBoundingClientRect();
-    if(item.bottom>box.bottom||item.top<box.top) parent.scrollTop+=item.top-box.top;
+    // Defer geometry reads until the list and the profile have both been updated.
+    if(parent.dataset.choice!==chosen.dataset.company) {
+      parent.dataset.choice=chosen.dataset.company;
+      requestAnimationFrame(()=>{
+        if(chosen.hidden || parent.dataset.choice!==chosen.dataset.company) return;
+        const item=chosen.getBoundingClientRect(),box=parent.getBoundingClientRect();
+        if(item.bottom>box.bottom||item.top<box.top) parent.scrollTop+=item.top-box.top;
+      });
+    }
     const channel=channels.find(k=>k.id===c.channel);
     const source=node('a',c.product+' ↗');
     source.href=c.url;
@@ -190,7 +198,7 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
       node('p',channel?'U.S. scenario totals. Company exposure depends on its own customers and contracts.':'Estimates average the election paths. The selected path below illustrates one government.','hint'),action,compare,status,govt,
       node('h4','How demand could change'),node('p',c.transmission),node('h4','What could break the case'),node('p',c.risk),node('h4','What to measure'),node('p',c.test));
   }
-  return (params,state,data,terms,forecast)=>{
+  const render=(params,state,data,terms,forecast)=>{
     const {quality,blended,preset}=data.config;
     const economy=blended?'Weighted mix':window.atlasEconomy.presets[preset].name;
     $('work-economy').textContent=economy+' · change outlook ↑';
@@ -210,4 +218,6 @@ window.createWorkPanel = function createWorkPanel({node,set,button,topics,layers
     showBridges(data,+$('takeup').value,state.topic);
     showCompanies(params,state,data,terms,forecast);
   };
+  render.companies=showCompanies;
+  return render;
 };

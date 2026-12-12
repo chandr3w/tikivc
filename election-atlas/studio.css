@@ -1,0 +1,259 @@
+/* Interactive election path, linked sales rankings and proposal search */
+body.app {--scrim:rgba(0,0,0,.72);--control-edge:#777982;--lane-width:23%;--lane-gap:15.5%}
+.app button:has(svg),.route-tools,.case-strip,#quick-cases,.route-footer label,.route-footer a,#route-result {
+  display:flex;align-items:center;gap:.55rem
+}
+.app button:has(svg) {justify-content:center}
+.app button svg {width:1.1rem;height:1.1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#menu-button {display:none}
+.app .route-toolbar h2 {font-size:clamp(1.6rem,2.35vw,2.4rem)}
+.route-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,27%);gap:clamp(1.6rem,4vw,4rem)}
+.route-map {min-width:0}
+#odds,.route-outcomes {display:grid;grid-template-columns:var(--lane-width) var(--lane-gap) var(--lane-width) var(--lane-gap) var(--lane-width);align-items:center;text-align:center}
+#odds {grid-template-rows:2.6rem repeat(3,5.1rem)}
+#odds .year {font:500 1.3rem/1 var(--disp)}
+#odds button {
+  display:flex;position:relative;align-items:center;justify-content:space-between;gap:.25rem;padding:.65rem clamp(.6rem,1.2vw,1.25rem);
+  font:500 clamp(1.35rem,2.08vw,2.1rem)/1.1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.03em;
+  background:var(--panel);min-height:4rem
+}
+#odds button:before {content:attr(data-outcome);font:400 .93rem/1.15 var(--sans);letter-spacing:normal;color:var(--muted)}
+#odds button[aria-pressed=true] {background:var(--g-ink);border-color:var(--g);color:var(--g)}
+#odds button[aria-pressed=true]:before {color:inherit;font-weight:500}
+#odds button[aria-pressed=true]:after {content:'';position:absolute;top:.29rem;right:.29rem;width:7px;height:7px;background:currentColor;border-radius:50%}
+#odds button:hover {background:var(--hover-surface-strong);border-color:var(--platinum)}
+#odds svg {display:block;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--line-2)}
+#odds .chosen {stroke:var(--g);stroke-width:3px;vector-effect:non-scaling-stroke}
+#odds circle {fill:var(--ink-2);stroke:none}
+.route-outcomes {align-items:start;margin:.2rem 0 1.25rem;font-size:.91rem;color:var(--platinum)}
+.route-outcomes span:nth-child(2) {grid-column:3}
+.route-outcomes span:last-child {grid-column:5}
+.route-outcomes small {display:block;font:400 .75rem var(--mono)}
+.itinerary {border-left:1px solid var(--border-strong);padding-left:clamp(1.3rem,2.7vw,2.85rem);display:flex;flex-direction:column}
+.app .itinerary h3 {font:400 1rem/1.35 var(--sans);letter-spacing:0}
+.itinerary .row {gap:.3rem}
+.itinerary .row>span,.itinerary #route-result span {color:var(--muted);font-size:.83rem}
+#route-result {gap:.95rem;flex-wrap:wrap;margin:.45rem 0 1.45rem}
+#route-result strong {font:500 clamp(3rem,4.55vw,4.6rem)/1.05 var(--disp);letter-spacing:-.055em;color:var(--g)}
+.route-ends {border-top:1px solid var(--border-strong);padding-top:1.25rem}
+#route-firms {padding:.55rem 0 .95rem;display:grid}
+#route-firms button {width:100%;text-align:left;padding:.55rem .3rem;gap:.1rem .4rem;border:0;background:transparent}
+#route-firms button:hover {background:var(--hover-surface)}
+#route-firms small {flex-basis:100%;font:300 .82rem/1.35 var(--sans);color:var(--muted)}
+#route-firms button:hover small {color:var(--g)}
+#route-firms .row span {font:500 1.22rem var(--disp);color:var(--text)}
+#route-firms strong {font:400 .95rem var(--mono)}
+#rank-path {margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+#rank-path span {font-size:1.3rem;line-height:1}
+.route-footer {justify-content:flex-start;column-gap:1.65rem;border-top:1px solid var(--border);margin-top:1.25rem;padding-top:.85rem}
+.route-footer label {color:var(--muted);font-size:.91rem;gap:.85rem;flex-wrap:wrap}
+.route-footer select {width:auto;margin:0}
+.route-footer a {min-height:44px;font-size:.875rem}
+.route-footer a:last-child {margin-left:auto}
+#studio {border-top:1px solid var(--border-strong);padding-top:1.25rem;margin-bottom:2.6rem}
+.route-toolbar {margin-bottom:1.35rem}
+#draw-path {font:500 .9rem/1.25 var(--sans);text-transform:none;letter-spacing:normal;padding-inline:1.15rem}
+#toggle-forecast {display:none}
+#clear-proposal {min-width:44px}
+#forecast-note {min-height:44px;display:flex;align-items:center}
+#executive-option {float:right}
+#rankings {clear:both}
+.case-strip,#quick-cases {flex-wrap:wrap;gap:.4rem}
+.case-strip {justify-content:space-between;margin-top:1.1rem;gap:.75rem}
+#quick-cases span {font:400 .875rem var(--mono);margin-right:.45rem;color:var(--muted)}
+#quick-cases button {padding:.5rem .7rem}
+#comparison-note:not(:empty) {margin-top:.65rem;font-size:.88rem;color:var(--platinum);max-width:65ch}
+#rankings .delta {color:var(--platinum);white-space:nowrap}
+#downside i {left:auto;right:0;transform-origin:right}
+.proposal-controls {display:flex;align-items:end;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1.25rem}
+.proposal-controls label {flex:1 1 15rem}
+.proposal-controls input,.proposal-controls select {display:block;width:100%;margin-top:.3rem}
+.proposal-controls .row {flex:1 1 11rem}
+#proposal-total {color:var(--muted)}
+#company-list button[aria-pressed=true]:before,#adoption-table button[aria-pressed=true]:before {content:'✓' / '';margin-right:.4rem}
+#shock {border-top:1px solid var(--border-strong)}
+#shock label {display:flex;align-items:center;gap:.75rem}
+#shock-case {width:auto;margin:0}
+#shock-plot {display:grid;gap:.8rem;margin:1.15rem 0}
+.shock-row {display:grid;grid-template-columns:3.4rem minmax(0,1fr) 8.8rem 5.2rem;align-items:center;gap:.8rem;font:400 .85rem var(--mono);text-align:right}
+.shock-row .year {text-align:left}
+.shock-row strong {color:var(--platinum)}
+.shock-track {position:relative;height:16px;overflow:hidden}
+.shock-track::before {content:'';position:absolute;inset:7px 8px;background:var(--control-edge)}
+.shock-track i {width:calc(100% - 16px);position:absolute;left:8px;top:7px}
+.shock-track i::before {content:'';position:absolute;left:-7px;top:-6px;box-sizing:border-box;width:14px;height:14px;border:2px solid var(--platinum);background:var(--panel);border-radius:50%}
+.shock-track i+i::before {background:var(--g);border-color:var(--g);width:9px;height:9px;left:-4.5px;top:-3.5px}
+@media screen and (max-width:36rem),screen and (min-width:56.26rem) and (max-width:70rem) {
+  .shock-row {grid-template-columns:auto 1fr auto;gap:.45rem;font-size:.8rem}
+  .shock-row .year {font-size:1rem}
+  .shock-track {grid-row:2;grid-column:1/-1}
+}
+@media screen {
+  html {scroll-padding-top:5rem}
+  #main :is(input,select,summary,button) {scroll-margin-block:1.75rem}
+  #main :is(#all-paths,#adoption-table,#company-list,dialog) :is(input,button,select) {scroll-margin-block:.25rem}
+  #main {container:workspace / inline-size}
+  #studio {container:studio / inline-size}
+  .app .bench .controls,.app #layers button,.route-outcomes span {overflow-wrap:anywhere}
+  .app .masthead {position:sticky;top:0;z-index:5}
+  .app .mast-inner {flex-wrap:nowrap;gap:1rem}
+  .app .page-nav {gap:0 clamp(.65rem,1vw,1.2rem)}
+  .app .page-nav a[aria-current] {color:var(--g);border-color:var(--g)}
+  .app button:not(.link):not([aria-pressed=true]),.app :is(input,select) {border-color:var(--control-edge)}
+  .app button:not(.link):not([aria-pressed=true]):hover,.app :is(input,select):hover {border-color:var(--platinum)}
+  .app button[aria-pressed=true] {border-color:var(--g)}
+  .app :is(input,select):focus-visible {border-color:var(--g)}
+  .app :is(#main,section,article,.bench)[tabindex="-1"]:focus-visible {outline:none}
+  .app :is(#main,section,article,.bench)[tabindex="-1"]:focus-visible > :is(h1,h2,h3,.title,.lab-head):first-child {outline:1px dotted var(--control-edge);outline-offset:4px}
+  .app .skip:focus {min-height:44px;display:flex;align-items:center}
+  #method-content a {display:inline-block;min-width:44px;min-height:44px;padding:.6rem 0;vertical-align:middle;overflow-wrap:anywhere}
+  #method {scroll-padding-top:6rem}
+  #all-paths {scroll-padding-top:3.5rem}
+  #leader-cases small {font-size:.8rem}
+  #leader-cases button {min-height:44px}
+  #layers button span,.app .term-head span {font-size:.82rem}
+  .app input::placeholder {color:var(--muted);opacity:1}
+  .app p,.app .hint,.app .takeaway,#labor-effect {max-width:min(60ch,100%);text-wrap:pretty}
+  .app .lead {font-size:1rem}
+  .app .hint {font-size:.875rem}
+  .app #sources a,#investment a,.app .site-footer a {display:inline-flex;align-items:center;min-height:44px}
+  #rankings button {overflow-wrap:anywhere}
+  #rankings strong {flex-shrink:0}
+  #adoption-table tbody tr:hover {background-color:var(--panel)}
+  #company-list,#adoption-table {scrollbar-color:var(--control-edge) var(--panel)}
+  .app :is(a,button,select,input,summary) {touch-action:manipulation}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .shock-track i {transition:transform .4s var(--ease)}
+  #draw-path svg,#pin-results svg,#rank-path span,#odds button {transition:transform .25s var(--ease)}
+  #draw-path:hover svg {transform:rotate(-14deg)}
+  #pin-results[aria-pressed=true] svg {transform:rotate(35deg)}
+  #rank-path:hover span {transform:translateX(.2rem)}
+  #odds button:hover {transform:translateY(-2px)}
+  #odds button:active,#draw-path:active svg {transform:scale(.97)}
+  #odds button[aria-pressed=true]:after {animation:arrive .32s var(--ease)}
+  .app dialog[open],#menu-button[aria-expanded=true]+nav {animation:enter .22s var(--ease)}
+  @keyframes arrive {from {transform:scale(.2);opacity:0} to {transform:scale(1);opacity:1}}
+  @keyframes enter {from {transform:translateY(-.45rem)} to {transform:translateY(0)}}
+}
+@media screen and (max-width:81rem) {
+  #menu-button {display:flex}
+  .app .mast-inner {flex-direction:row;align-items:center;min-height:3.6rem;padding-block:.35rem}
+  #navigation {display:none;position:absolute;top:100%;left:0;right:0;grid-template-columns:1fr 1fr;gap:.2rem 1rem;padding:1rem max(1rem,3.5vw);background:var(--panel);border-block:1px solid var(--border-strong);max-height:calc(100dvh - 4rem);overflow:auto}
+  #menu-button[aria-expanded=true]+#navigation {display:grid}
+  #navigation a {font-size:.94rem}
+}
+@container workspace (max-width:53rem) {
+  .app .bench {grid-template-columns:minmax(0,1fr)}
+  .controls {border-right:0;border-bottom:1px solid var(--border)}
+}
+@container studio (max-width:65rem) {
+  #odds button {flex-direction:column;justify-content:center;padding:.45rem .2rem}
+  #route-result strong {font-size:2.8rem}
+  .app .itinerary h3 {font-size:.95rem}
+}
+@container studio (max-width:55rem) {
+  .route-layout {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .itinerary {display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:.5rem 2rem;padding:1rem 0 0;border:0;border-top:1px solid var(--border-strong)}
+  .route-ends {grid-column:2;grid-row:1;border:0;padding:0}
+  #route-firms {padding:0}
+  #route-result {margin:0}
+  #rank-path {grid-column:1/-1;margin-top:.55rem}
+  .route-footer {gap:0 1rem}
+  .route-toolbar {margin-bottom:.4rem}
+  #odds {grid-template-rows:2.5rem repeat(3,4.65rem)}
+  #odds button {font-size:1.45rem}
+  .route-outcomes {margin-bottom:.7rem}
+}
+@media screen and (max-width:58rem) {
+  .app p,.app .takeaway {font-size:1rem}
+  .app .hint {font-size:.875rem}
+}
+@media screen and (max-width:66rem) {
+  #executive-option {float:none}
+}
+@media screen and (max-width:40rem) {
+  body.app {--lane-width:26%;--lane-gap:11%}
+  .app .mast-inner {gap:.2rem}
+  .app .brand {gap:.55rem;font-size:.93rem}
+  .app .brand img {padding-right:.55rem;height:17px}
+  #menu-button {padding:.35rem .5rem;font-size:.83rem}
+  .lab-head {padding:.95rem 0;gap:.6rem}
+  .app .lab-head h1 {font-size:clamp(1.48rem,7.3vw,2.45rem)}
+  .lead {margin-top:.4rem}
+  .app .lab-head .actions {justify-content:flex-start}
+  .app .lab-head .actions button {font-size:.84rem;gap:.35rem;padding:.4rem .55rem}
+  .lab-head button svg {width:.98rem}
+  #studio {padding-top:.85rem;margin-bottom:1.5rem}
+  .route-tools {gap:.45rem}
+  .route-toolbar {gap:.35rem}
+  .app .route-toolbar h2 {font-size:1.23rem}
+  .app .route-tools button,#studio #draw-path {font-size:.8rem;padding:.4rem .48rem;gap:.35rem}
+  #odds .year {font-size:1.13rem}
+  #odds button {font-size:clamp(1rem,5.25vw,1.35rem);gap:.15rem;min-height:3.7rem}
+  #odds button:before {font-size:.82rem}
+  #odds button[aria-pressed=true]:after {height:5px;width:5px}
+  #odds {grid-template-rows:2.25rem repeat(3,4.3rem)}
+  .route-outcomes {font-size:clamp(.75rem,3.35vw,.875rem);line-height:1.28}
+  .itinerary {grid-template-columns:minmax(0,1fr);gap:.45rem;padding-top:.15rem}
+  .itinerary .row {justify-content:space-between}
+  #route-result {justify-content:space-between;margin-bottom:.3rem}
+  #route-result strong {font-size:2.55rem}
+  .route-ends {grid-column:auto;grid-row:auto;padding-top:.8rem;border-top:1px solid var(--border)}
+  #route-firms {padding:0}
+  #route-firms .row span {font-size:1.1rem}
+  .route-footer {margin-top:1rem;padding-top:.8rem;justify-content:space-between;gap:.25rem}
+  .route-footer label {width:100%;justify-content:space-between;gap:.2rem}
+  .route-footer a {font-size:.82rem}
+  .route-footer a:last-child {margin-left:0}
+  .route-footer select {padding-left:.5rem;max-width:calc(100% - 4.3rem)}
+  .case-strip {gap:.6rem}
+  #quick-cases {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #quick-cases span {grid-column:1/-1}
+  #quick-cases button {padding:.3rem}
+  #toggle-forecast {display:flex}
+  #toggle-forecast,#pin-results {flex:1 1 auto;padding-inline:.45rem}
+  .case-strip:has(#toggle-forecast[aria-expanded=false])~#forecast-options {display:none}
+  #forecast-note {margin-top:.7rem}
+  #rankings {margin-top:.8rem}
+  #rankings h3 {font-size:clamp(1rem,4.9vw,1.3rem);line-height:1.2}
+  #rankings button {flex-direction:column;gap:.4rem;min-height:9.65rem}
+  #rankings strong {text-align:left;font-size:1.18rem;margin-top:auto}
+  #rankings small {margin-top:.15rem}
+  #rankings button>span {font-size:1.1rem}
+  #rankings .delta {margin-top:.3rem}
+  .app #forecast-settings {grid-template-columns:minmax(0,1fr)}
+  .app .proposal-controls {gap:.65rem}
+  #impact-cases tr>:first-child {width:16%}
+}
+@media screen and (max-width:23rem) {
+  .app .lab-head .actions button {padding:.35rem .4rem;font-size:.8rem}
+  #impact-cases {margin-inline:-.75rem}
+  #route-result strong {font-size:2.15rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  #odds circle {visibility:hidden}
+}
+@media (forced-colors:active) {
+  #odds .chosen {stroke:Highlight}
+  .app button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-4px}
+}
+@media print {
+  #shock,.route-tools,.route-footer,#rank-path,.case-strip,.proposal-controls,#odds circle,#draw-note,.app #response,#studio .itinerary a.methods-link {display:none}
+  #odds svg {stroke:var(--border)}
+  #odds .chosen {stroke-width:1.5px}
+  #route-firms button {min-height:0;padding:.2rem 0}
+  #route-firms small {font-size:7pt}
+  #studio {margin:0 0 1rem;padding:0;break-inside:avoid}
+  .route-layout {grid-template-columns:1.6fr 1fr;gap:1rem}
+  #odds {grid-template-rows:1.5rem repeat(3,1.85rem)}
+  #odds button,#odds button:before {font-size:9pt;min-height:0;padding:0}
+  #odds button[aria-pressed=true]:after {display:none}
+  #odds button[aria-pressed=true] {border-width:2px}
+  .route-outcomes,.itinerary .row span,.itinerary #route-result span {font-size:8pt}
+  .itinerary {padding-left:1rem}
+  #route-result strong {font-size:22pt}
+  .itinerary .row h3,#route-firms strong,#route-firms .row span {font-size:10pt}
+  .route-outcomes,.route-toolbar,#route-result {margin:0 0 .4rem}
+  .route-ends,#route-firms {padding:.45rem 0}
+}

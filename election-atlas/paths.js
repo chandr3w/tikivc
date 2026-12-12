@@ -9,7 +9,16 @@
   const last = {bear:[17,208], base:[19,222], bull:[25,248]};
   const shift = {TX:4, FL:3, AZ:1, GA:1, ID:1, NC:1, UT:1, CA:-4, NY:-2, IL:-1, MN:-1, OR:-1, PA:-1, RI:-1, WI:-1};
   const fields = ['s30','h30','s32','h32'];
-  const names = {DC:'District of Columbia',ME1:'Maine 1',ME2:'Maine 2',NE1:'Nebraska 1',NE2:'Nebraska 2',NE3:'Nebraska 3'};
+  // Keep the race picker independent of the full atlas data download.
+  const names = {
+    AK:'Alaska',AL:'Alabama',AR:'Arkansas',AZ:'Arizona',CA:'California',CO:'Colorado',CT:'Connecticut',
+    DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',IA:'Iowa',ID:'Idaho',IL:'Illinois',IN:'Indiana',
+    KS:'Kansas',KY:'Kentucky',LA:'Louisiana',MA:'Massachusetts',MD:'Maryland',ME:'Maine',MI:'Michigan',
+    MN:'Minnesota',MO:'Missouri',MS:'Mississippi',MT:'Montana',NC:'North Carolina',ND:'North Dakota',
+    NE:'Nebraska',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NV:'Nevada',NY:'New York',
+    OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',
+    SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VA:'Virginia',VT:'Vermont',WA:'Washington',
+    WI:'Wisconsin',WV:'West Virginia',WY:'Wyoming',DC:'District of Columbia',ME1:'Maine 1',ME2:'Maine 2',NE1:'Nebraska 1',NE2:'Nebraska 2',NE3:'Nebraska 3'};
   const node = (tag,text,cls) => {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -26,7 +35,7 @@
   const votes = (code,projected) => f.electoral[code] + (projected ? shift[code] || 0 : 0);
   const count = (model,projected) => f.races.ev.reduce((n,c)=>n+(f.winner(model,'ev',c)==='D'?votes(c,projected):0),0);
   const bounded = (value,max) => Math.max(0,Math.min(value,max));
-  let params;
+  let params, rendered, responseFrame=0;
 
   function read() {
     const a = f.decode(params.get('model')||'') || f.preset(selectedCase(params.get('scenario')));
@@ -59,11 +68,44 @@
     return {terms:[first,second,third],seats,edited,classIII};
   }
   function restore() {
+    cancelResponseRender();
     params = new URLSearchParams(location.search);
+    syncLinks();
     render();
   }
+  function syncLinks() {
+    $('feedback').textContent='';
+    $('edit').href = $('back').href = 'model.html'+location.search;
+  }
+  function cancelResponseRender() {
+    if (!responseFrame) return false;
+    cancelAnimationFrame(responseFrame);
+    responseFrame=0;
+    return true;
+  }
+  function flushResponseRender() {
+    if (cancelResponseRender()) render(true);
+  }
+  // Announce the result of this interaction once, even when several panels update.
+  function announce(source) {
+    const region=source.closest('.chapter,#economy,#studio')?.id;
+    const result={
+      studio:'path-weight',economy:'labor-effect','job-quality':'incumbency',
+      elections:'path-weight',adoption:source.closest('#sales-impact')?'impact-total':'forecast-note',
+      'policy-odds':'decision-stats',policy:source.closest('.exposure')?'amount':'subject'
+    }[region];
+    if(!result) return;
+    const text=$(result).textContent;
+    if($('input-feedback').textContent!==text) $('input-feedback').textContent=text;
+  }
+  document.addEventListener('change',e=>{
+    if(e.target.matches('input,select')) announce(e.target);
+  });
   function set(settings,replace=false,section) {
-    for (const [key,value] of Object.entries(settings)) {
+    const changes=Object.entries(settings);
+    const previousCompany=params.get('company');
+    const action=document.activeElement;
+    for (const [key,value] of changes) {
       if (value==null || value==='') params.delete(key);
       else params.set(key,value);
     }
@@ -71,11 +113,27 @@
     url.search = params;
     if(section) url.hash=section;
     if (url.href!==location.href) history[replace?'replaceState':'pushState'](null,'',url);
-    render();
-    if(section) {
-      $(section).focus({preventScroll:true});
-      $(section).scrollIntoView();
+    syncLinks();
+    if (replace && !section && changes.length===1 && changes[0][0]==='response') {
+      responseFrame ||= requestAnimationFrame(flushResponseRender);
+      return;
     }
+    const pending=cancelResponseRender();
+    if (!pending && rendered && replace && !section && Object.hasOwn(settings,'find') &&
+        changes.every(([key])=>key==='find'||key==='company')) {
+      const {state,data,terms,custom}=rendered;
+      // Clearing an explicit company can also change the selected sales forecast.
+      if (!params.get('firm') && !params.has('focus') && previousCompany!==params.get('company')) {
+        rendered.forecast=outlook(params,state,data,terms,custom);
+      }
+      work.companies(params,state,data,terms,rendered.forecast);
+    } else render();
+    if(section) {
+      const target=$(section);
+      if (target.tabIndex<0 && !target.hasAttribute('tabindex')) target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView();
+    } else if(action.matches('button')) announce(action);
   }
   const choose = {
     start:scenario=>({scenario,model:null}),
@@ -89,6 +147,7 @@
   const layers = window.policyLayers;
   const outlook = window.createPolicyOutlook({node,set,button,topics,layers});
   const work = window.createWorkPanel({node,set,button,topics,layers});
+  const studio = window.createStudio({set,node,button,choose});
   $('policy-count').textContent=Object.keys(layers).length+' layers · '+topics.length+' policy models';
   for(const [id,name] of Object.entries(layers)) {
     const policies=topics.filter(p=>p.layer===id);
@@ -104,7 +163,7 @@
   }
   for (const key of fields) $(key).onchange = () => {
     const el = $(key);
-    if (!el.value || !Number.isInteger(+el.value)) return render();
+    if (!el.value || !Number.isInteger(+el.value)) return restore();
     set({[key]:bounded(+el.value,+el.max)});
   };
   $('allocation').onchange = e => set({allocation:e.target.value});
@@ -131,7 +190,12 @@
     $('adjust').open=false;
     restore();
   };
-  $('print').onclick = () => window.print();
+  for (const id of ['export','export-impact','more-firms','draw-path','likeliest','pin-results']) $(id).addEventListener('click',flushResponseRender,true);
+  window.addEventListener('beforeprint',flushResponseRender);
+  $('print').onclick = () => {
+    flushResponseRender();
+    window.print();
+  };
   $('share').onclick = async () => {
     try {
       await navigator.clipboard.writeText(location.href);
@@ -140,7 +204,9 @@
       $('feedback').textContent = 'Copy the address from your browser to share this path.';
     }
   };
+  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
   function showScore(el,term,index,custom,caseName) {
+    const previous=Array.from(el.querySelectorAll('.split-bar div'),f=>parseFloat(f.style.width));
     const {ev,president,senate,house,control} = term;
     const intro = node('strong',control);
     const label = index===1 ? (president==='?'?'Unresolved presidency':president+' president continues') : ev+' D · '+(538-ev)+' R';
@@ -156,6 +222,10 @@
       bar.append(fill);
       bar.setAttribute('aria-hidden','true');
       el.append(row,bar);
+      const was=previous.shift(), now=100*n/total;
+      if(motion.matches && was!=null && now>0 && Math.abs(was-now)>.01) {
+        fill.animate?.([{transform:'scaleX('+was/now+')'},{transform:'scaleX(1)'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+      }
     }
     if (senate===50) el.append(node('p',president==='?'?'Senate tie · VP unresolved':'Senate tie · '+president+' vice president','hint'));
   }
@@ -215,6 +285,12 @@
     $('metric').textContent=total<0?'change in gain exposed':metric;
     $('example-note').textContent=note;
   }
+  function showPolicyWeights(p,data) {
+    const stats=data.control[2], probability=n=>(n*100).toFixed(1)+'%';
+    $('policy-weight').textContent=p.route==='fed'?'The rate change is an independent assumption. FOMC decisions do not require congressional approval.':
+      p.route==='agency'?'Across the 27 presets, the selected allocation gives Democrats the presidency in '+probability(data.paths.reduce((n,r)=>n+(r.terms[2].president==='D'?r.prob:0),0))+' of 2033 outcomes by weight. The president can act under delegated authority.':
+      '2033 across all paths · '+probability(stats.D)+' Democratic trifecta, '+probability(stats.split)+' divided, '+probability(stats.R)+' Republican trifecta. These weights describe control. Passage depends on the proposal.';
+  }
   function showPolicy({topic:p,year},terms,data) {
     exposure(p);
     $('paper-policy').textContent=layers[p.layer]+' · '+p.name;
@@ -227,10 +303,7 @@
     const label=fed?'FOMC decision':executive?'presidential action':'legislation';
     $('proposal-label').textContent='Hypothetical '+label;
     $('enact-label').textContent=fed?'Assume the rate move':executive?'Assume a proclamation':'Assume enactment';
-    const stats=data.control[2], probability=n=>(n*100).toFixed(1)+'%';
-    $('policy-weight').textContent=fed?'The rate change is an independent assumption. FOMC decisions do not require congressional approval.':
-      executive?'Across the 27 presets, the selected allocation gives Democrats the presidency in '+probability(data.paths.reduce((n,r)=>n+(r.terms[2].president==='D'?r.prob:0),0))+' of 2033 outcomes by weight. The president can act under delegated authority.':
-      '2033 across all paths · '+probability(stats.D)+' Democratic trifecta, '+probability(stats.split)+' divided, '+probability(stats.R)+' Republican trifecta. These weights describe control. Passage depends on the proposal.';
+    showPolicyWeights(p,data);
     const [early,,late]=data.periods;
     const out=n=>+n.toFixed(2)+'M';
     const economicNotes={
@@ -286,68 +359,87 @@
       $('stages').append(article);
     });
   }
-  function matrix(state,data) {
-    $('matrix-intro').textContent = 'Rows set 2028 and columns set 2032. Each cell shows 2033 control and Democratic totals. Weights condition on the selected midterm case. Select a cell to replace both presidential cases.';
-    const table = $('matrix');
-    table.replaceChildren();
-    const heading = table.createTHead().insertRow();
-    for (const text of ['2028 ↓  /  2032 →',...ids.map(id=>f.cases[id].title)]) {
-      const th = node('th',text);
-      th.scope='col';
-      heading.append(th);
-    }
-    const body = table.createTBody();
-    for (const start of ids) {
-      const row = body.insertRow();
-      const title = node('th',f.cases[start].title);
-      title.scope='row';
-      row.append(title);
-      for (const end of ids) {
-        const {terms} = calculate({...state,a:f.preset(start),c:f.preset(end)},true);
-        const t = terms[2];
-        const btn = button('',()=>{
-          set({...choose.start(start),...choose.end(end)});
-          $('start').children[ids.indexOf(start)].focus();
-          $('main').scrollIntoView();
-        });
-        const subset=data.paths.filter(r=>r.path[1]===state.b);
-        const base=subset.reduce((n,row)=>n+row.prob,0);
-        const joint=subset.find(r=>r.path[0]===start&&r.path[2]===end).prob;
-        const share=base && !params.has('s30') && !params.has('h30')?(joint/base*100).toFixed(1)+'%':'Unweighted';
-        btn.append(node('b',share),node('strong',t.control),node('span',t.ev+' EV · '+t.senate+' Senate · '+t.house+' House'));
-        btn.dataset.end = '2032 · '+f.cases[end].title;
-        btn.setAttribute('aria-label',f.cases[start].title+' 2028, '+f.cases[end].title+' 2032, '+share+', '+t.control+', '+t.ev+' Democratic electors, '+t.senate+' senators, '+t.house+' representatives');
-        const matches = start===state.a.id && end===state.c.id && f.label(state.a)===f.cases[start].title && !['s32','h32','flip'].some(k=>params.has(k));
-        btn.setAttribute('aria-pressed',matches);
-        row.insertCell().append(btn);
-      }
+  $('matrix-intro').textContent = 'Rows set 2028 and columns set 2032. Each cell shows 2033 control and Democratic totals. Weights condition on the selected midterm case. Select a cell to replace both presidential cases.';
+  const table = $('matrix');
+  const heading = table.createTHead().insertRow();
+  for (const text of ['2028 ↓  /  2032 →',...ids.map(id=>f.cases[id].title)]) {
+    const th = node('th',text);
+    th.scope='col';
+    heading.append(th);
+  }
+  const body = table.createTBody();
+  const matrixCells=[];
+  for (const start of ids) {
+    const row = body.insertRow();
+    const title = node('th',f.cases[start].title);
+    title.scope='row';
+    row.append(title);
+    for (const end of ids) {
+      const btn = button('',()=>{
+        set({...choose.start(start),...choose.end(end)});
+        $('start').children[ids.indexOf(start)].focus();
+        $('main').scrollIntoView();
+      });
+      const weight=node('b',''), control=node('strong',''), seats=node('span','');
+      btn.append(weight,control,seats);
+      btn.dataset.end = '2032 · '+f.cases[end].title;
+      row.insertCell().append(btn);
+      matrixCells.push({start,end,btn,weight,control,seats});
     }
   }
-  function render() {
+  let matrixSeatKey, matrixSelection, matrixData;
+  function matrix(state,data) {
+    const seatKey=JSON.stringify([state.b,state.projected,params.get('s30'),params.get('h30')]);
+    const seatsChanged=seatKey!==matrixSeatKey;
+    const selection=f.label(state.a)===f.cases[state.a.id].title && !['s32','h32','flip'].some(k=>params.has(k))?state.a.id+'.'+state.c.id:'';
+    if (!seatsChanged && data===matrixData && selection===matrixSelection) return;
+    const subset=data.paths.filter(r=>r.path[1]===state.b);
+    const base=subset.reduce((n,row)=>n+row.prob,0);
+    const weighted=base && !params.has('s30') && !params.has('h30');
+    for (const cell of matrixCells) {
+      const {start,end,btn,weight,control,seats}=cell;
+      if (seatsChanged) {
+        cell.term=calculate({...state,a:f.preset(start),c:f.preset(end)},true).terms[2];
+        control.textContent=cell.term.control;
+        seats.textContent=cell.term.ev+' EV · '+cell.term.senate+' Senate · '+cell.term.house+' House';
+      }
+      if (seatsChanged || data!==matrixData) {
+        const joint=subset.find(r=>r.path[0]===start&&r.path[2]===end).prob;
+        const share=weighted?(joint/base*100).toFixed(1)+'%':'Unweighted';
+        const t=cell.term;
+        weight.textContent=share;
+        btn.setAttribute('aria-label',f.cases[start].title+' 2028, '+f.cases[end].title+' 2032, '+share+', '+t.control+', '+t.ev+' Democratic electors, '+t.senate+' senators, '+t.house+' representatives');
+      }
+      if (selection!==matrixSelection) btn.setAttribute('aria-pressed',selection===start+'.'+end);
+    }
+    matrixSeatKey=seatKey;
+    matrixSelection=selection;
+    matrixData=data;
+  }
+  function render(responseOnly=false) {
     const state = read();
     const {a,b,c} = state;
     const {terms,seats,edited,classIII} = calculate(state);
-    $('feedback').textContent='';
-    for (const [key,id] of Object.entries({start:a.id,mid:b,end:c.id})) {
-      [...$(key).children].forEach((el,i)=>el.setAttribute('aria-pressed',ids[i]===id));
-    }
     const custom = [f.label(a)!==f.cases[a.id].title,edited[0]||edited[1],edited[2]||edited[3]||params.has('flip')];
-    terms.forEach((t,i)=>showScore($('score'+(28+i*2)),t,i,custom[i],f.cases[[a.id,b,c.id][i]].title));
-    fields.forEach((key,i)=>$(key).value=seats[i]);
-    $('carry').textContent = classIII+' Democratic-aligned Class III senators from 2028 stay through both cycles. The 2032 total is '+classIII+' + '+seats[0]+' + '+seats[2]+' = '+terms[2].senate+'.';
-    $('edit').href = $('back').href = 'model.html'+location.search;
-    showMap(state,terms[2]);
-    const data=odds(params,state,custom);
-    showPolicy(state,terms,data);
+    if (!responseOnly) {
+      for (const [key,id] of Object.entries({start:a.id,mid:b,end:c.id})) {
+        [...$(key).children].forEach((el,i)=>el.setAttribute('aria-pressed',ids[i]===id));
+      }
+      terms.forEach((t,i)=>showScore($('score'+(28+i*2)),t,i,custom[i],f.cases[[a.id,b,c.id][i]].title));
+      fields.forEach((key,i)=>$(key).value=seats[i]);
+      $('carry').textContent = classIII+' Democratic-aligned Class III senators from 2028 stay through both cycles. The 2032 total is '+classIII+' + '+seats[0]+' + '+seats[2]+' = '+terms[2].senate+'.';
+      showMap(state,terms[2]);
+    }
+    const data=odds(params,state,custom,responseOnly);
+    if (responseOnly && data===rendered?.data) return;
+    if (responseOnly) showPolicyWeights(state.topic,data);
+    else showPolicy(state,terms,data);
     const forecast=outlook(params,state,data,terms,custom);
     work(params,state,data,terms,forecast);
+    studio(params,state,data,terms,forecast,custom);
     matrix(state,data);
+    rendered={state,data,terms,forecast,custom};
   }
   window.addEventListener('popstate',restore);
   restore();
-  fetch('atlas-data.json').then(r=>r.json()).then(data=>{
-    for (const s of data.states) names[s.state]=s.name;
-    const state=read();
-    showMap(state,calculate(state).terms[2]);
-  }).catch(()=>{}); // Postal codes remain usable offline.
 })();

@@ -3,8 +3,8 @@
 .lab-head {padding:clamp(1.4rem,2.3vw,2.3rem) 0 1.5rem}
 .actions {gap:.4rem}
 .lead {font-size:.92rem;margin-top:.6rem;color:var(--muted)}
-.app .bench {display:grid;grid-template-columns:minmax(365px,32%) minmax(0,1fr);background:var(--panel);border:1px solid var(--border);border-radius:4px}
-.controls {padding:1rem clamp(1.1rem,1.7vw,1.9rem) .7rem;border-right:1px solid var(--border);background:#101013}
+.app .bench {display:grid;grid-template-columns:minmax(min(23rem,100%),32%) minmax(0,1fr);background:var(--panel);border:1px solid var(--border);border-radius:4px}
+.controls {padding:1rem clamp(1.1rem,1.7vw,1.9rem) .7rem;border-right:1px solid var(--border);background:var(--panel)}
 .controls .row h2 {font-size:clamp(1.23rem,1.55vw,1.55rem)}
 #blend {padding:.4rem .57rem;font-size:.81rem}
 #assumptions :disabled {opacity:1;color:var(--platinum);border-color:var(--border);background:var(--panel-2)}
@@ -19,16 +19,17 @@
 .controls label {border-top:1px solid var(--border);padding-top:.9rem}
 #sensitivity {font:400 .86rem var(--mono)}
 .app #response {appearance:none;width:100%;margin:0;display:block}
-#response::-webkit-slider-runnable-track {height:3px;background:linear-gradient(to right,var(--g) 0 var(--position),#54545b var(--position) 100%)}
+#response::-webkit-slider-runnable-track {height:3px;background:linear-gradient(to right,var(--g) 0 var(--position),var(--control-edge) var(--position) 100%)}
 #response::-webkit-slider-thumb {appearance:none;width:14px;height:14px;background:var(--g);border-radius:50%;margin-top:-5.5px}
-#response::-moz-range-track {height:3px;background:#54545b}
+#response::-moz-range-track {height:3px;background:var(--control-edge)}
 #response::-moz-range-progress {background:var(--g)}
 #response::-moz-range-thumb {background:var(--g);border:0}
-.hints {font-size:.74rem;color:var(--muted);margin-top:-.35rem}
+.hints {font-size:.75rem;color:var(--muted);margin-top:-.35rem}
 #tune {padding:0;font-size:.78rem}
-.results {display:grid;grid-template-rows:auto 1fr;min-width:0}
+
+.results {min-width:0}
 .results section {min-width:0;padding:clamp(1.25rem,2vw,2.1rem) clamp(1.3rem,2.45vw,2.8rem)}
-.results .probability {padding-top:.9rem;border-top:1px solid var(--border)}
+
 .key {display:flex;align-items:center;gap:1rem;font-size:.78rem;color:var(--muted)}
 .key span {display:inline-flex;align-items:center;gap:.38rem}
 .key span:before {content:'';display:block;width:10px;height:10px;background:var(--platinum)}
@@ -43,15 +44,8 @@
 .worker-number {text-align:right}
 .worker-number strong {display:block;font:500 clamp(1.65rem,2.35vw,2.4rem)/.86 var(--disp);letter-spacing:-.04em;color:var(--g);font-variant-numeric:tabular-nums}
 .worker-number span {display:block;font-size:.76rem;color:var(--muted);margin-top:.35rem}
-.takeaway {font-size:.92rem;max-width:88ch;line-height:1.55}
-#odds {display:grid;grid-template-columns:4rem repeat(3,minmax(0,1fr));gap:.5rem .7rem;align-items:center;margin:.65rem 0 1rem}
-#odds>span:not(.year) {color:var(--muted);font-size:.79rem;text-align:left}
-#odds button {display:flex;align-items:center;justify-content:flex-start;position:relative;overflow:hidden;height:clamp(44px,3.7vw,56px);border-radius:2px;background:#17171c;color:var(--ink-2);border:1px solid var(--border);padding:.55rem .85rem}
-#odds button>span:first-child {font:500 clamp(1.12rem,1.6vw,1.55rem)/1 var(--disp);letter-spacing:-.015em;font-variant-numeric:tabular-nums;z-index:1}
-#odds .prob-fill {position:absolute;inset:0;background:rgba(213,217,226,.11);border-right:1px solid var(--ink-4)}
-#odds button[aria-pressed=true] {border-color:var(--g-soft);color:var(--g)}
-#odds button[aria-pressed=true] .prob-fill {background:rgba(78,205,137,.16);border-color:var(--g)}
-#odds button:hover {background:var(--hover-surface-strong)}
+.takeaway {font-size:.92rem;max-width:60ch;line-height:1.55}
+
 .disclosure,#adjust {border-bottom:1px solid var(--border);padding:.35rem 0}
 .disclosure[open],#adjust[open] {padding-bottom:1.15rem}
 #econ-comparison {margin-top:1rem}
@@ -60,7 +54,7 @@
 #mix-fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0}
 #mix-fields label {display:flex;flex-direction:column;justify-content:space-between;gap:.25rem}
 #mix-fields input {width:100%}
-#control-summary + p {max-width:92ch;margin-top:.85rem}
+#control-summary + p {max-width:60ch;margin-top:.85rem}
 .chapter {margin-top:clamp(2rem,4vw,4rem)}
 .app .title h2 {font-size:clamp(2rem,3.1vw,3rem)}
 .title {margin-bottom:.65rem}
@@ -77,8 +71,8 @@
 .edited {padding-left:.4rem}
 .seat {margin-top:.7rem;font-size:.875rem}
 .seat b {text-align:right}
-.split-bar {height:4px;margin-top:.25rem;position:relative;background:#53535d}
-.split-bar div {height:100%;background:var(--platinum)}
+.split-bar {height:4px;margin-top:.25rem;position:relative;background:var(--control-edge)}
+.split-bar div {transform-origin:left;height:100%;background:var(--platinum)}
 .split-bar:after {content:"";position:absolute;left:50%;top:-2px;height:8px;width:2px;background:var(--bg)}
 .outcome .hint {margin-top:.35rem}
 .app #edit {display:inline-flex;align-items:center;min-height:44px;font-size:.82rem}
@@ -96,7 +90,7 @@ label select {width:100%;margin-top:.35rem}
 .choices {margin:.8rem 0}
 .policy-grid {display:grid;grid-template-columns:minmax(216px,21%) minmax(0,1fr);gap:2rem;margin-top:1.45rem}
 #layers button {display:flex;justify-content:space-between;text-align:left;align-items:center;gap:.25rem;width:100%;padding:.9rem .7rem;background:none;border-radius:0;border-width:0 0 1px;font-size:.91rem}
-#layers button span {font:400 .73rem var(--mono);color:var(--muted)}
+#layers button span {font:400 .75rem var(--mono);color:var(--muted)}
 #layers button[aria-pressed=true] {background:var(--g-ink)}
 #layers button:hover {background:var(--hover-surface-strong)}
 #policy-weight {color:var(--muted);font-size:.85rem;margin:1rem 0}
@@ -136,7 +130,7 @@ label select {width:100%;margin-top:.35rem}
 #matrix button b {font:500 1.45rem var(--disp)}
 #matrix span {font-size:.8rem;color:var(--muted)}
 dialog {margin:auto;max-height:86dvh;width:min(760px,94vw);padding:0;border:1px solid var(--border-strong);background:var(--panel);color:var(--text)}
-dialog::backdrop {background:#000b}
+dialog::backdrop {background:var(--scrim)}
 .dialog-header {position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border);padding:1rem 1.5rem;background:var(--panel-2)}
 #method-content {padding:1.5rem}
 #method-content section,#method-content article {margin-bottom:1.8rem}
@@ -147,13 +141,11 @@ dialog::backdrop {background:#000b}
 @media screen and (max-width:1050px) {
   .term {padding:1rem}
   .fields {grid-template-columns:1fr}
-  .labor-row {gap:.6rem;grid-template-columns:2.9rem 1fr auto}
+  .labor-row {gap:.6rem;grid-template-columns:3.2rem 1fr auto}
   .policy-grid {grid-template-columns:1fr;gap:1.1rem}
   #layers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media screen and (max-width:900px) {
-  .app .bench {grid-template-columns:1fr}
-  .controls {border-right:0;border-bottom:1px solid var(--border)}
   .timeline,.conclusion,.settings {grid-template-columns:1fr;gap:1rem}
   .term {border:1px solid var(--border)}
   #layers {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -161,33 +153,28 @@ dialog::backdrop {background:#000b}
   .app :is(#all-paths,#econ-comparison,#control-summary) thead {position:absolute;inset:auto;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .app :is(#all-paths,#econ-comparison,#control-summary) tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--border-strong);padding:.5rem 0}
   .app :is(#all-paths,#econ-comparison,#control-summary) td {display:flex;flex-direction:column;border:0;text-align:left;padding:.3rem;overflow-wrap:anywhere}
-  .app :is(#all-paths,#econ-comparison,#control-summary) td:before {content:attr(data-label);color:var(--muted);font-size:.74rem}
+  .app :is(#all-paths,#econ-comparison,#control-summary) td:before {content:attr(data-label);color:var(--muted);font-size:.75rem}
   .app :is(#all-paths,#econ-comparison,#control-summary) th {grid-column:1/-1;border:0;padding:.25rem}
 }
 @media screen and (max-width:640px) {
   #mix-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
-  #blend {font-size:.74rem}
+  #blend {font-size:.75rem}
   .controls .actions {gap:.24rem}
   .lab-head {padding:1rem 0}
   .app .lab-head h1 {font-size:clamp(1.97rem,8.6vw,2.6rem)}
-  .lab-head h1 span {display:block}
   .lead {font-size:.83rem}
   .app .actions {gap:.3rem}
   .app .actions button {padding:.45rem .7rem}
   .controls,.results section {padding:1rem}
   .controls .row h2 {font-size:1.15rem}
   .controls .row {gap:.2rem}
-  .app .controls .link {font-size:.74rem}
+  .app .controls .link {font-size:.75rem}
   .labor-row {grid-template-columns:1fr auto;gap:.4rem}
   .worker-chart {grid-column:1/-1;grid-row:2}
   .worker-number {display:flex;align-items:baseline;gap:.4rem}
   .worker-number strong {font-size:1.6rem}
   .worker-number span {margin:0}
-  #odds {grid-template-columns:2.35rem repeat(3,minmax(0,1fr));gap:.3rem}
-  #odds .year {font-size:.9rem}
-  #odds>span:not(.year) {font-size:.7rem}
-  #odds button {padding:.25rem}
-  #odds button>span:first-child {font-size:.92rem}
+
   .census {display:block;padding:1rem 0}
   .census label {display:block;margin-top:.75rem}
   .brief,.exposure {grid-template-columns:1fr;gap:1rem;padding:1rem}
@@ -224,10 +211,7 @@ dialog::backdrop {background:#000b}
   .app .worker-number strong {font-size:15pt}
   .app .worker-track {height:16px;background:var(--panel-2)}
   .app .worker-track .working {background:#aaa}
-  .app #odds button {min-height:0;background:white;height:1.75rem;padding:.2rem;color:#111}
-  .app #odds button>span:first-child {font-size:11pt}
-  .app .prob-fill {opacity:.3}
-  .app #odds {margin:.4rem 0}
+
   .app .timeline,.app .conclusion {gap:.6rem}
   .term,.brief,.exposure,article,tr,.controls,.results section {break-inside:avoid}
   .app .chapter {margin-top:1rem}

@@ -77,7 +77,16 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     $('economy').scrollIntoView();
     $('blend').focus({preventScroll:true});
   };
-  $('response').oninput=event=>set({response:event.target.value},true);
+  function showResponse(response) {
+    $('sensitivity').textContent=(response/100).toFixed(2)+'×';
+    $('response').value=response;
+    $('response').style.setProperty('--position',response/2+'%');
+  }
+  $('response').oninput=event=>{
+    const value=event.target.value;
+    showResponse(+value);
+    set({response:value},true);
+  };
   function fillPriors(rowWeights,search) {
     $('seeking').value=search;
     for(let i=0;i<3;i++) for(let j=0;j<3;j++) $('w'+i+j).value=rowWeights[i][j];
@@ -116,7 +125,7 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     el.setAttribute('aria-hidden','true');
     return el;
   }
-  function labor({periods,totals,counterfactual,paths}) {
+  function workforce(periods) {
     const peak=Math.max(periods[2].lost,0.01);
     $('workforce').replaceChildren();
     for (const i of [0,2]) {
@@ -134,6 +143,36 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
       row.append(node('span',years[i],'year'),chart,value);
       $('workforce').append(row);
     }
+  }
+  const plot=years.map(year=>{
+    const row=node('div','','shock-row');
+    const lane=node('div','','shock-track');
+    lane.setAttribute('aria-hidden','true');
+    const before=node('i',''), after=node('i','');
+    const range=node('span',''), change=node('strong','');
+    lane.append(before,after);
+    row.append(node('span',year,'year'),lane,range,change);
+    $('shock-plot').append(row);
+    return {before,after,range,change};
+  });
+  function compareShock() {
+    const j=ids.indexOf($('shock-case').value);
+    plot.forEach(({before,after,range,change},i)=>{
+      const a=current.counterfactual.totals[i][j], b=current.totals[i][j];
+      const shift=100*(b-a);
+      before.style.transform='translateX('+a*100+'%)';
+      after.style.transform='translateX('+b*100+'%)';
+      range.textContent=pct(a)+' → '+pct(b);
+      change.textContent=Math.abs(shift)<.05?'≈ 0 pp':(shift>0?'+':'−')+Math.abs(shift).toFixed(1)+' pp';
+    });
+  }
+  $('shock-case').onchange=compareShock;
+  $('reset-path').addEventListener('click',()=>{
+    $('shock-case').value='bull';
+    compareShock();
+  },true);
+  function labor({periods,totals,counterfactual,paths}) {
+    compareShock();
     const effect=100*(totals[0][2]-counterfactual.totals[0][2]);
     const delta=Math.abs(effect)<0.05?'moves the 2028 Democratic bull case by less than 0.1 point':
       (effect>0?'raises':'lowers')+' the 2028 Democratic bull case by '+Math.abs(effect).toFixed(1)+' percentage points';
@@ -148,12 +187,15 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     $('labor-effect').textContent='At fixed growth and inflation, the modeled AI labor shock '+delta+'. '+later;
     $('live-scores').textContent='Economic stress before party signs or persistence, 2028 / 2030 / 2032 · '+periods.map(p=>p.pressure.toFixed(3)).join(' / ')+'.';
   }
-  $('odds').append(node('span','Election'),...cases.map(n=>node('span',n)));
   for (const [i,year] of years.entries()) {
-    $('odds').append(node('span',year,'year'));
+    const heading=node('span',year,'year');
+    heading.style.gridArea='1 / '+(2*i+1);
+    $('odds').append(heading);
     for(const [j,id] of ids.entries()) {
       const b=button('',()=>set(choose[['start','mid','end'][i]](id)));
       b.id='prob'+i+j;
+      b.style.gridArea=(j+2)+' / '+(2*i+1);
+      b.dataset.outcome=cases[j];
       $('odds').append(b);
     }
   }
@@ -165,7 +207,7 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
       const b=$('prob'+i+j);
       b.setAttribute('aria-pressed',selection[i]===ids[j]&&!custom[i]);
       b.setAttribute('aria-label',years[i]+' '+cases[j]+' '+pct(p)+'. Select this case');
-      b.replaceChildren(node('span',pct(p)),bar(p,'prob-fill'));
+      b.textContent=pct(p);
     }));
     $('path-weight').textContent=edited?'Custom path · unweighted':pct(path.prob,2)+' joint probability';
     $('path-factors').textContent=edited?'Manual seat or map edits fall outside the 27 presets. Choose the presets again to restore a path probability.':!path.prob?'The starting weights exclude this path. Edit the weights in Methods to include it.':
@@ -189,45 +231,85 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     }
     return t;
   }
+  let comparisonTable;
   function comparison(data) {
     const rows=[{...data,name:'Current inputs'},...data.alternatives,{...data.blended,name:'Weighted mix'},{...data.counterfactual,name:'No AI labor shock'}].map(item=>[
       item.name,...[0,2].flatMap(i=>[millions(item.periods[i].gap),pct(item.totals[i][0]),pct(item.totals[i][1]),pct(item.totals[i][2])])
     ]);
-    $('econ-comparison').replaceChildren(cellTable(['Economy','2028 out','Bear ’28','Base ’28','Bull ’28','2032 out','Bear ’32','Base ’32','Bull ’32'],rows));
+    if (!comparisonTable) {
+      comparisonTable=cellTable(['Economy','2028 out','Bear ’28','Base ’28','Bull ’28','2032 out','Bear ’32','Base ’32','Bull ’32'],rows);
+      $('econ-comparison').replaceChildren(comparisonTable);
+    } else rows.forEach((values,i)=>fillCells(comparisonTable.tBodies[0].rows[i],values));
   }
   function resultFor(row,projected) {
     const [a,b,c]=row.path;
     return calculate({a:window.atlasFederal.preset(a),b,c:window.atlasFederal.preset(c),projected},'all').terms;
   }
-  function loadPath(row) {
-    const [a,b,c]=row.path;
+  function loadPath([a,b,c]) {
     set({...choose.start(a),...choose.mid(b),...choose.end(c)});
     $('elections').scrollIntoView();
     $('start').children[ids.indexOf(a)].focus({preventScroll:true});
   }
-  function renderPaths(data,projected,active) {
+  const governmentByAllocation = new Map();
+  const pathRows = new Map();
+  let pathTable, controlTable, activePath='';
+  function fillCells(row,values,offset=0) {
+    values.forEach((value,i)=>{
+      const cell=row.cells[i+offset];
+      if (cell.textContent!==value) cell.textContent=value;
+    });
+  }
+  function renderPaths(data,projected) {
+    if (!governmentByAllocation.has(projected)) {
+      governmentByAllocation.set(projected,new Map(data.paths.map(row=>[row.path.join('.'),resultFor(row,projected)])));
+    }
+    const governments=governmentByAllocation.get(projected);
     const totals=years.map(()=>({D:0,R:0,split:0,sixty:0}));
-    const rows=data.paths.map(row=>{
-      row.terms=resultFor(row,projected);
+    const results=data.paths.map(row=>{
+      const key=row.path.join('.');
+      row.terms=governments.get(key);
       row.terms.forEach((t,i)=>{
         const unified=t.president===t.houseParty&&t.houseParty===t.senateParty;
         totals[i][unified?t.president:'split']+=row.prob;
         if(unified && t.president==='D' && t.senate>=60) totals[i].sixty+=row.prob;
       });
-      return row;
+      const last=row.terms[2];
+      const values=[pct(row.prob,2),...row.terms.map(t=>t.control.replace('Democratic','D').replace('Republican','R').replace(' government','')),last.senate+' S · '+last.house+' H'];
+      return {key,path:row.path,values};
     });
     data.control=totals;
-    const controls=cellTable(['Term starts','D trifecta','Divided','R trifecta','D trifecta with 60+ senators'],
-      totals.map((t,i)=>[String(years[i]+1),pct(t.D),pct(t.split),pct(t.R),pct(t.sixty)]));
-    $('control-summary').replaceChildren(controls);
-    const list=cellTable(['2028 / 2030 / 2032','Joint weight','2029','2031','2033','2033 D seats'], rows.map(row=>{
-      const label=row.path.map(id=>window.atlasFederal.cases[id].title).join(' / ');
-      const b=button(label,()=>loadPath(row));
-      b.setAttribute('aria-pressed',row.path.join('.')===active);
-      const last=row.terms[2];
-      return [b,pct(row.prob,2),...row.terms.map(t=>t.control.replace('Democratic','D').replace('Republican','R').replace(' government','')),last.senate+' S · '+last.house+' H'];
-    }));
-    $('all-paths').replaceChildren(list);
+    const controls=totals.map((t,i)=>[String(years[i]+1),pct(t.D),pct(t.split),pct(t.R),pct(t.sixty)]);
+    if (!controlTable) {
+      controlTable=cellTable(['Term starts','D trifecta','Divided','R trifecta','D trifecta with 60+ senators'],controls);
+      $('control-summary').replaceChildren(controlTable);
+    } else controls.forEach((values,i)=>fillCells(controlTable.tBodies[0].rows[i],values));
+    if (!pathTable) {
+      const rows=results.map(({path,values})=>{
+        const label=path.map(id=>window.atlasFederal.cases[id].title).join(' / ');
+        const b=button(label,()=>loadPath(path));
+        b.setAttribute('aria-pressed','false');
+        return [b,...values];
+      });
+      pathTable=cellTable(['2028 / 2030 / 2032','Joint weight','2029','2031','2033','2033 D seats'],rows);
+      results.forEach(({key},i)=>pathRows.set(key,pathTable.tBodies[0].rows[i]));
+      pathTable.setAttribute('aria-labelledby','all-paths-title');
+      $('all-paths').replaceChildren(pathTable);
+      return;
+    }
+    const body=pathTable.tBodies[0];
+    const focused=document.activeElement;
+    results.forEach(({key,values},i)=>{
+      const row=pathRows.get(key);
+      fillCells(row,values,1);
+      if (body.rows[i]!==row) body.insertBefore(row,body.rows[i]);
+    });
+    if (body.contains(focused) && document.activeElement!==focused) focused.focus({preventScroll:true});
+  }
+  function highlightPath(active) {
+    if (active===activePath) return;
+    pathRows.get(activePath)?.cells[0].firstElementChild.setAttribute('aria-pressed','false');
+    pathRows.get(active)?.cells[0].firstElementChild.setAttribute('aria-pressed','true');
+    activePath=active;
   }
   $('export').onclick=()=>{
     const data=current;
@@ -250,9 +332,8 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
-  return (params,state,custom)=>{
-    const data=current=E.evaluate(params);
-    const {preset,values,response,blended,mix}=data.config;
+  function showEconomyInputs(data) {
+    const {preset,values,blended,mix}=data.config;
     mix.forEach((n,i)=>$('mix'+i).value=n);
     showMix();
     $('blend').setAttribute('aria-pressed',blended);
@@ -272,13 +353,39 @@ window.createOddsPanel = function createOddsPanel({set,choose,calculate,node,but
     $('paper-economy').textContent=description+'. Active search among displaced workers still out of work · '+data.config.seeking+'%.';
     $('input-status').textContent=blended?'Weighted mean':changed?'Edited assumptions':'Election year';
     for (const btn of presetButtons) btn.setAttribute('aria-pressed',!blended&&btn.dataset.economy===preset);
-    $('sensitivity').textContent=(response/100).toFixed(2)+'×';
-    $('response').value=response;
-    $('response').style.setProperty('--position',response/2+'%');
-    const active=probabilityTable(data,[state.a.id,state.b,state.c.id],custom);
-    labor(data);
-    comparison(data);
-    renderPaths(data,state.projected,active);
-    return data;
+  }
+  const qualityKeys=fields.slice(5).flatMap(([key])=>[key+'28',key+'32']);
+  let economyKey, selectionKey, allocation;
+  return (params,state,custom,responseOnly)=>{
+    const config=E.read(params);
+    // In a blend, explicitly entering the default rate also replaces the other components' rates.
+    const overrides=config.blended?qualityKeys.filter(key=>{
+      const value=params.get(key);
+      return value?.trim() && Number.isFinite(+value);
+    }):[];
+    const key=JSON.stringify([config,overrides]);
+    const economyChanged=key!==economyKey;
+    if (economyChanged) {
+      current=E.evaluate(params);
+      economyKey=key;
+    }
+    if (!responseOnly) showEconomyInputs(current);
+    showResponse(config.response);
+    if (economyChanged) {
+      if (!responseOnly) workforce(current.periods);
+      labor(current);
+      comparison(current);
+    }
+    if (economyChanged || allocation!==state.projected) {
+      renderPaths(current,state.projected);
+      allocation=state.projected;
+    }
+    const selection=[state.a.id,state.b,state.c.id];
+    const selected=JSON.stringify([selection,custom]);
+    if (economyChanged || selected!==selectionKey) {
+      highlightPath(probabilityTable(current,selection,custom));
+      selectionKey=selected;
+    }
+    return current;
   };
 };

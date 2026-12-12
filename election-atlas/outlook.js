@@ -34,6 +34,42 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
   $('impact-odds').onclick=()=>showFirm(company.c,'decision');
   $('decision-link').onclick=()=>set({policy:company.c.policy,x:null,y:null,enact:null},false,'policy');
 
+  const toggle=$('toggle-forecast');
+  function editForecast(open) {
+    toggle.setAttribute('aria-expanded',open);
+    toggle.querySelector('span').textContent=open?'Close settings':'Edit forecast';
+  }
+  toggle.onclick=()=>editForecast(toggle.getAttribute('aria-expanded')!=='true');
+  $('change-horizon').onclick=()=>editForecast(true);
+  const shortcuts=[];
+  for(const pair of ['bear.bear','bear.bull','bull.bear','bull.bull']) {
+    const b=button(pair.split('.').map(id=>names[id]).join(' → '),()=>set({case:pair,horizon:2032}));
+    b.setAttribute('aria-label',pretty(pair)+', rank after 2032');
+    $('quick-cases').append(b);
+    shortcuts.push({pair,b});
+  }
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  const barWidths=new Map();
+  let pinned;
+  function clearView() {
+    editForecast(false);
+    pinned=null;
+    $('pin-results').setAttribute('aria-pressed','false');
+    $('pin-results').querySelector('span').textContent='Pin results';
+    $('comparison-note').textContent='';
+    $('proposal-filter').value='';
+    $('proposal-order').value='source';
+    expanded=false;
+  }
+  $('reset-path').addEventListener('click',clearView,true);
+  $('pin-results').onclick=()=>{
+    pinned=pinned?null:new Map(current.firms.filter(f=>current.includeActions||A.eventType(f.model.p)==='Legislation').map(f=>[f.key,f.expected]));
+    $('pin-results').setAttribute('aria-pressed',!!pinned);
+    $('pin-results').querySelector('span').textContent=pinned?'Unpin':'Pin results';
+    $('comparison-note').textContent=pinned?'Pinned in this tab · '+current.label+'. Changes appear in percentage points (pp).':'';
+    rankings(current);
+  };
+
   function leaders(model,firms) {
     const table=node('table','');
     const header=table.createTHead().insertRow();
@@ -70,9 +106,17 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
     $('leader-cases').replaceChildren(table);
   }
 
+  function delta(f) {
+    const prior=pinned.get(f.key);
+    if(f.expected==null || prior==null) return 'No comparison';
+    const difference=(f.expected-prior)*100;
+    return Math.abs(difference)<.005?'≈ 0 pp':(difference>0?'+':'−')+Math.abs(difference).toFixed(2)+' pp';
+  }
+
   function rankings(model) {
     const {revenue,includeActions}=model;
     const firms=model.firms.filter(f=>includeActions||A.eventType(f.model.p)==='Legislation');
+    for(const {pair,b} of shortcuts) b.setAttribute('aria-pressed',model.group===pair && model.term===2);
     $('include-actions').checked=includeActions;
     leaders(model,firms);
     const max=Math.max(...firms.map(f=>Math.abs(f.expected)),0.00001);
@@ -92,10 +136,17 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
         const value=node('strong',signed(f.expected));
         value.append(node('small',money(f.expected,revenue)));
         const line=node('i','');
-        line.style.width=(100*Math.abs(f.expected)/max)+'%';
+        if(pinned) value.append(node('small',delta(f),'delta'));
+        const width=100*Math.abs(f.expected)/max;
+        const previous=barWidths.get(f.key);
+        line.style.width=width+'%';
+        barWidths.set(f.key,width);
         line.setAttribute('aria-hidden','true');
         b.append(name,value,line);
         box.append(b);
+        if(motion.matches && previous!=null && Math.abs(width-previous)>.1) {
+          line.animate?.([{transform:'scaleX('+previous/width+')'},{transform:'scaleX(1)'}],{duration:370,easing:'cubic-bezier(.22,1,.36,1)'});
+        }
       }
       if(!rows.length) box.append(node('p','No measurable effect in this direction.','hint'));
     }
@@ -104,7 +155,7 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
     $('more-firms').textContent=expanded?'Show top four each':'Show all '+firms.length+' companies';
     $('inactive-firms').replaceChildren();
     if(expanded) {
-      for(const f of [...inactive,...unknown]) $('inactive-firms').append(button(f.c.company+' · '+signed(f.expected),()=>showFirm(f.c)));
+      for(const f of [...inactive,...unknown]) $('inactive-firms').append(button(f.c.company+' · '+signed(f.expected)+(pinned?' · '+delta(f):''),()=>showFirm(f.c)));
     }
   }
 
@@ -168,16 +219,49 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
       td.dataset.label=col;
       return td;
     });
-    return {p,title,cells};
+    return {p,title,cells,row};
   });
   $('adoption-table').append(table);
 
+  const filter=$('proposal-filter'), order=$('proposal-order');
+  function arrangeProposals() {
+    const query=filter.value.trim().toLowerCase();
+    const sorted=order.value==='source'?rows:rows.slice().sort((a,b)=>b[order.value]-a[order.value]);
+    let count=0;
+    sorted.forEach(({row,keywords},i)=>{
+      row.hidden=!keywords.includes(query);
+      if(!row.hidden) count++;
+      if(tbody.rows[i]!==row) tbody.insertBefore(row,tbody.rows[i]);
+    });
+    const label=count?count+' of '+rows.length:'No matching proposals';
+    if($('proposal-total').textContent!==label) $('proposal-total').textContent=label;
+    $('adoption-table').hidden=!count;
+  }
+  filter.oninput=order.onchange=()=>{
+    arrangeProposals();
+    $('adoption-table').scrollTop=0;
+  };
+  $('clear-proposal').onclick=()=>{
+    filter.value='';
+    order.value='source';
+    arrangeProposals();
+    $('adoption-table').scrollTop=0;
+    filter.focus();
+  };
+
   function compare(model,f) {
     const {term,group,scope}=model;
+    order.querySelector('[value=swing]').textContent='Largest bear to bull gap in '+A.years[term];
     const tag=interval(scope,term)+' · '+pretty(group);
     $('adoption-caption').textContent=(scope==='by'?'Cumulative adoption by 2030 and 2034.':scope==='open'?'Adoption in 2029–30 and 2033–34 if still open at the start of each term.':'First adoption in 2029–30 and 2033–34.')+' Focus column · '+tag+'.';
-    for(const {p,title,cells} of rows) {
+    for(const entry of rows) {
+      const {p,title,cells}=entry;
       const stats=model.policies[p.id];
+      const values=stats.rows[term];
+      const bear=values.bear?.[scope],bull=values.bull?.[scope];
+      entry.likelihood=values[group]?.[scope]??-1;
+      entry.swing=bear==null||bull==null?-1:Math.abs(bear-bull);
+      entry.keywords??=[p.name,p.action,layers[p.layer],...model.firms.filter(t=>t.c.policy===p.id).flatMap(t=>[t.c.company,t.c.tech,layers[t.c.layer]])].join(' ').toLowerCase();
       title.setAttribute('aria-pressed',p.id===f.c.policy);
       title.title=p.action;
       [...columns,{i:term,group}].forEach(({i,group:g},index)=>{
@@ -188,6 +272,7 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
         cell.classList.toggle('muted-cell',!v||(!v[scope]&&A.closed(p,i)));
       });
     }
+    arrangeProposals();
     const {p,rows:grid,factor,result}=f.model;
     const priors=window.policyJudgments[p.id];
     $('decision-name').textContent=p.name;
@@ -255,7 +340,8 @@ window.createPolicyOutlook = function createPolicyOutlook({node,set,button,topic
     const outlook=data.config.blended?'Weighted economy':window.atlasEconomy.presets[data.config.preset].name;
     const caveat=group==='path'&&model.manual?' Manual path uses the original economic weights.':'';
     const reference=group==='path'?' · '+terms.map(t=>t.control).join(' / '):'';
-    $('forecast-note').textContent=outlook+' · '+interval(scope,term)+' · '+pretty(group)+reference+' · $'+revenue+'M sales · '+(model.includeActions?'All decisions':'Legislation only')+'. Judgment-based scenarios.'+caveat;
+    model.label=outlook+' · '+interval(scope,term)+' · '+pretty(group)+reference;
+    $('forecast-note').textContent=model.label+' · $'+revenue+'M sales · '+(model.includeActions?'All decisions':'Legislation only')+'. Illustrative scenarios.'+caveat;
     rankings(model);
     impact(model,company);
     compare(model,company);

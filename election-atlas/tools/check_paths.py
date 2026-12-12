@@ -271,6 +271,98 @@ def check_adoption(page, url):
     }""")
 
 
+def check_studio(page, url):
+    q = page.locator
+    page.goto(url+"?economy=mix&policy=ai-retraining", wait_until="networkidle")
+    expect(q("#odds button")).to_have_count(9)
+    expect(q("#odds path.chosen")).to_have_count(2)
+    expect(q("#studio-economy")).to_have_value("mix")
+    q("#studio-economy").select_option("slump")
+    expect(q("[data-economy=slump]")).to_have_attribute("aria-pressed", "true")
+    q("#shock-case").select_option("bear")
+    assert q("#prob00").inner_text() in q("#shock-plot .shock-row").first.inner_text()
+    q("#studio-economy").select_option("mix")
+    page.evaluate("document.querySelector('#odds animateMotion').addEventListener('beginEvent',()=>window.traced=true,{once:true})")
+    q("#prob02").press("Enter")
+    page.wait_for_function("window.traced===true")
+    expect(q("#start button").last).to_have_attribute("aria-pressed", "true")
+    page.go_back()
+    expect(q("#prob01")).to_have_attribute("aria-pressed", "true")
+    page.go_forward()
+    expect(q("#prob02")).to_have_attribute("aria-pressed", "true")
+    q("#likeliest").click()
+    expect(q("#route-result")).to_contain_text("Rank 1 of 27")
+    expect(q("#all-paths button").first).to_have_attribute("aria-pressed", "true")
+    page.evaluate("""() => {
+        const random=Math.random;
+        try { Math.random=()=>.99999999; document.querySelector('#draw-path').click() }
+        finally { Math.random=random }
+    }""")
+    expect(q("#all-paths button").last).to_have_attribute("aria-pressed", "true")
+    examples=q("#route-firms .row span").all_text_contents()
+    q("#route-firms button").first.click()
+    expect(q("#sales-impact")).to_be_focused()
+    expect(q("#impact-title")).to_contain_text(examples[0])
+    q("#rank-path").click()
+    expect(q("#adoption")).to_be_focused()
+    expect(q("#forecast-case")).to_have_value("path")
+    expect(q("#horizon")).to_have_value("2032")
+    assert examples==[q("#"+region+" button span").first.evaluate("e=>e.firstChild.textContent") for region in ("upside","downside")]
+    q("#pin-results").click()
+    expect(q("#comparison-note")).to_contain_text("Pinned")
+    q("#quick-cases button").nth(1).click()
+    expect(q("#forecast-case")).to_have_value("bear.bull")
+    assert any("pp" in text and "≈" not in text for text in q("#rankings .delta").all_text_contents())
+    q("#pin-results").click()
+    expect(q("#rankings .delta")).to_have_count(0)
+    q("#proposal-filter").fill("Transfr")
+    expect(q("#adoption-table tbody tr:visible")).to_have_count(1)
+    q("#proposal-filter").fill("missing-proposal")
+    expect(q("#proposal-total")).to_have_text("No matching proposals")
+    q("#clear-proposal").click()
+    expect(q("#adoption-table tbody tr:visible")).to_have_count(26)
+    for option in ("swing","likelihood"):
+        q("#proposal-order").select_option(option)
+        values=q("#adoption-table tbody tr").evaluate_all("""rows=>rows.map(r=>{
+          const v=i=>parseFloat(r.cells[i].style.getPropertyValue('--chance'));
+          return document.getElementById('proposal-order').value==='swing'?Math.abs(v(6)-v(4)):v(7);
+        })""")
+        assert all(a+1e-7>=b for a,b in zip(values,values[1:]))
+    q("#reset-path").click()
+    expect(q("#proposal-order")).to_have_value("source")
+    with page.expect_download() as download:
+        page.evaluate("""() => {
+            const response=document.getElementById("response");
+            for (const v of [15,35,155]) {
+              response.value=v;
+              response.dispatchEvent(new Event("input"));
+            }
+            document.getElementById("export").click();
+        }""")
+    with open(download.value.path(), encoding="utf-8") as stream:
+        assert {row["response_pct"] for row in csv.DictReader(stream)}=={"155"}
+    page.wait_for_function("Array.from(document.querySelectorAll('#odds circle')).every(c=>getComputedStyle(c).visibility==='hidden')")
+    page.emulate_media(reduced_motion="reduce")
+    page.set_viewport_size({"width": 390, "height": 844})
+    q("#menu-button").press("Enter")
+    page.keyboard.press("Tab")
+    expect(q("#navigation a").first).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(q("#menu-button")).to_be_focused()
+    expect(q("#navigation")).to_be_hidden()
+    page.evaluate("window.traced=false;document.querySelector('#odds animateMotion').addEventListener('beginEvent',()=>window.traced=true,{once:true})")
+    q("#prob00").click()
+    assert page.evaluate("document.getAnimations().length===0 && !window.traced")
+    expect(q("#forecast-settings")).to_be_hidden()
+    q("#toggle-forecast").click()
+    expect(q("#forecast-settings")).to_be_visible()
+    page.set_viewport_size({"width": 1280, "height": 820})
+    page.emulate_media(reduced_motion="no-preference")
+    page.evaluate("document.documentElement.style.fontSize='200%'")
+    assert page.evaluate("""() => document.documentElement.scrollWidth<=innerWidth &&
+      [...document.querySelectorAll('#odds button,#shock,.controls,.work-impact,#layers')].every(e=>e.scrollWidth<=e.clientWidth+1)""")
+
+
 def check(url, axe):
     with sync_playwright() as pw:
         opts = {"args": ["--disable-dev-shm-usage", "--renderer-process-limit=1"]}
@@ -281,6 +373,7 @@ def check(url, axe):
             page.set_default_timeout(7000)
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
+            check_studio(page, url)
             check_adoption(page, url)
             check_job_quality(page, url)
             page.goto(url+"?quality=0", wait_until="networkidle")
@@ -368,6 +461,19 @@ def check(url, axe):
             q("#leaders summary").click()
             for width in (320, 390, 820, 1420):
                 page.set_viewport_size({"width": width, "height": 850})
+                # Resize after scrolling can leave a different row halfway behind the
+                # sticky header. Check actual tab stops there, then scan from the top.
+                q("#delay").focus()
+                q("#delay").evaluate("e=>e.scrollIntoView({block:'start'})")
+                for ident in ("starts", "hours"):
+                    page.keyboard.press("Shift+Tab")
+                    expect(q("#"+ident)).to_be_focused()
+                    page.wait_for_function("""() => {
+                      const rect=document.activeElement.getBoundingClientRect();
+                      return rect.top>=document.querySelector('header').getBoundingClientRect().bottom &&
+                        rect.bottom<=innerHeight && rect.height>=44 && rect.width>=44;
+                    }""")
+                page.evaluate("document.activeElement.blur();window.scrollTo(0,0)")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
                 if axe:
                     page.add_script_tag(path=str(axe))
@@ -378,7 +484,7 @@ def check(url, axe):
                     }""")
                     assert not failures, (width, failures)
             assert not errors, errors
-    print("27 paths, 56 electoral units, nine matrix cells, Tennessee rollover, ties, 26 policy calculations, eight labor combinations, 31 companies, conditional adoption and sales scenarios, probability normalization, CSV export, shared inputs and four widths passed.")
+    print("Interactive routes, ranking comparisons, proposal filters, reduced motion, 27 paths, 56 electoral units, nine matrix cells, Tennessee rollover, ties, 26 policy calculations, eight labor combinations, 31 companies, conditional adoption and sales scenarios, probability normalization, CSV export, shared inputs and four widths passed.")
     if axe:
         print("Automated WCAG A/AA checks passed.")
 
